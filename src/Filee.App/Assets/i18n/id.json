@@ -1589,5 +1589,10 @@
   "presets.merged_cells.Smart": "Cerdas: gabung judul, isi baris",
   "presets.merged_cells.Keep": "Biarkan semua tergabung",
   "presets.merged_cells.Fill": "Pisahkan dan isi",
-  "presets.merged_cells_hint": "Untuk tabel dari sebuah PDF, dokumen Word (DOCX), atau halaman web (HTML). Cerdas: baris judul dan sel yang melintasi beberapa kolom tetap tergabung; sel yang melintasi beberapa baris di bawah judul (kategori di samping itemnya) dipisahkan dan teksnya ditulis di setiap baris, sehingga setiap baris terbaca utuh untuk filter dan tabel pivot. Angka tetap tergabung, jadi total tidak berubah.\nBiarkan semua tergabung: seperti yang digambar dokumen.\nPisahkan dan isi: tanpa sel gabungan; setiap nilai diulang di semua sel yang ditutupinya."
+  "presets.merged_cells_hint": "Untuk tabel dari sebuah PDF, dokumen Word (DOCX), atau halaman web (HTML). Cerdas: baris judul dan sel yang melintasi beberapa kolom tetap tergabung; sel yang melintasi beberapa baris di bawah judul (kategori di samping itemnya) dipisahkan dan teksnya ditulis di setiap baris, sehingga setiap baris terbaca utuh untuk filter dan tabel pivot. Angka tetap tergabung, jadi total tidak berubah.\nBiarkan semua tergabung: seperti yang digambar dokumen.\nPisahkan dan isi: tanpa sel gabungan; setiap nilai diulang di semua sel yang ditutupinya.",
+  "archive_password.title": "Kata sandi diperlukan",
+  "archive_password.hint": "Arsip ini dilindungi kata sandi. Ketik kata sandinya untuk mengekstraknya. Filee juga mencobanya pada arsip lain dalam konversi ini, lalu melupakannya.",
+  "archive_password.field": "Kata sandi",
+  "archive_password.wrong": "Kata sandi salah. Coba lagi.",
+  "archive_password.unpack": "Ekstrak"
 }

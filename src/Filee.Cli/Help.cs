@@ -84,6 +84,9 @@ internal static class Help
         Options:
           -t, --to <format>      Target format, e.g. jpg, png, pdf, docx, mp4 (see 'hoot formats')
           -p, --preset <preset>  A preset from the app, by id or name (see 'hoot presets')
+              --password <password>
+                                 Password of encrypted archives (ZIP, 7Z, RAR) to unpack; - reads it from the
+                                 input, which keeps it out of the command line
           -o, --output <folder>  Save there instead of next to the sources
           -r, --recursive        Include sub folders
               --sort <order>     The order files merge in: name, name-desc, modified, modified-desc, created or

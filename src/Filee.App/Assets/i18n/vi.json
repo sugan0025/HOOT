@@ -1589,5 +1589,10 @@
   "presets.merged_cells.Smart": "Thông minh: gộp tiêu đề, điền các hàng",
   "presets.merged_cells.Keep": "Giữ nguyên tất cả ô gộp",
   "presets.merged_cells.Fill": "Bỏ gộp và điền",
-  "presets.merged_cells_hint": "Dành cho bảng từ PDF, tài liệu Word (DOCX) hoặc trang web (HTML). Thông minh: các hàng tiêu đề và ô trải qua nhiều cột vẫn được gộp; ô trải qua nhiều hàng bên dưới tiêu đề (một danh mục cạnh các mục của nó) được bỏ gộp và văn bản được ghi vào mọi hàng, để mỗi hàng đọc trọn vẹn trong bộ lọc và PivotTable. Các số vẫn được gộp, nên tổng không đổi.\nGiữ nguyên tất cả ô gộp: như tài liệu vẽ.\nBỏ gộp và điền: không có ô gộp; mỗi giá trị được lặp lại ở mọi ô mà nó từng phủ."
+  "presets.merged_cells_hint": "Dành cho bảng từ PDF, tài liệu Word (DOCX) hoặc trang web (HTML). Thông minh: các hàng tiêu đề và ô trải qua nhiều cột vẫn được gộp; ô trải qua nhiều hàng bên dưới tiêu đề (một danh mục cạnh các mục của nó) được bỏ gộp và văn bản được ghi vào mọi hàng, để mỗi hàng đọc trọn vẹn trong bộ lọc và PivotTable. Các số vẫn được gộp, nên tổng không đổi.\nGiữ nguyên tất cả ô gộp: như tài liệu vẽ.\nBỏ gộp và điền: không có ô gộp; mỗi giá trị được lặp lại ở mọi ô mà nó từng phủ.",
+  "archive_password.title": "Cần mật khẩu",
+  "archive_password.hint": "Tệp nén này được bảo vệ bằng mật khẩu. Nhập mật khẩu để giải nén. Filee cũng thử nó với các tệp nén khác trong lần chuyển đổi này, rồi quên nó đi.",
+  "archive_password.field": "Mật khẩu",
+  "archive_password.wrong": "Mật khẩu sai. Hãy thử lại.",
+  "archive_password.unpack": "Giải nén"
 }

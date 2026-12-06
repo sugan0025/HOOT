@@ -1589,5 +1589,10 @@
   "presets.merged_cells.Smart": "智慧：標題合併，列填滿",
   "presets.merged_cells.Keep": "全部保持合併",
   "presets.merged_cells.Fill": "取消合併並填滿",
-  "presets.merged_cells_hint": "適用於來自 PDF、Word 文件（DOCX）或網頁（HTML）的表格。智慧：標題列與跨欄的儲存格保持合併；標題下方跨列的儲存格（例如項目旁的類別）取消合併，並把文字寫入每一列，讓每一列在篩選與樞紐分析表中都完整可讀。數字保持合併，所以合計不變。\n全部保持合併：與文件中的樣子相同。\n取消合併並填滿：沒有合併儲存格，每個值會在其涵蓋的所有儲存格中重複。"
+  "presets.merged_cells_hint": "適用於來自 PDF、Word 文件（DOCX）或網頁（HTML）的表格。智慧：標題列與跨欄的儲存格保持合併；標題下方跨列的儲存格（例如項目旁的類別）取消合併，並把文字寫入每一列，讓每一列在篩選與樞紐分析表中都完整可讀。數字保持合併，所以合計不變。\n全部保持合併：與文件中的樣子相同。\n取消合併並填滿：沒有合併儲存格，每個值會在其涵蓋的所有儲存格中重複。",
+  "archive_password.title": "需要密碼",
+  "archive_password.hint": "此壓縮檔受密碼保護。輸入密碼即可解壓縮。本次轉換中的其他壓縮檔也會嘗試使用它，結束後即忘記。",
+  "archive_password.field": "密碼",
+  "archive_password.wrong": "密碼錯誤，請再試一次。",
+  "archive_password.unpack": "解壓縮"
 }

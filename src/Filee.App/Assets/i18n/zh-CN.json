@@ -1589,5 +1589,10 @@
   "presets.merged_cells.Smart": "智能：表头合并，行填充",
   "presets.merged_cells.Keep": "全部保持合并",
   "presets.merged_cells.Fill": "取消合并并填充",
-  "presets.merged_cells_hint": "适用于来自 PDF、Word 文档（DOCX）或网页（HTML）的表格。智能：表头行和跨列的单元格保持合并；表头下方跨行的单元格（如项目旁的类别）取消合并，并把文字写入每一行，使每一行在筛选和数据透视表中都完整可读。数字保持合并，所以合计不变。\n全部保持合并：与文档中的样子一致。\n取消合并并填充：没有合并单元格，每个值在其覆盖的所有单元格中重复。"
+  "presets.merged_cells_hint": "适用于来自 PDF、Word 文档（DOCX）或网页（HTML）的表格。智能：表头行和跨列的单元格保持合并；表头下方跨行的单元格（如项目旁的类别）取消合并，并把文字写入每一行，使每一行在筛选和数据透视表中都完整可读。数字保持合并，所以合计不变。\n全部保持合并：与文档中的样子一致。\n取消合并并填充：没有合并单元格，每个值在其覆盖的所有单元格中重复。",
+  "archive_password.title": "需要密码",
+  "archive_password.hint": "此压缩包受密码保护。输入密码即可解压。本次转换中的其他压缩包也会尝试使用它，结束后即忘记。",
+  "archive_password.field": "密码",
+  "archive_password.wrong": "密码错误，请重试。",
+  "archive_password.unpack": "解压"
 }

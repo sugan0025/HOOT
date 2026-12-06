@@ -1589,5 +1589,10 @@
   "presets.merged_cells.Smart": "Inteligentnie: scal nagłówki, wypełnij wiersze",
   "presets.merged_cells.Keep": "Zachowaj wszystkie scalone",
   "presets.merged_cells.Fill": "Rozdziel i wypełnij",
-  "presets.merged_cells_hint": "Dla tabel z PDF, dokumentu Word (DOCX) lub strony internetowej (HTML). Inteligentnie: wiersze nagłówka i komórki na kilka kolumn pozostają scalone; komórka na kilka wierszy pod nagłówkiem (kategoria obok swoich pozycji) jest rozdzielana, a jej tekst wpisywany w każdy wiersz, aby każdy wiersz był czytelny w całości w filtrach i tabelach przestawnych. Liczby pozostają scalone, więc sumy się nie zmieniają.\nZachowaj wszystkie scalone: tak, jak rysuje to dokument.\nRozdziel i wypełnij: bez scalonych komórek; każda wartość powtarza się we wszystkich komórkach, które zajmowała."
+  "presets.merged_cells_hint": "Dla tabel z PDF, dokumentu Word (DOCX) lub strony internetowej (HTML). Inteligentnie: wiersze nagłówka i komórki na kilka kolumn pozostają scalone; komórka na kilka wierszy pod nagłówkiem (kategoria obok swoich pozycji) jest rozdzielana, a jej tekst wpisywany w każdy wiersz, aby każdy wiersz był czytelny w całości w filtrach i tabelach przestawnych. Liczby pozostają scalone, więc sumy się nie zmieniają.\nZachowaj wszystkie scalone: tak, jak rysuje to dokument.\nRozdziel i wypełnij: bez scalonych komórek; każda wartość powtarza się we wszystkich komórkach, które zajmowała.",
+  "archive_password.title": "Wymagane hasło",
+  "archive_password.hint": "To archiwum jest chronione hasłem. Wpisz hasło, aby je rozpakować. Filee spróbuje go też dla innych archiwów tej konwersji, a potem je zapomni.",
+  "archive_password.field": "Hasło",
+  "archive_password.wrong": "Hasło jest nieprawidłowe. Spróbuj ponownie.",
+  "archive_password.unpack": "Rozpakuj"
 }

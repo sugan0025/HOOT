@@ -23,6 +23,9 @@ internal sealed record CliOptions
     public Filee.Core.Presets.MergedCells? MergedCells { get; set; }
     public string? Pages { get; set; }
 
+    /// <summary>--password: of the encrypted archives to unpack (#1791); "-" reads it from the input.</summary>
+    public string? ArchivePassword { get; set; }
+
     /// <summary>--split-every: PDF → PDF in files of this many pages (#1259).</summary>
     public int? SplitEvery { get; set; }
 
@@ -58,19 +61,57 @@ internal sealed record CliOptions
             return options;
         }
 
+        var onlyInputs = false;
         for (var i = 1; i < args.Count; i++)
         {
             var arg = args[i];
+            if (onlyInputs)
+            {
+                options.Inputs.Add(arg);
+                continue;
+            }
+            if (arg == "--")
+            {
+                onlyInputs = true;
+                continue;
+            }
+
+            var name = arg;
+            string? attached = null;
+            var equals = arg.StartsWith("--", StringComparison.Ordinal) ? arg.IndexOf('=') : -1;
+            if (equals > 2)
+            {
+                name = arg[..equals];
+                attached = arg[(equals + 1)..];
+            }
+            var attachedUsed = false;
+
             string? Value()
             {
+                if (attached is not null)
+                {
+                    attachedUsed = true;
+                    if (attached.Length > 0)
+                        return attached;
+                    options.Error ??= $"{name} needs a value.";
+                    return null;
+                }
                 if (i + 1 < args.Count)
                     return args[++i];
                 options.Error ??= $"{arg} needs a value.";
                 return null;
             }
 
-            switch (arg.ToLowerInvariant())
+            switch (name.ToLowerInvariant())
             {
+                case "--password":
+                    // Taken as it is, also when it starts with a dash ("-" reads it from the input).
+                    if (attached is not null)
+                        attachedUsed = true;
+                    options.ArchivePassword = attached ?? (i + 1 < args.Count ? args[++i] : null);
+                    if (string.IsNullOrEmpty(options.ArchivePassword))
+                        options.Error ??= "--password needs a value.";
+                    break;
                 case "--merged-cells":
                     var merged = Value()?.ToLowerInvariant();
                     if (merged == "smart") options.MergedCells = Filee.Core.Presets.MergedCells.Smart;
@@ -194,6 +235,8 @@ internal sealed record CliOptions
                         options.Inputs.Add(arg);
                     break;
             }
+            if (attached is not null && !attachedUsed)
+                options.Error ??= $"Unknown option '{arg}'.";
         }
 
         options.Error ??= options.Command switch

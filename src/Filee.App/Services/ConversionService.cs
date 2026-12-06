@@ -72,6 +72,12 @@ public sealed class ConversionService
     public event EventHandler<ConversionJob>? JobProgressChanged;
     public event EventHandler<ConversionJob>? JobFinishedOnUi;
 
+    /// <summary>
+    /// Asks for the password of an encrypted archive in a job the user started (#1791). Watched folders don't ask: no
+    /// one may be at the computer, so such a file fails as before.
+    /// </summary>
+    public Func<ArchivePasswordRequest, CancellationToken, Task<string?>>? AskArchivePassword { get; set; }
+
     /// <summary>Starts converting files with a preset.</summary>
     /// <param name="files">Source files.</param>
     /// <param name="preset">Preset to apply.</param>
@@ -109,7 +115,7 @@ public sealed class ConversionService
             // A file that came in through a shortcut is saved next to the shortcut, not next to its target (#1706).
             preset = Filee.Core.Platform.ShortcutFolders.Shared.Apply(preset, files);
         }
-        var job = _queue.Enqueue(files, preset, _loc.DisplayName(preset), fetcher);
+        var job = _queue.Enqueue(files, preset, _loc.DisplayName(preset), fetcher, AskArchivePassword);
         if (toClipboard)
         {
             _clipboardJobs[job.Id] = 0;
