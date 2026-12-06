@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bikubisch)",
   "presets.resize_filter.Bilinear": "Bilinear",
   "presets.resize_filter.Box": "Box",
-  "presets.resize_filter.Nearest": "Nächster Nachbar (Pixel-Art)"
+  "presets.resize_filter.Nearest": "Nächster Nachbar (Pixel-Art)",
+  "notice.scan_without_text": "Ohne durchsuchbaren Text gespeichert: Texterkennung braucht Tesseract (Einstellungen → Engines)",
+  "preset.clean_scan": "Sauberer Scan",
+  "presets.clean_scan": "Wie ein Scan aufbereiten",
+  "presets.clean_scan.Off": "Aus",
+  "presets.clean_scan.Colour": "Farbe",
+  "presets.clean_scan.Grey": "Grau",
+  "presets.clean_scan.BlackAndWhite": "Schwarzweiß",
+  "presets.clean_scan_hint": "Fotos von Papierseiten: gerade gerichtet, Rand abgeschnitten, Schatten und ungleichmäßiges Licht ausgeglichen. Schwarzweiß macht farbige Stempel schwarz: dafür Grau oder Farbe verwenden."
 }

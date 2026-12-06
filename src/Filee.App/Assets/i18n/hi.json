@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (बाइक्यूबिक)",
   "presets.resize_filter.Bilinear": "बाइलीनियर",
   "presets.resize_filter.Box": "बॉक्स",
-  "presets.resize_filter.Nearest": "निकटतम पड़ोसी (पिक्सेल आर्ट)"
+  "presets.resize_filter.Nearest": "निकटतम पड़ोसी (पिक्सेल आर्ट)",
+  "notice.scan_without_text": "खोजने योग्य टेक्स्ट के बिना सहेजा गया: पहचान के लिए Tesseract चाहिए (सेटिंग्स → इंजन)",
+  "preset.clean_scan": "साफ़ स्कैन",
+  "presets.clean_scan": "स्कैन जैसा साफ़ करें",
+  "presets.clean_scan.Off": "बंद",
+  "presets.clean_scan.Colour": "रंगीन",
+  "presets.clean_scan.Grey": "ग्रे",
+  "presets.clean_scan.BlackAndWhite": "श्वेत-श्याम",
+  "presets.clean_scan_hint": "काग़ज़ के पन्नों की तस्वीरें: सीधी की जाती हैं, किनारा काटा जाता है, छाया और असमान रोशनी बराबर की जाती है। श्वेत-श्याम रंगीन मुहरों को काला कर देता है: उनके लिए ग्रे या रंगीन चुनें।"
 }

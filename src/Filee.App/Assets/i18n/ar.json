@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (تكعيبي ثنائي)",
   "presets.resize_filter.Bilinear": "خطي ثنائي",
   "presets.resize_filter.Box": "صندوقي",
-  "presets.resize_filter.Nearest": "الجار الأقرب (فن البكسل)"
+  "presets.resize_filter.Nearest": "الجار الأقرب (فن البكسل)",
+  "notice.scan_without_text": "حُفظ دون نص قابل للبحث: التعرّف عليه يحتاج Tesseract (الإعدادات ← المحركات)",
+  "preset.clean_scan": "مسح نظيف",
+  "presets.clean_scan": "تنظيف كمسح ضوئي",
+  "presets.clean_scan.Off": "إيقاف",
+  "presets.clean_scan.Colour": "ألوان",
+  "presets.clean_scan.Grey": "رمادي",
+  "presets.clean_scan.BlackAndWhite": "أبيض وأسود",
+  "presets.clean_scan_hint": "صور صفحات الورق: تُعدَّل استقامتها وتُقص حوافها ويُوحَّد الظل والإضاءة غير المتساوية. الأبيض والأسود يجعل الأختام الملونة سوداء: استخدم الرمادي أو الألوان لها."
 }

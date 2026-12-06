@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (雙立方)",
   "presets.resize_filter.Bilinear": "雙線性",
   "presets.resize_filter.Box": "盒狀",
-  "presets.resize_filter.Nearest": "最近鄰 (像素畫)"
+  "presets.resize_filter.Nearest": "最近鄰 (像素畫)",
+  "notice.scan_without_text": "已儲存，但沒有可搜尋的文字：辨識文字需要 Tesseract（設定 → 轉換引擎）",
+  "preset.clean_scan": "清晰掃描",
+  "presets.clean_scan": "整理成掃描檔",
+  "presets.clean_scan.Off": "關",
+  "presets.clean_scan.Colour": "彩色",
+  "presets.clean_scan.Grey": "灰階",
+  "presets.clean_scan.BlackAndWhite": "黑白",
+  "presets.clean_scan_hint": "紙張照片：拉正、裁掉邊框、消除陰影和不均勻的光線。黑白會把彩色印章變成黑色：有印章時請用灰階或彩色。"
 }

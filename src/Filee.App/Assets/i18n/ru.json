@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (бикубический)",
   "presets.resize_filter.Bilinear": "Билинейный",
   "presets.resize_filter.Box": "Box",
-  "presets.resize_filter.Nearest": "Ближайший сосед (пиксель-арт)"
+  "presets.resize_filter.Nearest": "Ближайший сосед (пиксель-арт)",
+  "notice.scan_without_text": "Сохранено без текста для поиска: для распознавания нужен Tesseract (Настройки → Движки)",
+  "preset.clean_scan": "Чистый скан",
+  "presets.clean_scan": "Обработать как скан",
+  "presets.clean_scan.Off": "Выкл.",
+  "presets.clean_scan.Colour": "Цвет",
+  "presets.clean_scan.Grey": "Серый",
+  "presets.clean_scan.BlackAndWhite": "Чёрно-белый",
+  "presets.clean_scan_hint": "Фото бумажных страниц: выровнены, рамка обрезана, тени и неравномерный свет сглажены. Чёрно-белый режим делает цветные печати чёрными: для них выберите «Серый» или «Цвет»."
 }

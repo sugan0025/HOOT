@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (dwusześcienny)",
   "presets.resize_filter.Bilinear": "Dwuliniowy",
   "presets.resize_filter.Box": "Box",
-  "presets.resize_filter.Nearest": "Najbliższy sąsiad (pixel art)"
+  "presets.resize_filter.Nearest": "Najbliższy sąsiad (pixel art)",
+  "notice.scan_without_text": "Zapisano bez tekstu do wyszukiwania: rozpoznawanie wymaga Tesseract (Ustawienia → Silniki)",
+  "preset.clean_scan": "Czysty skan",
+  "presets.clean_scan": "Popraw jak skan",
+  "presets.clean_scan.Off": "Wył.",
+  "presets.clean_scan.Colour": "Kolor",
+  "presets.clean_scan.Grey": "Szarość",
+  "presets.clean_scan.BlackAndWhite": "Czarno-białe",
+  "presets.clean_scan_hint": "Zdjęcia stron papieru: wyprostowane, z obciętą ramką, z wyrównanym cieniem i nierównym światłem. Czarno-białe zmienia kolorowe pieczątki na czarne: do nich użyj Szarości lub Koloru."
 }

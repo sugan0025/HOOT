@@ -882,12 +882,25 @@ public sealed partial class JobQueue : IAsyncDisposable
         // "Recognize text": Tesseract writes a searchable PDF first, read on into DOCX, TXT, … from there. Also for the
         // PDFs that are merged into one.
         var ocr = (finalOutput || target == "pdf") && runWith.RecognizesTextOf(from.Id);
+        // "Clean scan" (#1512): the page is cleaned into a picture first and the text recognized on that, a JPEG for colour
+        // and grey, a 1-bit PNG for black and white.
+        var cleanScan = runWith.Image.CleanScan;
+        var ocrThrough = !ocr || cleanScan == CleanScanMode.Off || FormatRegistry.FindById(from.Id)?.Category != FormatCategory.Image ? null
+            : cleanScan == CleanScanMode.BlackAndWhite ? "png" : "jpg";
         // "Metadata": only an engine that writes the metadata and nothing else, never a route that re-encodes the file.
         // An envelope has no such edge: opening it for the file inside would drop the changes without a word.
         var metadata = finalOutput && runWith.EditsMetadata;
         var route = opener is null || metadata
-            ? planner.Plan(source.Id, target, frames, motionPhoto: motionPhoto, livePhoto: livePhoto, ocr: ocr, caption: caption, metadata: metadata)
+            ? planner.Plan(source.Id, target, frames, motionPhoto: motionPhoto, livePhoto: livePhoto, ocr: ocr, caption: caption, metadata: metadata, ocrThrough: ocrThrough)
             : planner.PlanThrough(source.Id, from.Id, target, frames, motionPhoto: motionPhoto, livePhoto: livePhoto, ocr: ocr, caption: caption);
+        // A clean scan without Tesseract is still made, without its text (#1512).
+        var scanWithoutText = false;
+        if (route is null && ocrThrough is not null && opener is null)
+        {
+            ocr = false;
+            route = planner.Plan(source.Id, target, frames, motionPhoto: motionPhoto, livePhoto: livePhoto, caption: caption, metadata: metadata);
+            scanWithoutText = route is not null;
+        }
         if (route is null)
             return Fail(file, "error.no_route", $"{from.Id} → {target}",
                 new RouteRequest(from.Id, target, Frames: frames, MotionPhoto: motionPhoto, LivePhoto: livePhoto, Ocr: ocr, Metadata: metadata));
@@ -923,7 +936,9 @@ public sealed partial class JobQueue : IAsyncDisposable
         // Rotate / flip: only an engine that turns images does it. Without one the file would come out unturned
         // (a PDF or a video re-encoded "as rotated"); with two in the route (EPS → PNG → JPG) it would turn twice.
         // Parts of a picture to hide likewise, once: a route that can't cover them must not write the picture uncovered.
-        var turnAt = runWith.Image.ReworksPixels ? route.FirstTransformStep() : -1;
+        // "Clean scan" likewise once (#1512): its level run twice would crush the page; a route without such a step
+        // simply doesn't clean.
+        var turnAt = runWith.Image.ReworksPixels || runWith.Image.CleanScan != CleanScanMode.Off ? route.FirstTransformStep() : -1;
         if (runWith.Image.ReworksPixels && turnAt < 0)
             return Fail(file, CannotReworkKey(runWith.Image), $"{source.Id} → {target}");
         var unturned = turnAt < 0 ? runWith : Unturned(runWith);
@@ -942,6 +957,8 @@ public sealed partial class JobQueue : IAsyncDisposable
             IReadOnlyList<string> inputs = [file.SourcePath];
             // "Save as ZIP": the last step writes into the work folder and the files are packed into one ZIP afterwards.
             var zipResult = finalOutput && runWith.Output.ZipResult;
+            if (scanWithoutText)
+                file.NoticeKey = "notice.scan_without_text";
             for (var s = 0; s < route.Steps.Count; s++)
             {
                 var step = route.Steps[s];
@@ -1136,6 +1153,7 @@ public sealed partial class JobQueue : IAsyncDisposable
             copy.Image.HiddenAreas = null;
             copy.Image.Annotations = null;
             copy.Image.Backdrop = null;
+            copy.Image.CleanScan = CleanScanMode.Off;
             return copy;
         }
 

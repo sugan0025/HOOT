@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (बाइक्युबिक)",
   "presets.resize_filter.Bilinear": "बाइलिनियर",
   "presets.resize_filter.Box": "बक्स",
-  "presets.resize_filter.Nearest": "नजिकको छिमेकी (पिक्सेल आर्ट)"
+  "presets.resize_filter.Nearest": "नजिकको छिमेकी (पिक्सेल आर्ट)",
+  "notice.scan_without_text": "खोज्न मिल्ने पाठ बिना सुरक्षित गरियो: पहिचानका लागि Tesseract चाहिन्छ (सेटिङ → इन्जिन)",
+  "preset.clean_scan": "सफा स्क्यान",
+  "presets.clean_scan": "स्क्यान जस्तै सफा गर्नुहोस्",
+  "presets.clean_scan.Off": "बन्द",
+  "presets.clean_scan.Colour": "रङ्गीन",
+  "presets.clean_scan.Grey": "खैरो",
+  "presets.clean_scan.BlackAndWhite": "कालो-सेतो",
+  "presets.clean_scan_hint": "कागजका पानाका फोटो: सिधा पारिन्छ, किनारा काटिन्छ, छाया र असमान उज्यालो मिलाइन्छ। कालो-सेतोले रङ्गीन छापलाई कालो बनाउँछ: तिनका लागि खैरो वा रङ्गीन रोज्नुहोस्।"
 }

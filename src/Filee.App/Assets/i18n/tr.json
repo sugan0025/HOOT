@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bikübik)",
   "presets.resize_filter.Bilinear": "Bilineer",
   "presets.resize_filter.Box": "Kutu",
-  "presets.resize_filter.Nearest": "En yakın komşu (piksel sanatı)"
+  "presets.resize_filter.Nearest": "En yakın komşu (piksel sanatı)",
+  "notice.scan_without_text": "Aranabilir metin olmadan kaydedildi: tanıma için Tesseract gerekir (Ayarlar → Motorlar)",
+  "preset.clean_scan": "Temiz tarama",
+  "presets.clean_scan": "Tarama gibi temizle",
+  "presets.clean_scan.Off": "Kapalı",
+  "presets.clean_scan.Colour": "Renkli",
+  "presets.clean_scan.Grey": "Gri",
+  "presets.clean_scan.BlackAndWhite": "Siyah beyaz",
+  "presets.clean_scan_hint": "Kâğıt sayfa fotoğrafları: düzeltilir, kenarı kırpılır, gölge ve düzensiz ışık dengelenir. Siyah beyaz renkli damgaları siyaha çevirir: onlar için Gri veya Renkli kullanın."
 }

@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (ไบคิวบิก)",
   "presets.resize_filter.Bilinear": "ไบลิเนียร์",
   "presets.resize_filter.Box": "Box",
-  "presets.resize_filter.Nearest": "เพื่อนบ้านใกล้สุด (พิกเซลอาร์ต)"
+  "presets.resize_filter.Nearest": "เพื่อนบ้านใกล้สุด (พิกเซลอาร์ต)",
+  "notice.scan_without_text": "บันทึกแล้วแต่ไม่มีข้อความที่ค้นหาได้: การจดจำข้อความต้องใช้ Tesseract (การตั้งค่า → เอนจิน)",
+  "preset.clean_scan": "สแกนสะอาด",
+  "presets.clean_scan": "ปรับให้เหมือนสแกน",
+  "presets.clean_scan.Off": "ปิด",
+  "presets.clean_scan.Colour": "สี",
+  "presets.clean_scan.Grey": "สีเทา",
+  "presets.clean_scan.BlackAndWhite": "ขาวดำ",
+  "presets.clean_scan_hint": "รูปถ่ายหน้ากระดาษ: จัดให้ตรง ตัดขอบ และเกลี่ยเงากับแสงที่ไม่สม่ำเสมอ ขาวดำจะทำให้ตราประทับสีกลายเป็นสีดำ: ถ้ามีตราประทับให้ใช้สีเทาหรือสี"
 }

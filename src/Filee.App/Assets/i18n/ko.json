@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (바이큐빅)",
   "presets.resize_filter.Bilinear": "바이리니어",
   "presets.resize_filter.Box": "박스",
-  "presets.resize_filter.Nearest": "최근접 이웃 (픽셀 아트)"
+  "presets.resize_filter.Nearest": "최근접 이웃 (픽셀 아트)",
+  "notice.scan_without_text": "검색 가능한 텍스트 없이 저장했어요: 글자를 인식하려면 Tesseract가 필요해요 (설정 → 변환 엔진)",
+  "preset.clean_scan": "깨끗한 스캔",
+  "presets.clean_scan": "스캔처럼 정리",
+  "presets.clean_scan.Off": "끔",
+  "presets.clean_scan.Colour": "컬러",
+  "presets.clean_scan.Grey": "회색조",
+  "presets.clean_scan.BlackAndWhite": "흑백 (1비트)",
+  "presets.clean_scan_hint": "종이를 찍은 사진을 반듯하게 세우고 테두리를 잘라내고 그림자와 고르지 않은 빛을 없애요. 흑백은 색 도장도 검게 만들어요: 도장이 있으면 회색조나 컬러를 쓰세요."
 }

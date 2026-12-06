@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bicubico)",
   "presets.resize_filter.Bilinear": "Bilineare",
   "presets.resize_filter.Box": "Box",
-  "presets.resize_filter.Nearest": "Vicino più prossimo (pixel art)"
+  "presets.resize_filter.Nearest": "Vicino più prossimo (pixel art)",
+  "notice.scan_without_text": "Salvato senza testo ricercabile: per riconoscerlo serve Tesseract (Impostazioni → Motori)",
+  "preset.clean_scan": "Scansione pulita",
+  "presets.clean_scan": "Pulisci come una scansione",
+  "presets.clean_scan.Off": "No",
+  "presets.clean_scan.Colour": "Colore",
+  "presets.clean_scan.Grey": "Grigio",
+  "presets.clean_scan.BlackAndWhite": "Bianco e nero",
+  "presets.clean_scan_hint": "Foto di pagine di carta: raddrizzate, bordo rifilato, ombre e luce irregolare uniformate. Bianco e nero rende neri i timbri colorati: per quelli usa Grigio o Colore."
 }

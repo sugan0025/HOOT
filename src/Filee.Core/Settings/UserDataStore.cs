@@ -1113,6 +1113,14 @@ internal static class SettingsMigrations
                 changed = true;
             }
         }
+        // v84: "Clean scan" (#1512), after "Searchable PDF" as in a new library, on no donut.
+        if (from < 84 && presets.All(p => p.Id != "clean-scan"))
+        {
+            var scan = BuiltInData.CreatePresets().Single(p => p.Id == "clean-scan");
+            var afterOcr = presets.FindIndex(p => p.Id == "searchable-pdf");
+            presets.Insert(afterOcr < 0 ? presets.Count : afterOcr + 1, scan);
+            changed = true;
+        }
         return changed;
     }
 

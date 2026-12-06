@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bicúbico)",
   "presets.resize_filter.Bilinear": "Bilineal",
   "presets.resize_filter.Box": "Caja",
-  "presets.resize_filter.Nearest": "Vecino más cercano (pixel art)"
+  "presets.resize_filter.Nearest": "Vecino más cercano (pixel art)",
+  "notice.scan_without_text": "Guardado sin texto buscable: reconocerlo necesita Tesseract (Ajustes → Motores)",
+  "preset.clean_scan": "Escaneo limpio",
+  "presets.clean_scan": "Limpiar como un escaneo",
+  "presets.clean_scan.Off": "No",
+  "presets.clean_scan.Colour": "Color",
+  "presets.clean_scan.Grey": "Gris",
+  "presets.clean_scan.BlackAndWhite": "Blanco y negro",
+  "presets.clean_scan_hint": "Fotos de páginas de papel: enderezadas, sin borde, con las sombras y la luz desigual igualadas. Blanco y negro vuelve negros los sellos de color: para ellos usa Gris o Color."
 }

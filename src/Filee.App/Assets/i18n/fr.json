@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bicubique)",
   "presets.resize_filter.Bilinear": "Bilinéaire",
   "presets.resize_filter.Box": "Boîte",
-  "presets.resize_filter.Nearest": "Plus proche voisin (pixel art)"
+  "presets.resize_filter.Nearest": "Plus proche voisin (pixel art)",
+  "notice.scan_without_text": "Enregistré sans texte recherchable : la reconnaissance nécessite Tesseract (Paramètres → Moteurs)",
+  "preset.clean_scan": "Scan propre",
+  "presets.clean_scan": "Nettoyer comme un scan",
+  "presets.clean_scan.Off": "Non",
+  "presets.clean_scan.Colour": "Couleur",
+  "presets.clean_scan.Grey": "Gris",
+  "presets.clean_scan.BlackAndWhite": "Noir et blanc",
+  "presets.clean_scan_hint": "Photos de pages papier : redressées, bord rogné, ombres et lumière inégale atténuées. Noir et blanc rend les tampons de couleur noirs : pour ceux-ci, utilisez Gris ou Couleur."
 }

@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bicúbico)",
   "presets.resize_filter.Bilinear": "Bilinear",
   "presets.resize_filter.Box": "Caixa",
-  "presets.resize_filter.Nearest": "Vizinho mais próximo (pixel art)"
+  "presets.resize_filter.Nearest": "Vizinho mais próximo (pixel art)",
+  "notice.scan_without_text": "Guardado sem texto pesquisável: reconhecê-lo precisa do Tesseract (Definições → Motores)",
+  "preset.clean_scan": "Digitalização limpa",
+  "presets.clean_scan": "Limpar como digitalização",
+  "presets.clean_scan.Off": "Desligado",
+  "presets.clean_scan.Colour": "Cor",
+  "presets.clean_scan.Grey": "Cinzento",
+  "presets.clean_scan.BlackAndWhite": "Preto e branco",
+  "presets.clean_scan_hint": "Fotos de páginas de papel: endireitadas, margem cortada, sombras e luz irregular uniformizadas. Preto e branco torna pretos os carimbos coloridos: para esses use Cinzento ou Cor."
 }

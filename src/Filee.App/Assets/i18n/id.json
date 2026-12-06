@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (bikubik)",
   "presets.resize_filter.Bilinear": "Bilinear",
   "presets.resize_filter.Box": "Box",
-  "presets.resize_filter.Nearest": "Tetangga terdekat (pixel art)"
+  "presets.resize_filter.Nearest": "Tetangga terdekat (pixel art)",
+  "notice.scan_without_text": "Disimpan tanpa teks yang bisa dicari: mengenalinya perlu Tesseract (Pengaturan → Mesin)",
+  "preset.clean_scan": "Pindaian bersih",
+  "presets.clean_scan": "Rapikan seperti pindaian",
+  "presets.clean_scan.Off": "Mati",
+  "presets.clean_scan.Colour": "Warna",
+  "presets.clean_scan.Grey": "Abu-abu",
+  "presets.clean_scan.BlackAndWhite": "Hitam putih",
+  "presets.clean_scan_hint": "Foto halaman kertas: diluruskan, tepinya dipangkas, bayangan dan cahaya tidak rata diratakan. Hitam putih membuat stempel berwarna menjadi hitam: untuk itu pakai Abu-abu atau Warna."
 }

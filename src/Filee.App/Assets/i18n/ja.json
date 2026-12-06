@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (バイキュービック)",
   "presets.resize_filter.Bilinear": "バイリニア",
   "presets.resize_filter.Box": "ボックス",
-  "presets.resize_filter.Nearest": "ニアレストネイバー (ピクセルアート)"
+  "presets.resize_filter.Nearest": "ニアレストネイバー (ピクセルアート)",
+  "notice.scan_without_text": "検索可能なテキストなしで保存しました: 文字認識には Tesseract が必要です (「設定」→「変換エンジン」)",
+  "preset.clean_scan": "きれいなスキャン",
+  "presets.clean_scan": "スキャン風に整える",
+  "presets.clean_scan.Off": "オフ",
+  "presets.clean_scan.Colour": "カラー",
+  "presets.clean_scan.Grey": "グレー",
+  "presets.clean_scan.BlackAndWhite": "白黒",
+  "presets.clean_scan_hint": "紙を撮った写真をまっすぐにし、周りの余白を切り取り、影やむらのある光を均します。白黒ではカラーの印鑑も黒になります: 印鑑があるときはグレーかカラーを使ってください。"
 }

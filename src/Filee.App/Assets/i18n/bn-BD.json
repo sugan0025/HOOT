@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (বাইকিউবিক)",
   "presets.resize_filter.Bilinear": "বাইলিনিয়ার",
   "presets.resize_filter.Box": "বক্স",
-  "presets.resize_filter.Nearest": "নিকটতম প্রতিবেশী (পিক্সেল আর্ট)"
+  "presets.resize_filter.Nearest": "নিকটতম প্রতিবেশী (পিক্সেল আর্ট)",
+  "notice.scan_without_text": "খোঁজার মতো লেখা ছাড়াই সংরক্ষিত: লেখা চিনতে Tesseract লাগবে (সেটিংস → ইঞ্জিন)",
+  "preset.clean_scan": "পরিষ্কার স্ক্যান",
+  "presets.clean_scan": "স্ক্যানের মতো পরিষ্কার করুন",
+  "presets.clean_scan.Off": "বন্ধ",
+  "presets.clean_scan.Colour": "রঙিন",
+  "presets.clean_scan.Grey": "ধূসর",
+  "presets.clean_scan.BlackAndWhite": "সাদা-কালো",
+  "presets.clean_scan_hint": "কাগজের পাতার ছবি: সোজা করা হয়, কিনারা কাটা হয়, ছায়া আর অসমান আলো সমান করা হয়। সাদা-কালো রঙিন সিলকে কালো করে দেয়: সেগুলোর জন্য ধূসর বা রঙিন বেছে নিন।"
 }

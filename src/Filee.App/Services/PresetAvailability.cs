@@ -260,12 +260,17 @@ public sealed class PresetAvailability
         bool Possible(RoutePlanner planner) => formats.Any(f =>
         {
             var target = TargetFor(f);
+            // A clean scan into a PDF cleans photos only: a PDF or a document would just be merged or converted (#1512).
+            if (preset.TargetFormat == "pdf" && preset.Image.CleanScan != CleanScanMode.Off
+                && f.Category != FormatCategory.Image)
+                return false;
             if (merge && f.Id == "pdf" && !turns && !preset.RecognizesTextOf(f.Id))
                 return true; // merged as it is
             var frames = preset.SavesFramesOf(f.Id);
             var motion = preset.ExtractsMotionOf(f.Id);
             var live = preset.MakesLivePhotoOf(f.Id);
-            var ocr = preset.RecognizesTextOf(f.Id);
+            // A clean scan of a picture is made without Tesseract too, only without its text (#1512).
+            var ocr = preset.RecognizesTextOf(f.Id) && (preset.Image.CleanScan == CleanScanMode.Off || f.Id == "pdf");
             if (!turns)
                 return planner.CanConvert(f.Id, target, frames, motionPhoto: motion, livePhoto: live, ocr: ocr);
             // Rotate / flip: a route only counts when an engine on it turns images (not a PDF or a video copied).

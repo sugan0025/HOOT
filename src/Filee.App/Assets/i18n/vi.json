@@ -1603,5 +1603,13 @@
   "presets.resize_filter.CatmullRom": "Catmull-Rom (song lập phương)",
   "presets.resize_filter.Bilinear": "Song tuyến",
   "presets.resize_filter.Box": "Hộp",
-  "presets.resize_filter.Nearest": "Láng giềng gần nhất (pixel art)"
+  "presets.resize_filter.Nearest": "Láng giềng gần nhất (pixel art)",
+  "notice.scan_without_text": "Đã lưu nhưng không có văn bản tìm kiếm được: nhận dạng cần Tesseract (Cài đặt → Công cụ)",
+  "preset.clean_scan": "Bản quét sạch",
+  "presets.clean_scan": "Làm sạch như bản quét",
+  "presets.clean_scan.Off": "Tắt",
+  "presets.clean_scan.Colour": "Màu",
+  "presets.clean_scan.Grey": "Xám",
+  "presets.clean_scan.BlackAndWhite": "Đen trắng",
+  "presets.clean_scan_hint": "Ảnh chụp trang giấy: được làm thẳng, cắt viền, làm đều bóng đổ và ánh sáng không đều. Đen trắng biến con dấu màu thành màu đen: với con dấu hãy dùng Xám hoặc Màu."
 }
