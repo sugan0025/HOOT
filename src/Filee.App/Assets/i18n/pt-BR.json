@@ -1582,5 +1582,6 @@
   "pdf_text_editor.choose_pdf": "Choose a PDF file to edit its existing text.",
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Slides para Markdown (mecanismo integrado)",
-  "engine.slides-md.description": "Slides do PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) em Markdown, uma seção por slide: títulos, listas, tabelas, imagens e anotações do apresentador, pronto para o reveal.js."
+  "engine.slides-md.description": "Slides do PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) em Markdown, uma seção por slide: títulos, listas, tabelas, imagens e anotações do apresentador, pronto para o reveal.js.",
+  "error.grayscale_needs_ghostscript": "Instale o Ghostscript em Configurações → Motores para deixar PDFs em tons de cinza."
 }

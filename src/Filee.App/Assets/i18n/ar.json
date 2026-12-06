@@ -1582,5 +1582,6 @@
   "pdf_text_editor.choose_pdf": "Choose a PDF file to edit its existing text.",
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "الشرائح إلى Markdown (built-in)",
-  "engine.slides-md.description": "شرائح PowerPoint (PPTX وPPTM وPOTX وPOTM وPPSX) إلى Markdown، قسم لكل شريحة: العناوين والقوائم والجداول والصور وملاحظات المتحدث، جاهزة لـ reveal.js."
+  "engine.slides-md.description": "شرائح PowerPoint (PPTX وPPTM وPOTX وPOTM وPPSX) إلى Markdown، قسم لكل شريحة: العناوين والقوائم والجداول والصور وملاحظات المتحدث، جاهزة لـ reveal.js.",
+  "error.grayscale_needs_ghostscript": "ثبّت Ghostscript من الإعدادات ← المحركات لتحويل ملفات PDF إلى تدرّج الرمادي."
 }

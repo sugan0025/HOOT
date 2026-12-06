@@ -1582,5 +1582,6 @@
   "pdf_text_editor.choose_pdf": "Choose a PDF file to edit its existing text.",
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Slide ke Markdown (bawaan)",
-  "engine.slides-md.description": "Slide PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) ke Markdown, satu bagian per slide: judul, daftar, tabel, gambar, dan catatan pembicara, siap untuk reveal.js."
+  "engine.slides-md.description": "Slide PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) ke Markdown, satu bagian per slide: judul, daftar, tabel, gambar, dan catatan pembicara, siap untuk reveal.js.",
+  "error.grayscale_needs_ghostscript": "Pasang Ghostscript di Pengaturan → Engine untuk membuat PDF menjadi skala abu-abu."
 }

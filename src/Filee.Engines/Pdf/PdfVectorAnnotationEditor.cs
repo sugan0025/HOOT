@@ -38,7 +38,7 @@ public static class PdfVectorAnnotationEditor
                         throw new ArgumentOutOfRangeException(nameof(marks), $"PDF page {group.Key + 1} does not exist.");
                     Draw(document.Pages[group.Key], group.Select(mark => mark.Mark));
                 }
-                document.Save(temporary);
+                PdfSharpConverter.SaveDated(document, temporary);
             }
             File.Move(temporary, fullPath, overwrite: true);
         }

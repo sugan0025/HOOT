@@ -132,7 +132,7 @@ public static class PdfPageTools
                 if (item.Rotation != 0)
                     page.Rotate = NormaliseRotation(page.Rotate + item.Rotation);
             }
-            output.Save(outputPath);
+            PdfSharpConverter.SaveDated(output, outputPath);
         }
         finally
         {
@@ -187,7 +187,7 @@ public static class PdfPageTools
             PdfSharpConverter.CopyWritable(inputPath, outputPath);
         using var document = PdfSharpConverter.OpenForChanges(outputPath);
         change(document);
-        document.Save(outputPath);
+        PdfSharpConverter.SaveDated(document, outputPath);
     }
 
     private static int NormaliseRotation(int rotation) => ((rotation % 360) + 360) % 360;
@@ -226,7 +226,7 @@ public static class PdfPageTools
         var page = document.AddPage();
         page.Width = XUnit.FromPoint(width);
         page.Height = XUnit.FromPoint(height);
-        document.Save(outputPath);
+        PdfSharpConverter.SaveDated(document, outputPath);
     }
 
     /// <summary>Creates a single-page PDF sized to hold the supplied image (PNG, JPG, WebP, BMP, etc.).</summary>
@@ -243,7 +243,7 @@ public static class PdfPageTools
         page.Height = XUnit.FromPoint(decoded.Height * 72.0 / 96.0);
         using var gfx = XGraphics.FromPdfPage(page);
         gfx.DrawImage(xImage, 0, 0, page.Width.Point, page.Height.Point);
-        document.Save(outputPath);
+        PdfSharpConverter.SaveDated(document, outputPath);
     }
 
     /// <summary>Stamps an image or signature onto a single page copy and saves it to <paramref name="outputPdfPath"/>.</summary>
@@ -269,7 +269,7 @@ public static class PdfPageTools
 
         using var gfx = XGraphics.FromPdfPage(page, XGraphicsPdfPageOptions.Append);
         gfx.DrawImage(xImage, x, y, drawWidth, drawHeight);
-        document.Save(outputPdfPath);
+        PdfSharpConverter.SaveDated(document, outputPdfPath);
     }
 
     private static MemoryStream EncodePngStream(SKBitmap bitmap)

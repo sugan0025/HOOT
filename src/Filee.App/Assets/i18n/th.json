@@ -1582,5 +1582,6 @@
   "pdf_text_editor.choose_pdf": "Choose a PDF file to edit its existing text.",
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "สไลด์เป็น Markdown (built-in)",
-  "engine.slides-md.description": "สไลด์ PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) เป็น Markdown หนึ่งส่วนต่อหนึ่งสไลด์ พร้อมหัวเรื่อง รายการ ตาราง รูปภาพ และบันทึกของผู้บรรยาย ใช้กับ reveal.js ได้ทันที"
+  "engine.slides-md.description": "สไลด์ PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) เป็น Markdown หนึ่งส่วนต่อหนึ่งสไลด์ พร้อมหัวเรื่อง รายการ ตาราง รูปภาพ และบันทึกของผู้บรรยาย ใช้กับ reveal.js ได้ทันที",
+  "error.grayscale_needs_ghostscript": "ติดตั้ง Ghostscript ในการตั้งค่า → เครื่องมือแปลงไฟล์ เพื่อทำ PDF เป็นภาพขาวดำ"
 }

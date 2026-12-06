@@ -1582,5 +1582,6 @@
   "pdf_text_editor.choose_pdf": "Choose a PDF file to edit its existing text.",
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Слайды в Markdown (built-in)",
-  "engine.slides-md.description": "Слайды PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) в Markdown, по разделу на слайд: заголовки, списки, таблицы, изображения и заметки докладчика, готово для reveal.js."
+  "engine.slides-md.description": "Слайды PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) в Markdown, по разделу на слайд: заголовки, списки, таблицы, изображения и заметки докладчика, готово для reveal.js.",
+  "error.grayscale_needs_ghostscript": "Чтобы делать PDF в оттенках серого, установите Ghostscript в разделе Настройки → Движки."
 }

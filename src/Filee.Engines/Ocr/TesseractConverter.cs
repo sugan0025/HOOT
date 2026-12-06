@@ -239,7 +239,7 @@ public sealed class TesseractConverter : IConverter
                 recognized.Add(scan);
                 result.AddPage(scan.Pages[0]);
             }
-            result.Save(output);
+            PdfSharpConverter.SaveDated(result, output);
         }
         finally
         {
@@ -404,7 +404,7 @@ public sealed class TesseractConverter : IConverter
             gfx.DrawImage(image, 0, 0, width, height);
             gfx.DrawImage(text, 0, 0, width, height);
         }
-        document.Save(output);
+        PdfSharpConverter.SaveDated(document, output);
     }
 
     /// <summary>

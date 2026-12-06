@@ -1582,5 +1582,6 @@
   "pdf_text_editor.choose_pdf": "Choose a PDF file to edit its existing text.",
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "スライドを Markdown に (built-in)",
-  "engine.slides-md.description": "PowerPoint のスライド (PPTX、PPTM、POTX、POTM、PPSX) を Markdown に。スライドごとに区切り、タイトル、箇条書き、表、画像、発表者ノートを残します。reveal.js でそのまま使えます。"
+  "engine.slides-md.description": "PowerPoint のスライド (PPTX、PPTM、POTX、POTM、PPSX) を Markdown に。スライドごとに区切り、タイトル、箇条書き、表、画像、発表者ノートを残します。reveal.js でそのまま使えます。",
+  "error.grayscale_needs_ghostscript": "PDF をグレースケールにするには「設定」→「変換エンジン」で Ghostscript をインストールしてください。"
 }

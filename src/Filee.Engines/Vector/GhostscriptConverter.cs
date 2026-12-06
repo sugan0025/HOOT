@@ -112,6 +112,19 @@ public sealed class GhostscriptConverter : IConverter, IImageTransformer
         File.Move(target, output, overwrite: true);
     }
 
+    /// <summary>
+    /// Rewrites a PDF in gray (#1930) with pdfwrite: text stays text, vectors stay vectors, pictures become
+    /// /DeviceGray and annotations stay annotations. Pages are never turned into pictures.
+    /// </summary>
+    internal static async Task GrayPdfAsync(string gs, string input, string output, string workDirectory, CancellationToken cancellationToken,
+        IProgress<double>? progress = null)
+    {
+        var target = Path.Combine(NewScratch(workDirectory), "out.pdf");
+        List<string> args = ["-sDEVICE=pdfwrite", "-sColorConversionStrategy=Gray", "-dProcessColorModel=/DeviceGray", "-dAutoRotatePages=/None"];
+        await RunAsync(gs, args, target, input, cancellationToken, progress);
+        File.Move(target, output, overwrite: true);
+    }
+
     private static async Task<IReadOnlyList<string>> ToPdfAsync(string gs, ConversionStep step, CancellationToken ct, IProgress<double>? progress)
     {
         var output = step.Output.Allocate("pdf");
