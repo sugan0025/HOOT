@@ -69,12 +69,12 @@ public static class BackgroundRemover
         if (width < 2 || height < 2)
             return;
 
-        // CMYK and gray sources are read as RGB so the colour arithmetic below holds.
+        // CMYK, gray, and 1-bit bilevel sources are converted to sRGB/TrueColor so the colour arithmetic and alpha output hold.
         if (image.ColorSpace is not (ColorSpace.sRGB or ColorSpace.RGB))
             image.ColorSpace = ColorSpace.sRGB;
-        byte[]? pixels;
-        using (var collection = image.GetPixels())
-            pixels = collection.ToByteArray(PixelMapping.RGBA);
+        if (image.ColorType == ColorType.Bilevel)
+            image.ColorType = ColorType.TrueColorAlpha;
+        var pixels = PixelBytes.Read(image, PixelMapping.RGBA);
         if (pixels is null)
             return;
 
@@ -308,37 +308,48 @@ public static class BackgroundRemover
     /// </summary>
     private static (float R, float G, float B)? BorderColor(byte[] pixels, int width, int height)
     {
-        var r = new List<byte>();
-        var g = new List<byte>();
-        var b = new List<byte>();
+        Span<int> r = stackalloc int[256];
+        Span<int> g = stackalloc int[256];
+        Span<int> b = stackalloc int[256];
+        var opaque = 0;
         var all = 0;
-        void Add(int x, int y)
-        {
-            all++;
-            var o = (y * width + x) * 4;
-            if (pixels[o + 3] < 128)
-                return;
-            r.Add(pixels[o]);
-            g.Add(pixels[o + 1]);
-            b.Add(pixels[o + 2]);
-        }
         for (var x = 0; x < width; x++)
         {
-            Add(x, 0);
-            Add(x, height - 1);
+            CountBorderPixel(pixels, x, r, g, b, ref opaque, ref all);
+            CountBorderPixel(pixels, (height - 1) * width + x, r, g, b, ref opaque, ref all);
         }
         for (var y = 1; y < height - 1; y++)
         {
-            Add(0, y);
-            Add(width - 1, y);
+            CountBorderPixel(pixels, y * width, r, g, b, ref opaque, ref all);
+            CountBorderPixel(pixels, y * width + width - 1, r, g, b, ref opaque, ref all);
         }
-        return r.Count * 2 < all ? null : (Median(r), Median(g), Median(b));
+        return opaque * 2 < all ? null : (Median(r, opaque), Median(g, opaque), Median(b, opaque));
     }
 
-    private static float Median(List<byte> values)
+    private static void CountBorderPixel(byte[] pixels, int index,
+        Span<int> r, Span<int> g, Span<int> b, ref int opaque, ref int all)
     {
-        values.Sort();
-        return values[values.Count / 2];
+        all++;
+        var o = index * 4;
+        if (pixels[o + 3] < 128)
+            return;
+        r[pixels[o]]++;
+        g[pixels[o + 1]]++;
+        b[pixels[o + 2]]++;
+        opaque++;
+    }
+
+    private static float Median(ReadOnlySpan<int> counts, int count)
+    {
+        var target = count / 2;
+        var seen = 0;
+        for (var v = 0; v < 256; v++)
+        {
+            seen += counts[v];
+            if (seen > target)
+                return v;
+        }
+        return 255;
     }
 
     /// <summary>
@@ -577,9 +588,9 @@ public static class BackgroundRemover
         {
             var grid = new (float R, float G, float B)?[_columns * _rows];
             var dot = _border.R * _border.R + _border.G * _border.G + _border.B * _border.B;
-            var r = new List<byte>();
-            var g = new List<byte>();
-            var b = new List<byte>();
+            Span<int> r = stackalloc int[256];
+            Span<int> g = stackalloc int[256];
+            Span<int> b = stackalloc int[256];
             for (var row = 0; row < _rows; row++)
             {
                 for (var column = 0; column < _columns; column++)
@@ -587,6 +598,7 @@ public static class BackgroundRemover
                     r.Clear();
                     g.Clear();
                     b.Clear();
+                    var matched = 0;
                     var total = 0;
                     var yEnd = Math.Min(height, (row + 1) * _block);
                     var xEnd = Math.Min(width, (column + 1) * _block);
@@ -607,14 +619,15 @@ public static class BackgroundRemover
                             var off = Math.Max(Math.Abs(pr - k * _border.R), Math.Max(Math.Abs(pg - k * _border.G), Math.Abs(pb - k * _border.B)));
                             if (off > 20)
                                 continue;
-                            r.Add(pixels[o]);
-                            g.Add(pixels[o + 1]);
-                            b.Add(pixels[o + 2]);
+                            r[pixels[o]]++;
+                            g[pixels[o + 1]]++;
+                            b[pixels[o + 2]]++;
+                            matched++;
                         }
                     }
                     // Mostly ink: the median would drift towards the ink, so let the neighbours decide.
-                    if (r.Count * 5 >= total * 2)
-                        grid[row * _columns + column] = (Median(r), Median(g), Median(b));
+                    if (matched * 5 >= total * 2)
+                        grid[row * _columns + column] = (Median(r, matched), Median(g, matched), Median(b, matched));
                 }
             }
             return Smooth(Fill(grid));
@@ -623,44 +636,98 @@ public static class BackgroundRemover
         /// <summary>Gives blocks without an estimate the average of their estimated neighbours, ring by ring.</summary>
         private (float R, float G, float B)[] Fill((float R, float G, float B)?[] grid)
         {
-            if (grid.All(c => c is null))
-                return Enumerable.Repeat(_border, grid.Length).ToArray();
-            while (grid.Any(c => c is null))
+            var hasKnown = false;
+            var hasUnknown = false;
+            for (var i = 0; i < grid.Length; i++)
             {
-                var next = ((float R, float G, float B)?[])grid.Clone();
-                for (var i = 0; i < grid.Length; i++)
-                {
-                    if (grid[i] is not null)
-                        continue;
-                    var known = Neighbours(i).Select(n => grid[n]).OfType<(float R, float G, float B)>().ToList();
-                    if (known.Count > 0)
-                        next[i] = (known.Average(c => c.R), known.Average(c => c.G), known.Average(c => c.B));
-                }
-                grid = next;
+                if (grid[i] is not null) hasKnown = true;
+                else hasUnknown = true;
             }
-            return grid.Select(c => c!.Value).ToArray();
+            if (!hasKnown)
+            {
+                var uniform = new (float R, float G, float B)[grid.Length];
+                Array.Fill(uniform, _border);
+                return uniform;
+            }
+            if (hasUnknown)
+            {
+                var next = new (float R, float G, float B)?[grid.Length];
+                while (hasUnknown)
+                {
+                    hasUnknown = false;
+                    Array.Copy(grid, next, grid.Length);
+                    for (var row = 0; row < _rows; row++)
+                    {
+                        var r0 = Math.Max(0, row - 1);
+                        var r1 = Math.Min(_rows - 1, row + 1);
+                        for (var col = 0; col < _columns; col++)
+                        {
+                            var idx = row * _columns + col;
+                            if (grid[idx] is not null)
+                                continue;
+                            var c0 = Math.Max(0, col - 1);
+                            var c1 = Math.Min(_columns - 1, col + 1);
+                            float sr = 0, sg = 0, sb = 0;
+                            var count = 0;
+                            for (var nr = r0; nr <= r1; nr++)
+                            {
+                                for (var nc = c0; nc <= c1; nc++)
+                                {
+                                    if (nr == row && nc == col)
+                                        continue;
+                                    if (grid[nr * _columns + nc] is { } n)
+                                    {
+                                        sr += n.R;
+                                        sg += n.G;
+                                        sb += n.B;
+                                        count++;
+                                    }
+                                }
+                            }
+                            if (count > 0)
+                                next[idx] = (sr / count, sg / count, sb / count);
+                            else
+                                hasUnknown = true;
+                        }
+                    }
+                    (grid, next) = (next, grid);
+                }
+            }
+            var filled = new (float R, float G, float B)[grid.Length];
+            for (var i = 0; i < grid.Length; i++)
+                filled[i] = grid[i]!.Value;
+            return filled;
         }
 
         /// <summary>One 3 × 3 box blur, so a single odd block does not leave a visible patch.</summary>
-        private (float R, float G, float B)[] Smooth((float R, float G, float B)[] grid) =>
-            Enumerable.Range(0, grid.Length).Select(i =>
-            {
-                var all = Neighbours(i).Append(i).Select(n => grid[n]).ToList();
-                return (all.Average(c => c.R), all.Average(c => c.G), all.Average(c => c.B));
-            }).ToArray();
-
-        private IEnumerable<int> Neighbours(int i)
+        private (float R, float G, float B)[] Smooth((float R, float G, float B)[] grid)
         {
-            int column = i % _columns, row = i / _columns;
-            for (var dy = -1; dy <= 1; dy++)
+            var smoothed = new (float R, float G, float B)[grid.Length];
+            for (var row = 0; row < _rows; row++)
             {
-                for (var dx = -1; dx <= 1; dx++)
+                var r0 = Math.Max(0, row - 1);
+                var r1 = Math.Min(_rows - 1, row + 1);
+                for (var col = 0; col < _columns; col++)
                 {
-                    int c = column + dx, r = row + dy;
-                    if ((dx != 0 || dy != 0) && c >= 0 && c < _columns && r >= 0 && r < _rows)
-                        yield return r * _columns + c;
+                    var c0 = Math.Max(0, col - 1);
+                    var c1 = Math.Min(_columns - 1, col + 1);
+                    float sr = 0, sg = 0, sb = 0;
+                    var count = 0;
+                    for (var nr = r0; nr <= r1; nr++)
+                    {
+                        for (var nc = c0; nc <= c1; nc++)
+                        {
+                            var n = grid[nr * _columns + nc];
+                            sr += n.R;
+                            sg += n.G;
+                            sb += n.B;
+                            count++;
+                        }
+                    }
+                    smoothed[row * _columns + col] = (sr / count, sg / count, sb / count);
                 }
             }
+            return smoothed;
         }
     }
 }

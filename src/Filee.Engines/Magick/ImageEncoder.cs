@@ -389,12 +389,12 @@ internal static class ImageEncoder
             }
         FitFormat(image, targetFormat);
 
+        // After sizing: straightened, the light evened out before any background removal sees the cleaned paper.
+        ScanCleaner.Clean(image, options.CleanScan);
+
         // Before grayscale (a blue signature stays blue until then) and before alpha is flattened for JPG and co.
         if (options.RemoveBackground)
             BackgroundRemover.Apply(image, options.BackgroundTolerance, options.KeepEnclosedBackground);
-
-        // After sizing: straightened, the light evened out; a black-and-white page is not made grey again by a resize.
-        ScanCleaner.Clean(image, options.CleanScan);
 
         if (options.Grayscale)
             image.Grayscale();

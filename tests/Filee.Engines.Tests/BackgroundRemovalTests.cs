@@ -499,4 +499,40 @@ public class BackgroundRemovalTests(EngineFixture fx) : IClassFixture<EngineFixt
         var highlight = Pixel(image, 350, 307);
         Assert.Equal(255, highlight.A);
     }
+
+    [Fact]
+    public async Task Clean_scan_runs_before_background_removal_and_keeps_transparent_ink()
+    {
+        // Uneven dim paper photo with blue ink: CleanScan evens out the paper onto white first, then
+        // BackgroundRemover removes the paper cleanly so alpha transparency survives (ScanCleaner flattens alpha
+        // when it runs first, so order matters when both options are enabled).
+        using var photo = new MagickImage(new MagickColor("#B8BEB6"), 240, 160);
+        new Drawables()
+            .StrokeColor(new MagickColor("#1E3CB4")).StrokeWidth(8).FillColor(MagickColors.Transparent)
+            .Line(60, 80, 180, 80)
+            .Draw(photo);
+        var folder = fx.NewFolder();
+        var source = Path.Combine(folder, "paper-note.jpg");
+        photo.Write(source, MagickFormat.Jpeg);
+
+        var preset = new Preset
+        {
+            Name = "Clean transparent",
+            TargetFormat = "png",
+            Image =
+            {
+                CleanScan = CleanScanMode.Colour,
+                RemoveBackground = true,
+                ResizeFilter = ResizeFilter.Lanczos,
+            },
+        };
+        var job = await fx.ConvertAsync([source], preset);
+        Assert.Equal(JobState.Completed, job.State);
+        using var result = new MagickImage(Assert.Single(job.Outputs));
+        Assert.True(result.HasAlpha);
+        Assert.Equal(0, Pixel(result, 5, 5).A);
+        var ink = Pixel(result, (int)result.Width / 2, (int)result.Height / 2);
+        Assert.Equal(255, ink.A);
+        Assert.True(ink.B > ink.R + 40, ink.ToString());
+    }
 }
