@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Color",
   "presets.clean_scan.Grey": "Gris",
   "presets.clean_scan.BlackAndWhite": "Blanco y negro",
-  "presets.clean_scan_hint": "Fotos de páginas de papel: enderezadas, sin borde, con las sombras y la luz desigual igualadas. Blanco y negro vuelve negros los sellos de color: para ellos usa Gris o Color."
+  "presets.clean_scan_hint": "Fotos de páginas de papel: enderezadas, sin borde, con las sombras y la luz desigual igualadas. Blanco y negro vuelve negros los sellos de color: para ellos usa Gris o Color.",
+  "notice.bitrate_lowered_for_size": "Se bajó la tasa de bits para que el vídeo quepa en el límite de tamaño",
+  "presets.video_bitrate": "Tasa de bits de vídeo (Mbps)",
+  "presets.video_bitrate_hint": "Codifica el vídeo a esta tasa de bits en lugar de a un nivel de calidad. 0 = desactivado.",
+  "presets.constant_bitrate": "Tasa de bits constante (CBR)",
+  "presets.constant_bitrate_hint": "Por ahora para H.264 y HEVC. Otros códecs usan una tasa media.",
+  "presets.video_bitrate_split": "Las partes se copian tal cual, así que no se puede fijar una tasa de bits."
 }

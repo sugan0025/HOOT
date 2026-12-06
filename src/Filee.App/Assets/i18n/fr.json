@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Couleur",
   "presets.clean_scan.Grey": "Gris",
   "presets.clean_scan.BlackAndWhite": "Noir et blanc",
-  "presets.clean_scan_hint": "Photos de pages papier : redressées, bord rogné, ombres et lumière inégale atténuées. Noir et blanc rend les tampons de couleur noirs : pour ceux-ci, utilisez Gris ou Couleur."
+  "presets.clean_scan_hint": "Photos de pages papier : redressées, bord rogné, ombres et lumière inégale atténuées. Noir et blanc rend les tampons de couleur noirs : pour ceux-ci, utilisez Gris ou Couleur.",
+  "notice.bitrate_lowered_for_size": "Le débit a été réduit pour que la vidéo tienne dans la taille limite",
+  "presets.video_bitrate": "Débit vidéo (Mb/s)",
+  "presets.video_bitrate_hint": "Encoder la vidéo à ce débit au lieu d'un niveau de qualité. 0 = désactivé.",
+  "presets.constant_bitrate": "Débit constant (CBR)",
+  "presets.constant_bitrate_hint": "Pour H.264 et HEVC pour l'instant. Les autres codecs utilisent un débit moyen.",
+  "presets.video_bitrate_split": "Les parties sont copiées telles quelles, donc aucun débit ne peut être fixé."
 }

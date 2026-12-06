@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Colour",
   "presets.clean_scan.Grey": "Grey",
   "presets.clean_scan.BlackAndWhite": "Black & white",
-  "presets.clean_scan_hint": "Photos of paper pages: straightened, border trimmed, shadows and uneven light evened out. Black & white turns coloured stamps black: use Grey or Colour for those."
+  "presets.clean_scan_hint": "Photos of paper pages: straightened, border trimmed, shadows and uneven light evened out. Black & white turns coloured stamps black: use Grey or Colour for those.",
+  "notice.bitrate_lowered_for_size": "The bitrate was lowered so the video fits the size limit",
+  "presets.video_bitrate": "Video bitrate (Mbps)",
+  "presets.video_bitrate_hint": "Encode the video at this bitrate instead of at a quality level. 0 = off.",
+  "presets.constant_bitrate": "Constant bitrate (CBR)",
+  "presets.constant_bitrate_hint": "For H.264 and HEVC for now. Other codecs use an average bitrate.",
+  "presets.video_bitrate_split": "Parts are copied as they are, so no bitrate can be set."
 }

@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Warna",
   "presets.clean_scan.Grey": "Abu-abu",
   "presets.clean_scan.BlackAndWhite": "Hitam putih",
-  "presets.clean_scan_hint": "Foto halaman kertas: diluruskan, tepinya dipangkas, bayangan dan cahaya tidak rata diratakan. Hitam putih membuat stempel berwarna menjadi hitam: untuk itu pakai Abu-abu atau Warna."
+  "presets.clean_scan_hint": "Foto halaman kertas: diluruskan, tepinya dipangkas, bayangan dan cahaya tidak rata diratakan. Hitam putih membuat stempel berwarna menjadi hitam: untuk itu pakai Abu-abu atau Warna.",
+  "notice.bitrate_lowered_for_size": "Bitrate diturunkan agar video muat dalam batas ukuran",
+  "presets.video_bitrate": "Bitrate video (Mbps)",
+  "presets.video_bitrate_hint": "Enkode video pada bitrate ini, bukan pada tingkat kualitas. 0 = mati.",
+  "presets.constant_bitrate": "Bitrate konstan (CBR)",
+  "presets.constant_bitrate_hint": "Untuk saat ini H.264 dan HEVC. Codec lain memakai bitrate rata-rata.",
+  "presets.video_bitrate_split": "Bagian disalin apa adanya, jadi bitrate tidak bisa diatur."
 }

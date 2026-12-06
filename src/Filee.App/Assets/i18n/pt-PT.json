@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Cor",
   "presets.clean_scan.Grey": "Cinzento",
   "presets.clean_scan.BlackAndWhite": "Preto e branco",
-  "presets.clean_scan_hint": "Fotos de páginas de papel: endireitadas, margem cortada, sombras e luz irregular uniformizadas. Preto e branco torna pretos os carimbos coloridos: para esses use Cinzento ou Cor."
+  "presets.clean_scan_hint": "Fotos de páginas de papel: endireitadas, margem cortada, sombras e luz irregular uniformizadas. Preto e branco torna pretos os carimbos coloridos: para esses use Cinzento ou Cor.",
+  "notice.bitrate_lowered_for_size": "A taxa de bits foi reduzida para o vídeo caber no limite de tamanho",
+  "presets.video_bitrate": "Taxa de bits do vídeo (Mbps)",
+  "presets.video_bitrate_hint": "Codifica o vídeo nesta taxa de bits em vez de um nível de qualidade. 0 = desligado.",
+  "presets.constant_bitrate": "Taxa de bits constante (CBR)",
+  "presets.constant_bitrate_hint": "Por agora para H.264 e HEVC. Os outros codecs usam uma taxa média.",
+  "presets.video_bitrate_split": "As partes são copiadas tal como estão, por isso não é possível definir uma taxa de bits."
 }

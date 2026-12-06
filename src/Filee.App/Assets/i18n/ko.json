@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "컬러",
   "presets.clean_scan.Grey": "회색조",
   "presets.clean_scan.BlackAndWhite": "흑백 (1비트)",
-  "presets.clean_scan_hint": "종이를 찍은 사진을 반듯하게 세우고 테두리를 잘라내고 그림자와 고르지 않은 빛을 없애요. 흑백은 색 도장도 검게 만들어요: 도장이 있으면 회색조나 컬러를 쓰세요."
+  "presets.clean_scan_hint": "종이를 찍은 사진을 반듯하게 세우고 테두리를 잘라내고 그림자와 고르지 않은 빛을 없애요. 흑백은 색 도장도 검게 만들어요: 도장이 있으면 회색조나 컬러를 쓰세요.",
+  "notice.bitrate_lowered_for_size": "크기 제한에 맞추려고 비트레이트를 낮췄어요",
+  "presets.video_bitrate": "영상 비트레이트 (Mbps)",
+  "presets.video_bitrate_hint": "품질 대신 이 비트레이트로 영상을 인코딩해요. 0이면 꺼져요.",
+  "presets.constant_bitrate": "고정 비트레이트 (CBR)",
+  "presets.constant_bitrate_hint": "지금은 H.264와 HEVC만 돼요. 다른 코덱은 평균 비트레이트를 써요.",
+  "presets.video_bitrate_split": "나눈 부분은 그대로 복사되므로 비트레이트를 정할 수 없어요."
 }

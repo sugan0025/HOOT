@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Renkli",
   "presets.clean_scan.Grey": "Gri",
   "presets.clean_scan.BlackAndWhite": "Siyah beyaz",
-  "presets.clean_scan_hint": "Kâğıt sayfa fotoğrafları: düzeltilir, kenarı kırpılır, gölge ve düzensiz ışık dengelenir. Siyah beyaz renkli damgaları siyaha çevirir: onlar için Gri veya Renkli kullanın."
+  "presets.clean_scan_hint": "Kâğıt sayfa fotoğrafları: düzeltilir, kenarı kırpılır, gölge ve düzensiz ışık dengelenir. Siyah beyaz renkli damgaları siyaha çevirir: onlar için Gri veya Renkli kullanın.",
+  "notice.bitrate_lowered_for_size": "Video boyut sınırına sığsın diye bit hızı düşürüldü",
+  "presets.video_bitrate": "Video bit hızı (Mbps)",
+  "presets.video_bitrate_hint": "Videoyu bir kalite düzeyi yerine bu bit hızında kodlar. 0 = kapalı.",
+  "presets.constant_bitrate": "Sabit bit hızı (CBR)",
+  "presets.constant_bitrate_hint": "Şimdilik H.264 ve HEVC için. Diğer kodekler ortalama bit hızı kullanır.",
+  "presets.video_bitrate_split": "Parçalar olduğu gibi kopyalanır, bu yüzden bit hızı ayarlanamaz."
 }

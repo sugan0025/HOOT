@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "彩色",
   "presets.clean_scan.Grey": "灰階",
   "presets.clean_scan.BlackAndWhite": "黑白",
-  "presets.clean_scan_hint": "紙張照片：拉正、裁掉邊框、消除陰影和不均勻的光線。黑白會把彩色印章變成黑色：有印章時請用灰階或彩色。"
+  "presets.clean_scan_hint": "紙張照片：拉正、裁掉邊框、消除陰影和不均勻的光線。黑白會把彩色印章變成黑色：有印章時請用灰階或彩色。",
+  "notice.bitrate_lowered_for_size": "為符合大小上限，位元率已降低",
+  "presets.video_bitrate": "影片位元率 (Mbps)",
+  "presets.video_bitrate_hint": "以此位元率編碼影片，而不是依品質等級。0 = 關閉。",
+  "presets.constant_bitrate": "固定位元率 (CBR)",
+  "presets.constant_bitrate_hint": "目前僅支援 H.264 與 HEVC，其他編碼使用平均位元率。",
+  "presets.video_bitrate_split": "分段會原樣複製，因此無法設定位元率。"
 }

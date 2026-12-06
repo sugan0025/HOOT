@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Colore",
   "presets.clean_scan.Grey": "Grigio",
   "presets.clean_scan.BlackAndWhite": "Bianco e nero",
-  "presets.clean_scan_hint": "Foto di pagine di carta: raddrizzate, bordo rifilato, ombre e luce irregolare uniformate. Bianco e nero rende neri i timbri colorati: per quelli usa Grigio o Colore."
+  "presets.clean_scan_hint": "Foto di pagine di carta: raddrizzate, bordo rifilato, ombre e luce irregolare uniformate. Bianco e nero rende neri i timbri colorati: per quelli usa Grigio o Colore.",
+  "notice.bitrate_lowered_for_size": "Il bitrate è stato ridotto perché il video rientri nel limite di dimensione",
+  "presets.video_bitrate": "Bitrate video (Mbps)",
+  "presets.video_bitrate_hint": "Codifica il video a questo bitrate invece che a un livello di qualità. 0 = disattivato.",
+  "presets.constant_bitrate": "Bitrate costante (CBR)",
+  "presets.constant_bitrate_hint": "Per ora per H.264 e HEVC. Gli altri codec usano un bitrate medio.",
+  "presets.video_bitrate_split": "Le parti vengono copiate così come sono, quindi non si può impostare un bitrate."
 }

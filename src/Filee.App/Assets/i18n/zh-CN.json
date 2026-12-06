@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "彩色",
   "presets.clean_scan.Grey": "灰度",
   "presets.clean_scan.BlackAndWhite": "黑白",
-  "presets.clean_scan_hint": "纸张照片：拉直、裁掉边框、消除阴影和不均匀的光线。黑白会把彩色印章变成黑色：有印章时请用灰度或彩色。"
+  "presets.clean_scan_hint": "纸张照片：拉直、裁掉边框、消除阴影和不均匀的光线。黑白会把彩色印章变成黑色：有印章时请用灰度或彩色。",
+  "notice.bitrate_lowered_for_size": "为符合大小上限，码率已降低",
+  "presets.video_bitrate": "视频码率 (Mbps)",
+  "presets.video_bitrate_hint": "按此码率编码视频，而不是按质量档位。0 = 关闭。",
+  "presets.constant_bitrate": "固定码率 (CBR)",
+  "presets.constant_bitrate_hint": "目前仅支持 H.264 和 HEVC，其他编码使用平均码率。",
+  "presets.video_bitrate_split": "分段会原样复制，因此不能设置码率。"
 }

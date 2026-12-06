@@ -1505,6 +1505,17 @@ public sealed class MediaOptions
     /// </summary>
     public bool HardwareEncoding { get; set; }
 
+    /// <summary>
+    /// Encode the video at this many kbit/s instead of at <see cref="Quality"/> (#1616); 0 = off. The video is always
+    /// encoded then (never copied as it is), in software. A size limit that needs less wins.
+    /// </summary>
+    public int VideoBitrateKbps { get; set; }
+
+    /// <summary>
+    /// With <see cref="VideoBitrateKbps"/>: a constant bitrate (CBR) instead of an average one, for H.264 and HEVC.
+    /// Other codecs keep the average.
+    /// </summary>
+    public bool ConstantBitrate { get; set; }
     /// <summary>Picture formats a video's frames can be saved as (<see cref="SaveEveryFrame"/>).</summary>
     public static readonly IReadOnlyList<string> FrameTargets = ["png", "jpg"];
 

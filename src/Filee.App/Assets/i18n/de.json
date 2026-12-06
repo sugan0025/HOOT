@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Farbe",
   "presets.clean_scan.Grey": "Grau",
   "presets.clean_scan.BlackAndWhite": "Schwarzweiß",
-  "presets.clean_scan_hint": "Fotos von Papierseiten: gerade gerichtet, Rand abgeschnitten, Schatten und ungleichmäßiges Licht ausgeglichen. Schwarzweiß macht farbige Stempel schwarz: dafür Grau oder Farbe verwenden."
+  "presets.clean_scan_hint": "Fotos von Papierseiten: gerade gerichtet, Rand abgeschnitten, Schatten und ungleichmäßiges Licht ausgeglichen. Schwarzweiß macht farbige Stempel schwarz: dafür Grau oder Farbe verwenden.",
+  "notice.bitrate_lowered_for_size": "Die Bitrate wurde gesenkt, damit das Video in die Größengrenze passt",
+  "presets.video_bitrate": "Video-Bitrate (Mbit/s)",
+  "presets.video_bitrate_hint": "Das Video mit dieser Bitrate statt mit einer Qualitätsstufe kodieren. 0 = aus.",
+  "presets.constant_bitrate": "Konstante Bitrate (CBR)",
+  "presets.constant_bitrate_hint": "Vorerst für H.264 und HEVC. Andere Codecs nutzen eine durchschnittliche Bitrate.",
+  "presets.video_bitrate_split": "Teile werden unverändert kopiert, daher lässt sich keine Bitrate festlegen."
 }

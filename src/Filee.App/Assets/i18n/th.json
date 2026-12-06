@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "สี",
   "presets.clean_scan.Grey": "สีเทา",
   "presets.clean_scan.BlackAndWhite": "ขาวดำ",
-  "presets.clean_scan_hint": "รูปถ่ายหน้ากระดาษ: จัดให้ตรง ตัดขอบ และเกลี่ยเงากับแสงที่ไม่สม่ำเสมอ ขาวดำจะทำให้ตราประทับสีกลายเป็นสีดำ: ถ้ามีตราประทับให้ใช้สีเทาหรือสี"
+  "presets.clean_scan_hint": "รูปถ่ายหน้ากระดาษ: จัดให้ตรง ตัดขอบ และเกลี่ยเงากับแสงที่ไม่สม่ำเสมอ ขาวดำจะทำให้ตราประทับสีกลายเป็นสีดำ: ถ้ามีตราประทับให้ใช้สีเทาหรือสี",
+  "notice.bitrate_lowered_for_size": "ลดบิตเรตลงเพื่อให้วิดีโออยู่ในขนาดที่จำกัด",
+  "presets.video_bitrate": "บิตเรตวิดีโอ (Mbps)",
+  "presets.video_bitrate_hint": "เข้ารหัสวิดีโอที่บิตเรตนี้แทนระดับคุณภาพ 0 = ปิด",
+  "presets.constant_bitrate": "บิตเรตคงที่ (CBR)",
+  "presets.constant_bitrate_hint": "ตอนนี้ใช้ได้กับ H.264 และ HEVC ตัวแปลงอื่นใช้บิตเรตเฉลี่ย",
+  "presets.video_bitrate_split": "ส่วนที่แบ่งจะถูกคัดลอกตามเดิม จึงตั้งบิตเรตไม่ได้"
 }

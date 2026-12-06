@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "カラー",
   "presets.clean_scan.Grey": "グレー",
   "presets.clean_scan.BlackAndWhite": "白黒",
-  "presets.clean_scan_hint": "紙を撮った写真をまっすぐにし、周りの余白を切り取り、影やむらのある光を均します。白黒ではカラーの印鑑も黒になります: 印鑑があるときはグレーかカラーを使ってください。"
+  "presets.clean_scan_hint": "紙を撮った写真をまっすぐにし、周りの余白を切り取り、影やむらのある光を均します。白黒ではカラーの印鑑も黒になります: 印鑑があるときはグレーかカラーを使ってください。",
+  "notice.bitrate_lowered_for_size": "サイズ上限に収めるためビットレートを下げました",
+  "presets.video_bitrate": "動画ビットレート (Mbps)",
+  "presets.video_bitrate_hint": "画質レベルの代わりにこのビットレートでエンコードします。0 でオフ。",
+  "presets.constant_bitrate": "固定ビットレート (CBR)",
+  "presets.constant_bitrate_hint": "現在は H.264 と HEVC のみ。他のコーデックは平均ビットレートを使います。",
+  "presets.video_bitrate_split": "分割した部分はそのままコピーされるため、ビットレートは設定できません。"
 }

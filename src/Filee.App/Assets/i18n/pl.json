@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Kolor",
   "presets.clean_scan.Grey": "Szarość",
   "presets.clean_scan.BlackAndWhite": "Czarno-białe",
-  "presets.clean_scan_hint": "Zdjęcia stron papieru: wyprostowane, z obciętą ramką, z wyrównanym cieniem i nierównym światłem. Czarno-białe zmienia kolorowe pieczątki na czarne: do nich użyj Szarości lub Koloru."
+  "presets.clean_scan_hint": "Zdjęcia stron papieru: wyprostowane, z obciętą ramką, z wyrównanym cieniem i nierównym światłem. Czarno-białe zmienia kolorowe pieczątki na czarne: do nich użyj Szarości lub Koloru.",
+  "notice.bitrate_lowered_for_size": "Obniżono przepływność, aby wideo zmieściło się w limicie rozmiaru",
+  "presets.video_bitrate": "Przepływność wideo (Mb/s)",
+  "presets.video_bitrate_hint": "Koduj wideo z tą przepływnością zamiast poziomu jakości. 0 = wyłączone.",
+  "presets.constant_bitrate": "Stała przepływność (CBR)",
+  "presets.constant_bitrate_hint": "Na razie dla H.264 i HEVC. Inne kodeki używają średniej przepływności.",
+  "presets.video_bitrate_split": "Części są kopiowane bez zmian, więc nie można ustawić przepływności."
 }

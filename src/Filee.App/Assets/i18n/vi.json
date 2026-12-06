@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "Màu",
   "presets.clean_scan.Grey": "Xám",
   "presets.clean_scan.BlackAndWhite": "Đen trắng",
-  "presets.clean_scan_hint": "Ảnh chụp trang giấy: được làm thẳng, cắt viền, làm đều bóng đổ và ánh sáng không đều. Đen trắng biến con dấu màu thành màu đen: với con dấu hãy dùng Xám hoặc Màu."
+  "presets.clean_scan_hint": "Ảnh chụp trang giấy: được làm thẳng, cắt viền, làm đều bóng đổ và ánh sáng không đều. Đen trắng biến con dấu màu thành màu đen: với con dấu hãy dùng Xám hoặc Màu.",
+  "notice.bitrate_lowered_for_size": "Đã giảm tốc độ bit để video vừa giới hạn kích thước",
+  "presets.video_bitrate": "Tốc độ bit video (Mbps)",
+  "presets.video_bitrate_hint": "Mã hóa video ở tốc độ bit này thay cho mức chất lượng. 0 = tắt.",
+  "presets.constant_bitrate": "Tốc độ bit cố định (CBR)",
+  "presets.constant_bitrate_hint": "Hiện chỉ cho H.264 và HEVC. Các codec khác dùng tốc độ bit trung bình.",
+  "presets.video_bitrate_split": "Các phần được sao chép nguyên vẹn nên không thể đặt tốc độ bit."
 }

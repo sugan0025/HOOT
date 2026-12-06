@@ -1611,5 +1611,11 @@
   "presets.clean_scan.Colour": "রঙিন",
   "presets.clean_scan.Grey": "ধূসর",
   "presets.clean_scan.BlackAndWhite": "সাদা-কালো",
-  "presets.clean_scan_hint": "কাগজের পাতার ছবি: সোজা করা হয়, কিনারা কাটা হয়, ছায়া আর অসমান আলো সমান করা হয়। সাদা-কালো রঙিন সিলকে কালো করে দেয়: সেগুলোর জন্য ধূসর বা রঙিন বেছে নিন।"
+  "presets.clean_scan_hint": "কাগজের পাতার ছবি: সোজা করা হয়, কিনারা কাটা হয়, ছায়া আর অসমান আলো সমান করা হয়। সাদা-কালো রঙিন সিলকে কালো করে দেয়: সেগুলোর জন্য ধূসর বা রঙিন বেছে নিন।",
+  "notice.bitrate_lowered_for_size": "আকারের সীমায় আঁটাতে বিটরেট কমানো হয়েছে",
+  "presets.video_bitrate": "ভিডিও বিটরেট (Mbps)",
+  "presets.video_bitrate_hint": "মানের স্তরের বদলে এই বিটরেটে ভিডিও এনকোড করুন। 0 = বন্ধ।",
+  "presets.constant_bitrate": "স্থির বিটরেট (CBR)",
+  "presets.constant_bitrate_hint": "আপাতত H.264 ও HEVC-এর জন্য। অন্য কোডেক গড় বিটরেট নেয়।",
+  "presets.video_bitrate_split": "অংশগুলো যেমন আছে তেমন কপি হয়, তাই বিটরেট ঠিক করা যায় না।"
 }
