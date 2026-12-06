@@ -14,6 +14,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using Filee.Engines.Infrastructure;
 using ImageMagick;
 
 namespace Filee.Engines.Hwp.Hwpx;
@@ -195,7 +196,7 @@ internal sealed partial class HtmlReader
         {
             try
             {
-                return Encoding.GetEncoding(declared).GetString(bytes);
+                return DeclaredEncoding.Get(declared).GetString(bytes);
             }
             catch (ArgumentException)
             {

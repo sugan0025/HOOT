@@ -64,6 +64,7 @@ internal sealed partial class HwpxReader
         private readonly int _heading;
         private readonly HListRef? _list;
         private bool _afterTable;
+        private List<HBlock>? _objectCaptions;
 
         public ParagraphBuilder(List<HBlock> output, List<OpenField> fields, HParaFormat format, int heading, HListRef? list)
         {
@@ -120,10 +121,15 @@ internal sealed partial class HwpxReader
             _afterTable = true;
         }
 
+        /// <summary>Keep captions in reading order after the anchor paragraph, even when more text follows the object.</summary>
+        public void AddObjectCaption(List<HBlock> blocks) => (_objectCaptions ??= []).AddRange(blocks);
+
         public void Finish()
         {
             if (!_afterTable || HasContent)
                 Emit();
+            if (_objectCaptions is not null)
+                _output.AddRange(_objectCaptions);
         }
 
         private bool HasContent => Current.Inlines.Any(i => i is not HLink { Content.Count: 0 });

@@ -27,18 +27,17 @@ internal static class RawTone
     internal static void ToSrgb(MagickImageCollection images)
     {
         foreach (var image in images)
-        {
-            var pixels = image.GetPixels().ToByteArray(PixelMapping.RGBA);
-            if (pixels is null)
-                continue;
-            var table = Table.Value;
-            for (var i = 0; i < pixels.Length; i += 4)
-            {
-                pixels[i] = table[pixels[i]];
-                pixels[i + 1] = table[pixels[i + 1]];
-                pixels[i + 2] = table[pixels[i + 2]];
-            }
-            image.ImportPixels(pixels, new PixelImportSettings(image.Width, image.Height, StorageType.Char, PixelMapping.RGBA));
-        }
+            ToSrgb(image);
+    }
+
+    private static void ToSrgb(IMagickImage<byte> image)
+    {
+        var table = Table.Value;
+        var pixels = PixelBytes.Read(image, PixelMapping.RGB);
+        if (pixels is null)
+            return;
+        for (var i = 0; i < pixels.Length; i++)
+            pixels[i] = table[pixels[i]];
+        image.ImportPixels(pixels, new PixelImportSettings(image.Width, image.Height, StorageType.Char, PixelMapping.RGB));
     }
 }
