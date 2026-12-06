@@ -19,6 +19,8 @@ internal sealed record CliOptions
     public bool Recursive { get; set; }
     public FileSortOrder? Sort { get; set; }
     public int? Quality { get; set; }
+    /// <summary>--merged-cells: which merged cells of a document's tables stay merged in a spreadsheet.</summary>
+    public Filee.Core.Presets.MergedCells? MergedCells { get; set; }
     public string? Pages { get; set; }
 
     /// <summary>--split-every: PDF → PDF in files of this many pages (#1259).</summary>
@@ -69,6 +71,13 @@ internal sealed record CliOptions
 
             switch (arg.ToLowerInvariant())
             {
+                case "--merged-cells":
+                    var merged = Value()?.ToLowerInvariant();
+                    if (merged == "smart") options.MergedCells = Filee.Core.Presets.MergedCells.Smart;
+                    else if (merged == "keep") options.MergedCells = Filee.Core.Presets.MergedCells.Keep;
+                    else if (merged == "fill") options.MergedCells = Filee.Core.Presets.MergedCells.Fill;
+                    else options.Error ??= "--merged-cells must be smart, keep or fill.";
+                    break;
                 case "-t" or "--to":
                     options.To = Value();
                     break;

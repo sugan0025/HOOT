@@ -1584,5 +1584,10 @@
   "engine.slides-md.name": "投影片轉 Markdown (built-in)",
   "engine.slides-md.description": "PowerPoint 投影片（PPTX、PPTM、POTX、POTM、PPSX）轉為 Markdown，每張投影片一節：保留標題、清單、表格、圖片和演講者備忘稿，可直接用於 reveal.js。",
   "error.grayscale_needs_ghostscript": "要把 PDF 轉為灰階，請在「設定 → 轉換引擎」中安裝 Ghostscript。",
-  "notice.raw_exif_not_copied": "無法從這張 RAW 照片複製相機資訊 (EXIF)，因此圖片已在不含這些資訊的情況下轉換"
+  "notice.raw_exif_not_copied": "無法從這張 RAW 照片複製相機資訊 (EXIF)，因此圖片已在不含這些資訊的情況下轉換",
+  "presets.merged_cells": "合併儲存格",
+  "presets.merged_cells.Smart": "智慧：標題合併，列填滿",
+  "presets.merged_cells.Keep": "全部保持合併",
+  "presets.merged_cells.Fill": "取消合併並填滿",
+  "presets.merged_cells_hint": "適用於來自 PDF、Word 文件（DOCX）或網頁（HTML）的表格。智慧：標題列與跨欄的儲存格保持合併；標題下方跨列的儲存格（例如項目旁的類別）取消合併，並把文字寫入每一列，讓每一列在篩選與樞紐分析表中都完整可讀。數字保持合併，所以合計不變。\n全部保持合併：與文件中的樣子相同。\n取消合併並填滿：沒有合併儲存格，每個值會在其涵蓋的所有儲存格中重複。"
 }

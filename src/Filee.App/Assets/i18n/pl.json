@@ -1584,5 +1584,10 @@
   "engine.slides-md.name": "Slajdy do Markdown (built-in)",
   "engine.slides-md.description": "Slajdy PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) jako Markdown, jedna sekcja na slajd: tytuły, listy, tabele, obrazy i notatki prelegenta, gotowe dla reveal.js.",
   "error.grayscale_needs_ghostscript": "Zainstaluj Ghostscript w Ustawienia → Silniki, aby zamieniać PDF na odcienie szarości.",
-  "notice.raw_exif_not_copied": "Nie udało się skopiować danych aparatu (EXIF) z tego zdjęcia RAW, więc obraz przekonwertowano bez nich"
+  "notice.raw_exif_not_copied": "Nie udało się skopiować danych aparatu (EXIF) z tego zdjęcia RAW, więc obraz przekonwertowano bez nich",
+  "presets.merged_cells": "Scalone komórki",
+  "presets.merged_cells.Smart": "Inteligentnie: scal nagłówki, wypełnij wiersze",
+  "presets.merged_cells.Keep": "Zachowaj wszystkie scalone",
+  "presets.merged_cells.Fill": "Rozdziel i wypełnij",
+  "presets.merged_cells_hint": "Dla tabel z PDF, dokumentu Word (DOCX) lub strony internetowej (HTML). Inteligentnie: wiersze nagłówka i komórki na kilka kolumn pozostają scalone; komórka na kilka wierszy pod nagłówkiem (kategoria obok swoich pozycji) jest rozdzielana, a jej tekst wpisywany w każdy wiersz, aby każdy wiersz był czytelny w całości w filtrach i tabelach przestawnych. Liczby pozostają scalone, więc sumy się nie zmieniają.\nZachowaj wszystkie scalone: tak, jak rysuje to dokument.\nRozdziel i wypełnij: bez scalonych komórek; każda wartość powtarza się we wszystkich komórkach, które zajmowała."
 }

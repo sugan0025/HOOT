@@ -1584,5 +1584,10 @@
   "engine.slides-md.name": "Diapositivas a Markdown (built-in)",
   "engine.slides-md.description": "Diapositivas de PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) a Markdown, una sección por diapositiva: títulos, listas, tablas, imágenes y notas del orador, lista para reveal.js.",
   "error.grayscale_needs_ghostscript": "Instala Ghostscript en Ajustes → Motores para pasar PDF a escala de grises.",
-  "notice.raw_exif_not_copied": "No se pudieron copiar los datos de la cámara (EXIF) de esta foto RAW, así que la imagen se convirtió sin ellos"
+  "notice.raw_exif_not_copied": "No se pudieron copiar los datos de la cámara (EXIF) de esta foto RAW, así que la imagen se convirtió sin ellos",
+  "presets.merged_cells": "Celdas combinadas",
+  "presets.merged_cells.Smart": "Inteligente: combinar encabezados, rellenar filas",
+  "presets.merged_cells.Keep": "Mantener todo combinado",
+  "presets.merged_cells.Fill": "Separar y rellenar",
+  "presets.merged_cells_hint": "Para tablas de un PDF, un documento de Word (DOCX) o una página web (HTML). Inteligente: las filas de encabezado y las celdas que abarcan varias columnas siguen combinadas; una celda que abarca varias filas bajo el encabezado (una categoría junto a sus artículos) se separa y su texto se escribe en cada fila, para que cada fila se lea completa en filtros y tablas dinámicas. Los números siguen combinados, así que los totales no cambian.\nMantener todo combinado: como lo dibuja el documento.\nSeparar y rellenar: sin celdas combinadas; cada valor se repite en todas las celdas que cubría."
 }

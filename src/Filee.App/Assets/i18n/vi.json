@@ -1584,5 +1584,10 @@
   "engine.slides-md.name": "Trang chiếu sang Markdown (tích hợp)",
   "engine.slides-md.description": "Trang chiếu PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) sang Markdown, mỗi trang một phần: tiêu đề, danh sách, bảng, hình ảnh và ghi chú của người thuyết trình, sẵn sàng cho reveal.js.",
   "error.grayscale_needs_ghostscript": "Hãy cài Ghostscript trong Cài đặt → Bộ xử lý để chuyển PDF sang thang xám.",
-  "notice.raw_exif_not_copied": "Không thể sao chép thông tin máy ảnh (EXIF) từ ảnh RAW này, nên ảnh đã được chuyển đổi mà không có chúng"
+  "notice.raw_exif_not_copied": "Không thể sao chép thông tin máy ảnh (EXIF) từ ảnh RAW này, nên ảnh đã được chuyển đổi mà không có chúng",
+  "presets.merged_cells": "Ô đã gộp",
+  "presets.merged_cells.Smart": "Thông minh: gộp tiêu đề, điền các hàng",
+  "presets.merged_cells.Keep": "Giữ nguyên tất cả ô gộp",
+  "presets.merged_cells.Fill": "Bỏ gộp và điền",
+  "presets.merged_cells_hint": "Dành cho bảng từ PDF, tài liệu Word (DOCX) hoặc trang web (HTML). Thông minh: các hàng tiêu đề và ô trải qua nhiều cột vẫn được gộp; ô trải qua nhiều hàng bên dưới tiêu đề (một danh mục cạnh các mục của nó) được bỏ gộp và văn bản được ghi vào mọi hàng, để mỗi hàng đọc trọn vẹn trong bộ lọc và PivotTable. Các số vẫn được gộp, nên tổng không đổi.\nGiữ nguyên tất cả ô gộp: như tài liệu vẽ.\nBỏ gộp và điền: không có ô gộp; mỗi giá trị được lặp lại ở mọi ô mà nó từng phủ."
 }

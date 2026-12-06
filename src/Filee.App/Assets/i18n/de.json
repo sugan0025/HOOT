@@ -1584,5 +1584,10 @@
   "engine.slides-md.name": "Folien zu Markdown (integriert)",
   "engine.slides-md.description": "PowerPoint-Folien (PPTX, PPTM, POTX, POTM, PPSX) als Markdown, ein Abschnitt pro Folie: Titel, Listen, Tabellen, Bilder und Sprechernotizen, bereit für reveal.js.",
   "error.grayscale_needs_ghostscript": "Installiere Ghostscript unter Einstellungen → Module, um PDFs in Graustufen umzuwandeln.",
-  "notice.raw_exif_not_copied": "Die Kameradaten (EXIF) dieses RAW-Fotos konnten nicht übernommen werden, daher wurde das Bild ohne sie umgewandelt"
+  "notice.raw_exif_not_copied": "Die Kameradaten (EXIF) dieses RAW-Fotos konnten nicht übernommen werden, daher wurde das Bild ohne sie umgewandelt",
+  "presets.merged_cells": "Verbundene Zellen",
+  "presets.merged_cells.Smart": "Intelligent: Kopfzeilen verbinden, Zeilen füllen",
+  "presets.merged_cells.Keep": "Alle verbunden lassen",
+  "presets.merged_cells.Fill": "Aufheben und füllen",
+  "presets.merged_cells_hint": "Für Tabellen aus einer PDF, einem Word-Dokument (DOCX) oder einer Webseite (HTML). Intelligent: Kopfzeilen und Zellen über mehrere Spalten bleiben verbunden; eine Zelle über mehrere Zeilen unterhalb der Kopfzeile (eine Kategorie neben ihren Posten) wird aufgehoben und ihr Text in jede Zeile geschrieben, damit jede Zeile für Filter und Pivot-Tabellen vollständig lesbar ist. Zahlen bleiben verbunden, damit sich die Summen nicht ändern.\nAlle verbunden lassen: wie im Dokument.\nAufheben und füllen: keine verbundenen Zellen; jeder Wert steht in jeder Zelle, die er bedeckte."
 }

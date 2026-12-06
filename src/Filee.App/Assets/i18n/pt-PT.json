@@ -1584,5 +1584,10 @@
   "engine.slides-md.name": "Diapositivos para Markdown (motor integrado)",
   "engine.slides-md.description": "Diapositivos do PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) em Markdown, uma secção por diapositivo: títulos, listas, tabelas, imagens e notas do orador, pronto para o reveal.js.",
   "error.grayscale_needs_ghostscript": "Instala o Ghostscript em Definições → Motores para passar PDF a tons de cinzento.",
-  "notice.raw_exif_not_copied": "Não foi possível copiar os dados da câmara (EXIF) desta fotografia RAW, por isso a imagem foi convertida sem eles"
+  "notice.raw_exif_not_copied": "Não foi possível copiar os dados da câmara (EXIF) desta fotografia RAW, por isso a imagem foi convertida sem eles",
+  "presets.merged_cells": "Células unidas",
+  "presets.merged_cells.Smart": "Inteligente: unir cabeçalhos, preencher linhas",
+  "presets.merged_cells.Keep": "Manter tudo unido",
+  "presets.merged_cells.Fill": "Separar e preencher",
+  "presets.merged_cells_hint": "Para tabelas de um PDF, de um documento do Word (DOCX) ou de uma página web (HTML). Inteligente: as linhas de cabeçalho e as células que ocupam várias colunas continuam unidas; uma célula que ocupa várias linhas abaixo do cabeçalho (uma categoria ao lado dos seus artigos) é separada e o seu texto escrito em cada linha, para que cada linha se leia por inteiro em filtros e tabelas dinâmicas. Os números continuam unidos, por isso os totais não mudam.\nManter tudo unido: como o documento desenha.\nSeparar e preencher: nenhuma célula unida; cada valor repete-se em todas as células que cobria."
 }
