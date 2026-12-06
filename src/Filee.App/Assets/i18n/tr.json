@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Slaytlardan Markdown (yerleşik)",
   "engine.slides-md.description": "PowerPoint slaytları (PPTX, PPTM, POTX, POTM, PPSX) her slayt bir bölüm olacak şekilde Markdown'a: başlıklar, listeler, tablolar, resimler ve konuşmacı notları, reveal.js için hazır.",
-  "error.grayscale_needs_ghostscript": "PDF'leri gri tonlamaya çevirmek için Ayarlar → Dönüştürme motorları bölümünden Ghostscript'i kurun."
+  "error.grayscale_needs_ghostscript": "PDF'leri gri tonlamaya çevirmek için Ayarlar → Dönüştürme motorları bölümünden Ghostscript'i kurun.",
+  "notice.raw_exif_not_copied": "Bu RAW fotoğrafın fotoğraf makinesi bilgileri (EXIF) kopyalanamadı, bu yüzden resim onlarsız dönüştürüldü"
 }

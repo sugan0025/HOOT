@@ -3,7 +3,9 @@
 using Filee.Core.Conversion;
 using Filee.Core.Formats;
 using Filee.Engines.Infrastructure;
+using Filee.Engines.Metadata;
 using ImageMagick;
+using Microsoft.Extensions.Logging;
 
 namespace Filee.Engines.Magick;
 
@@ -12,7 +14,7 @@ namespace Filee.Engines.Magick;
 /// DDS, PCX, CUR, XPM, XBM, WBMP, PAM, PFM, SGI, Sun Raster and MIFF, and reads HEIC, XCF, camera RAW, DICOM,
 /// Photo CD, OpenEXR, Radiance HDR, FITS and (on Windows) EMF/WMF.
 /// </summary>
-public sealed class MagickImageConverter : IConverter, ITiffMerger, IImageTransformer, IImageJoiner
+public sealed class MagickImageConverter(ILogger? logger = null) : IConverter, ITiffMerger, IImageTransformer, IImageJoiner
 {
     static MagickImageConverter()
     {
@@ -31,6 +33,11 @@ public sealed class MagickImageConverter : IConverter, ITiffMerger, IImageTransf
     public int MaxParallelism => Math.Clamp(Environment.ProcessorCount / 2, 1, 4);
 
     public bool Transforms(string from, string to) => true;
+
+    /// <summary>
+    /// Finds the ExifTool that copies a camera RAW file's EXIF (<see cref="Metadata.RawExif"/>); null: none.
+    /// </summary>
+    internal Func<string?> LocateExifTool { get; init; } = RawExif.Locate;
 
     public IReadOnlyList<ConversionEdge> Edges { get; } =
         (from source in ImageEncoder.Sources
@@ -100,7 +107,8 @@ public sealed class MagickImageConverter : IConverter, ITiffMerger, IImageTransf
             // Animated PNGs are often saved as .png: read them as APNG, so they stay animated as GIF or WebP. An AVIF is an
             // animation only when it is an image sequence.
             var from = step.From == "png" && Apng.IsAnimated(step.InputPath) ? "apng" : AvifSequence.SourceFormat(step.From, step.InputPath);
-            using var images = ImageReader.Read(step.InputPath, from, step.Preset);
+            using var images = RawExif.ReadImagesAsync(step.InputPath, from, step.WritesOutput ? step.To : null, step.Preset, LocateExifTool, logger, step.Notice, cancellationToken)
+                .GetAwaiter().GetResult();
             return Write(images, from, step, progress, cancellationToken);
         }, cancellationToken);
 

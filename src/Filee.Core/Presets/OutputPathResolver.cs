@@ -40,8 +40,9 @@ public static partial class OutputPathResolver
         };
 
         var sourceName = FormatRegistry.NameWithoutExtension(tokens.SourcePath);
-        var name = Sanitize(Rename(ExpandPattern(rule.FileNamePattern, tokens), rule.Renames), sourceName) + suffix;
         var ext = targetExtension.TrimStart('.');
+        // Dots before the extension are part of the name ("test....wav", #2051); only a folder can't end in one.
+        var name = Sanitize(Rename(ExpandPattern(rule.FileNamePattern, tokens), rule.Renames), sourceName, keepEndDots: ext.Length > 0) + suffix;
         string PathFor(string baseName) => Path.Combine(dir, ext.Length == 0 ? baseName : $"{baseName}.{ext}");
         var candidate = PathFor(name);
 
@@ -151,14 +152,18 @@ public static partial class OutputPathResolver
         "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
     };
 
-    public static string Sanitize(string name, string fallback)
+    /// <summary>Removes characters that are invalid in file names on any supported OS.</summary>
+    /// <param name="keepEndDots">Keeps dots at the end: the name gets an extension after them.</param>
+    public static string Sanitize(string name, string fallback, bool keepEndDots = false)
     {
         var sb = new StringBuilder(name.Length);
         foreach (var c in name)
             sb.Append(InvalidFileNameChars.Contains(c) || char.IsControl(c) ? '_' : c);
 
-        var result = sb.ToString().Trim().TrimEnd('.');
-        if (result.Length == 0)
+        var result = sb.ToString().Trim();
+        if (!keepEndDots)
+            result = result.TrimEnd('.');
+        if (result.TrimEnd('.').Length == 0)
             return fallback;
         return ReservedDeviceNames.Contains(result) ? "_" + result : result;
     }

@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Slide ke Markdown (bawaan)",
   "engine.slides-md.description": "Slide PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) ke Markdown, satu bagian per slide: judul, daftar, tabel, gambar, dan catatan pembicara, siap untuk reveal.js.",
-  "error.grayscale_needs_ghostscript": "Pasang Ghostscript di Pengaturan → Engine untuk membuat PDF menjadi skala abu-abu."
+  "error.grayscale_needs_ghostscript": "Pasang Ghostscript di Pengaturan → Engine untuk membuat PDF menjadi skala abu-abu.",
+  "notice.raw_exif_not_copied": "Data kamera (EXIF) dari foto RAW ini tidak bisa disalin, jadi gambar dikonversi tanpa data tersebut"
 }

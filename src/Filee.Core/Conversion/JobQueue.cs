@@ -987,6 +987,7 @@ public sealed partial class JobQueue : IAsyncDisposable
                             }, file.SourcePath, Caption: step.Caption)
                         {
                             NextConverterId = isLast ? null : route.Steps[s + 1].Converter.Id,
+                            ForJoining = !finalOutput,
                         };
                         outputs.AddRange(await step.Converter.ConvertAsync(stepInfo, progress, ct));
                     }

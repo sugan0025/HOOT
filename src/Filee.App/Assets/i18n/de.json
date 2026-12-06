@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Folien zu Markdown (integriert)",
   "engine.slides-md.description": "PowerPoint-Folien (PPTX, PPTM, POTX, POTM, PPSX) als Markdown, ein Abschnitt pro Folie: Titel, Listen, Tabellen, Bilder und Sprechernotizen, bereit für reveal.js.",
-  "error.grayscale_needs_ghostscript": "Installiere Ghostscript unter Einstellungen → Module, um PDFs in Graustufen umzuwandeln."
+  "error.grayscale_needs_ghostscript": "Installiere Ghostscript unter Einstellungen → Module, um PDFs in Graustufen umzuwandeln.",
+  "notice.raw_exif_not_copied": "Die Kameradaten (EXIF) dieses RAW-Fotos konnten nicht übernommen werden, daher wurde das Bild ohne sie umgewandelt"
 }

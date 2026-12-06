@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "स्लाइडबाट Markdown (built-in)",
   "engine.slides-md.description": "PowerPoint स्लाइड (PPTX, PPTM, POTX, POTM, PPSX) लाई Markdown मा, प्रत्येक स्लाइड एउटा खण्ड: शीर्षक, सूची, तालिका, तस्बिर र वक्ताका टिप्पणी, reveal.js का लागि तयार।",
-  "error.grayscale_needs_ghostscript": "PDF लाई ग्रेस्केल बनाउन सेटिङहरू → इन्जिनहरूमा Ghostscript स्थापना गर्नुहोस्।"
+  "error.grayscale_needs_ghostscript": "PDF लाई ग्रेस्केल बनाउन सेटिङहरू → इन्जिनहरूमा Ghostscript स्थापना गर्नुहोस्।",
+  "notice.raw_exif_not_copied": "यो RAW फोटोबाट क्यामेराको जानकारी (EXIF) प्रतिलिपि गर्न सकिएन, त्यसैले तस्बिर त्यसबिना रूपान्तरण गरियो"
 }

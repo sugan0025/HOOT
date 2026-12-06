@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "اسلایدها به Markdown (داخلی)",
   "engine.slides-md.description": "اسلایدهای PowerPoint (PPTX، PPTM، POTX، POTM، PPSX) به Markdown، یک بخش برای هر اسلاید: عنوان‌ها، فهرست‌ها، جدول‌ها، تصویرها و یادداشت‌های سخنران، آماده برای reveal.js.",
-  "error.grayscale_needs_ghostscript": "برای خاکستری کردن PDF، نرم‌افزار Ghostscript را در تنظیمات ← موتورها نصب کنید."
+  "error.grayscale_needs_ghostscript": "برای خاکستری کردن PDF، نرم‌افزار Ghostscript را در تنظیمات ← موتورها نصب کنید.",
+  "notice.raw_exif_not_copied": "کپی‌کردن اطلاعات دوربین (EXIF) از این عکس RAW ممکن نشد، برای همین تصویر بدون آن‌ها تبدیل شد"
 }

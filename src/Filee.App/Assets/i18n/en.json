@@ -1583,5 +1583,6 @@
   "engines.guidance.linux.exiftool": "Install it with your package manager (Ubuntu/Debian: sudo apt install libimage-exiftool-perl), then choose “Check again”.",
   "engine.slides-md.name": "Slides to Markdown (built-in)",
   "engine.slides-md.description": "PowerPoint slides (PPTX, PPTM, POTX, POTM, PPSX) to Markdown, one section per slide: titles, lists, tables, pictures and speaker notes, ready for reveal.js.",
-  "error.grayscale_needs_ghostscript": "Install Ghostscript in Settings → Engines to turn PDFs grayscale."
+  "error.grayscale_needs_ghostscript": "Install Ghostscript in Settings → Engines to turn PDFs grayscale.",
+  "notice.raw_exif_not_copied": "The camera details (EXIF) couldn't be copied from this RAW photo, so the picture was converted without them"
 }

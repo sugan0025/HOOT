@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "স্লাইড থেকে Markdown (বিল্ট-ইন)",
   "engine.slides-md.description": "PowerPoint স্লাইড (PPTX, PPTM, POTX, POTM, PPSX) থেকে Markdown, প্রতিটি স্লাইড একটি অংশ: শিরোনাম, তালিকা, টেবিল, ছবি ও বক্তার নোট, reveal.js-এর জন্য প্রস্তুত।",
-  "error.grayscale_needs_ghostscript": "পিডিএফ ধূসর করতে সেটিংস → ইঞ্জিন-এ Ghostscript ইনস্টল করুন।"
+  "error.grayscale_needs_ghostscript": "পিডিএফ ধূসর করতে সেটিংস → ইঞ্জিন-এ Ghostscript ইনস্টল করুন।",
+  "notice.raw_exif_not_copied": "এই RAW ছবি থেকে ক্যামেরার তথ্য (EXIF) কপি করা যায়নি, তাই ছবিটি সেগুলো ছাড়াই রূপান্তর করা হয়েছে"
 }

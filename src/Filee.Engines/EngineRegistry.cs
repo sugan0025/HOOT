@@ -42,7 +42,7 @@ public static class EngineRegistry
     /// </param>
     public static IReadOnlyList<IConverter> CreateAll(EngineEnvironment env, ILoggerFactory? loggers = null) =>
     [
-        new MagickImageConverter(),
+        new MagickImageConverter(loggers?.CreateLogger<MagickImageConverter>()),
         new PdfSharpConverter(),
         new PdfiumConverter(),
         new RhwpConverter(),

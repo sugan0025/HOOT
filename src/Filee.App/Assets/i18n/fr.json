@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Diapositives vers Markdown (built-in)",
   "engine.slides-md.description": "Diapositives PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) en Markdown, une section par diapositive : titres, listes, tableaux, images et notes du présentateur, prêt pour reveal.js.",
-  "error.grayscale_needs_ghostscript": "Installez Ghostscript dans Paramètres → Moteurs pour passer des PDF en niveaux de gris."
+  "error.grayscale_needs_ghostscript": "Installez Ghostscript dans Paramètres → Moteurs pour passer des PDF en niveaux de gris.",
+  "notice.raw_exif_not_copied": "Les données de l'appareil (EXIF) de cette photo RAW n'ont pas pu être copiées : l'image a été convertie sans elles"
 }

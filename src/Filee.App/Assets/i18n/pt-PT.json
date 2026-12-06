@@ -1583,5 +1583,6 @@
   "pdf_text_editor.status_wait": "Please wait for the current PDF operation to finish.",
   "engine.slides-md.name": "Diapositivos para Markdown (motor integrado)",
   "engine.slides-md.description": "Diapositivos do PowerPoint (PPTX, PPTM, POTX, POTM, PPSX) em Markdown, uma secção por diapositivo: títulos, listas, tabelas, imagens e notas do orador, pronto para o reveal.js.",
-  "error.grayscale_needs_ghostscript": "Instala o Ghostscript em Definições → Motores para passar PDF a tons de cinzento."
+  "error.grayscale_needs_ghostscript": "Instala o Ghostscript em Definições → Motores para passar PDF a tons de cinzento.",
+  "notice.raw_exif_not_copied": "Não foi possível copiar os dados da câmara (EXIF) desta fotografia RAW, por isso a imagem foi convertida sem eles"
 }
