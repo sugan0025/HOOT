@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "رمّز الفيديو بهذا المعدل بدلًا من مستوى الجودة. 0 = إيقاف.",
   "presets.constant_bitrate": "معدل بت ثابت (CBR)",
   "presets.constant_bitrate_hint": "حاليًا لـ H.264 وHEVC. الترميزات الأخرى تستخدم معدلًا متوسطًا.",
-  "presets.video_bitrate_split": "تُنسخ الأجزاء كما هي، لذا لا يمكن تحديد معدل بت."
+  "presets.video_bitrate_split": "تُنسخ الأجزاء كما هي، لذا لا يمكن تحديد معدل بت.",
+  "error.frame_sequence_no_number": "اسم الملف لا ينتهي برقم إطار",
+  "error.frame_sequence_single": "يوجد إطار واحد فقط في هذا التسلسل؛ أسقط إطارين مرقمين على الأقل",
+  "error.too_many_sequence_frames": "عدد الإطارات كبير جداً لتسلسل واحد (100,000 كحد أقصى)",
+  "notice.missing_frames": "بعض الإطارات كانت مفقودة من التسلسل",
+  "preset.frames_to_video": "إطارات إلى فيديو",
+  "presets.sequence_fps": "معدل الإطارات (fps)",
+  "presets.sequence_fps_hint": "يجمع الإطارات المرقمة حسب المجلد والاسم والامتداد، ويرتبها رقمياً، ثم ينشئ فيديو واحداً لكل تسلسل بهذا المعدل."
 }

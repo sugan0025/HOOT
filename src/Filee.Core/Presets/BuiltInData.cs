@@ -11,6 +11,8 @@ public static class BuiltInData
     /// <summary>Special target format meaning "same format as the source file" (e.g. resize only).</summary>
     public const string SameAsSource = "*";
 
+    /// <summary>The "Frames to video" preset (#2033): numbered image sequences into one video per sequence.</summary>
+    public const string FramesToVideoId = "frames-to-video";
     /// <summary>Creates the default preset list.</summary>
     public static List<Preset> CreatePresets() =>
     [
@@ -129,6 +131,7 @@ public static class BuiltInData
         .. ClipPresets(),
         .. CropVideoPresets(),
         .. MediaToolPresets(),
+        .. FrameSequencePresets(),
         .. MergeImagesPresets(),
         new() { Id = "to-docx", Name = "DOCX", TargetFormat = "docx" },
         new() { Id = "to-hwpx", Name = "HWPX", TargetFormat = "hwpx" },
@@ -378,6 +381,19 @@ public static class BuiltInData
             Image = { Quality = 90, KeepMetadata = false, KeepColorProfile = false, KeepSourceQuality = true },
             Pdf = { RemoveMetadata = true }, Media = { RemoveMetadata = true },
             Output = { FileNamePattern = "{name}_clean" },
+        },
+    ];
+
+    /// <summary>
+    /// "Frames to video" (#2033, added in settings schema 118): numbered image sequences grouped by folder, prefix and
+    /// extension, sorted numerically and encoded at a fixed frame rate (25 fps by default). On no donut, in the palette.
+    /// </summary>
+    public static List<Preset> FrameSequencePresets() =>
+    [
+        new()
+        {
+            Id = FramesToVideoId, NameKey = "preset.frames_to_video", TargetFormat = "mp4",
+            Media = { FrameSequence = true },
         },
     ];
 

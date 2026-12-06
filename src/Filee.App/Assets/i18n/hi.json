@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "गुणवत्ता स्तर के बजाय इस बिटरेट पर वीडियो एन्कोड करें। 0 = बंद।",
   "presets.constant_bitrate": "स्थिर बिटरेट (CBR)",
   "presets.constant_bitrate_hint": "अभी H.264 और HEVC के लिए। अन्य कोडेक औसत बिटरेट लेते हैं।",
-  "presets.video_bitrate_split": "हिस्से जैसे हैं वैसे कॉपी होते हैं, इसलिए बिटरेट तय नहीं हो सकता।"
+  "presets.video_bitrate_split": "हिस्से जैसे हैं वैसे कॉपी होते हैं, इसलिए बिटरेट तय नहीं हो सकता।",
+  "error.frame_sequence_no_number": "फ़ाइल का नाम फ़्रेम संख्या पर समाप्त नहीं होता",
+  "error.frame_sequence_single": "इस क्रम में केवल एक फ़्रेम है; कम से कम दो क्रमांकित फ़्रेम डालें",
+  "error.too_many_sequence_frames": "एक क्रम के लिए बहुत अधिक फ़्रेम हैं (अधिकतम 100,000)",
+  "notice.missing_frames": "क्रम में कुछ फ़्रेम गायब थे",
+  "preset.frames_to_video": "फ़्रेम से वीडियो",
+  "presets.sequence_fps": "फ़्रेम दर (fps)",
+  "presets.sequence_fps_hint": "क्रमांकित फ़्रेमों को फ़ोल्डर, नाम और एक्सटेंशन के अनुसार समूहित कर क्रमबद्ध करता है और प्रत्येक क्रम के लिए इस दर पर एक वीडियो बनाता है।"
 }

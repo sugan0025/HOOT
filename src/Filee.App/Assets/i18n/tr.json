@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Videoyu bir kalite düzeyi yerine bu bit hızında kodlar. 0 = kapalı.",
   "presets.constant_bitrate": "Sabit bit hızı (CBR)",
   "presets.constant_bitrate_hint": "Şimdilik H.264 ve HEVC için. Diğer kodekler ortalama bit hızı kullanır.",
-  "presets.video_bitrate_split": "Parçalar olduğu gibi kopyalanır, bu yüzden bit hızı ayarlanamaz."
+  "presets.video_bitrate_split": "Parçalar olduğu gibi kopyalanır, bu yüzden bit hızı ayarlanamaz.",
+  "error.frame_sequence_no_number": "Dosya adı kare numarasıyla bitmiyor",
+  "error.frame_sequence_single": "Bu dizide yalnızca bir kare var; numaralı en az iki kare bırakın",
+  "error.too_many_sequence_frames": "Tek bir dizi için çok fazla kare (en fazla 100.000)",
+  "notice.missing_frames": "Dizide eksik kareler vardı",
+  "preset.frames_to_video": "Karelerden video",
+  "presets.sequence_fps": "Kare hızı (fps)",
+  "presets.sequence_fps_hint": "Numaralı kareleri klasör, ad ve uzantıya göre gruplar, sayısal olarak sıralar ve her dizi için bu kare hızında bir video oluşturur."
 }

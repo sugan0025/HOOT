@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Codifica el vídeo a esta tasa de bits en lugar de a un nivel de calidad. 0 = desactivado.",
   "presets.constant_bitrate": "Tasa de bits constante (CBR)",
   "presets.constant_bitrate_hint": "Por ahora para H.264 y HEVC. Otros códecs usan una tasa media.",
-  "presets.video_bitrate_split": "Las partes se copian tal cual, así que no se puede fijar una tasa de bits."
+  "presets.video_bitrate_split": "Las partes se copian tal cual, así que no se puede fijar una tasa de bits.",
+  "error.frame_sequence_no_number": "El nombre del archivo no termina con un número de fotograma",
+  "error.frame_sequence_single": "Solo hay un fotograma en esta secuencia; suelta al menos dos fotogramas numerados",
+  "error.too_many_sequence_frames": "Demasiados fotogramas para una secuencia (máximo 100 000)",
+  "notice.missing_frames": "Faltaban algunos fotogramas en la secuencia",
+  "preset.frames_to_video": "Fotogramas a vídeo",
+  "presets.sequence_fps": "Fotogramas por segundo (fps)",
+  "presets.sequence_fps_hint": "Agrupa los fotogramas numerados por carpeta, nombre y extensión, los ordena numéricamente y codifica un vídeo por secuencia a esta velocidad."
 }

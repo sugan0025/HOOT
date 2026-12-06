@@ -1121,6 +1121,14 @@ internal static class SettingsMigrations
             presets.Insert(afterOcr < 0 ? presets.Count : afterOcr + 1, scan);
             changed = true;
         }
+        // v85: "Frames to video" (#2033), after "Remove metadata" as in a new library, on no donut.
+        if (from < 85 && presets.All(p => p.Id != BuiltInData.FramesToVideoId))
+        {
+            var seq = BuiltInData.CreatePresets().Single(p => p.Id == BuiltInData.FramesToVideoId);
+            var afterMeta = presets.FindIndex(p => p.Id == "remove-metadata");
+            presets.Insert(afterMeta < 0 ? presets.Count : afterMeta + 1, seq);
+            changed = true;
+        }
         return changed;
     }
 

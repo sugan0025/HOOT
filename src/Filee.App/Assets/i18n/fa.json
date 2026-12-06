@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "ویدیو را به‌جای سطح کیفیت با این نرخ بیت رمزگذاری کن. 0 = خاموش.",
   "presets.constant_bitrate": "نرخ بیت ثابت (CBR)",
   "presets.constant_bitrate_hint": "فعلاً برای H.264 و HEVC. کدک‌های دیگر نرخ بیت میانگین دارند.",
-  "presets.video_bitrate_split": "بخش‌ها همان‌طور که هستند کپی می‌شوند، پس نرخ بیت تعیین نمی‌شود."
+  "presets.video_bitrate_split": "بخش‌ها همان‌طور که هستند کپی می‌شوند، پس نرخ بیت تعیین نمی‌شود.",
+  "error.frame_sequence_no_number": "نام فایل با شماره فریم پایان نمی‌یابد",
+  "error.frame_sequence_single": "تنها یک فریم در این توالی وجود دارد؛ دست‌کم دو فریم شماره‌دار رها کنید",
+  "error.too_many_sequence_frames": "تعداد فریم‌ها برای یک توالی بیش از حد است (حداکثر 100,000)",
+  "notice.missing_frames": "برخی فریم‌ها در توالی وجود نداشتند",
+  "preset.frames_to_video": "فریم‌ها به ویدیو",
+  "presets.sequence_fps": "نرخ فریم (fps)",
+  "presets.sequence_fps_hint": "فریم‌های شماره‌دار را بر اساس پوشه، نام و پسوند دسته‌بندی و به ترتیب عددی مرتب می‌کند و برای هر توالی یک ویدیو با این نرخ فریم می‌سازد."
 }

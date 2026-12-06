@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Koduj wideo z tą przepływnością zamiast poziomu jakości. 0 = wyłączone.",
   "presets.constant_bitrate": "Stała przepływność (CBR)",
   "presets.constant_bitrate_hint": "Na razie dla H.264 i HEVC. Inne kodeki używają średniej przepływności.",
-  "presets.video_bitrate_split": "Części są kopiowane bez zmian, więc nie można ustawić przepływności."
+  "presets.video_bitrate_split": "Części są kopiowane bez zmian, więc nie można ustawić przepływności.",
+  "error.frame_sequence_no_number": "Nazwa pliku nie kończy się numerem klatki",
+  "error.frame_sequence_single": "Tylko jedna klatka w tej sekwencji; upuść co najmniej dwie ponumerowane klatki",
+  "error.too_many_sequence_frames": "Zbyt wiele klatek w jednej sekwencji (maksymalnie 100 000)",
+  "notice.missing_frames": "W sekwencji brakowało części klatek",
+  "preset.frames_to_video": "Klatki na wideo",
+  "presets.sequence_fps": "Liczba klatek na sekundę (fps)",
+  "presets.sequence_fps_hint": "Grupuje ponumerowane klatki według folderu, nazwy i rozszerzenia, sortuje je liczbowo i koduje po jednym wideo na sekwencję w tym klatkażu."
 }

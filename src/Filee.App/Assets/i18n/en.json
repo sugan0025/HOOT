@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Encode the video at this bitrate instead of at a quality level. 0 = off.",
   "presets.constant_bitrate": "Constant bitrate (CBR)",
   "presets.constant_bitrate_hint": "For H.264 and HEVC for now. Other codecs use an average bitrate.",
-  "presets.video_bitrate_split": "Parts are copied as they are, so no bitrate can be set."
+  "presets.video_bitrate_split": "Parts are copied as they are, so no bitrate can be set.",
+  "error.frame_sequence_no_number": "File name doesn't end with a frame number",
+  "error.frame_sequence_single": "Only one frame in this sequence; drop at least two numbered frames",
+  "error.too_many_sequence_frames": "Too many frames for one sequence (at most 100,000)",
+  "notice.missing_frames": "Some frames were missing from the sequence",
+  "preset.frames_to_video": "Frames to video",
+  "presets.sequence_fps": "Frame rate (fps)",
+  "presets.sequence_fps_hint": "Groups numbered frames by folder, name and extension, sorts them in order, and encodes one video per sequence at this frame rate."
 }

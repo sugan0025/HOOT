@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "以此位元率編碼影片，而不是依品質等級。0 = 關閉。",
   "presets.constant_bitrate": "固定位元率 (CBR)",
   "presets.constant_bitrate_hint": "目前僅支援 H.264 與 HEVC，其他編碼使用平均位元率。",
-  "presets.video_bitrate_split": "分段會原樣複製，因此無法設定位元率。"
+  "presets.video_bitrate_split": "分段會原樣複製，因此無法設定位元率。",
+  "error.frame_sequence_no_number": "檔案名稱不是以影格編號結尾",
+  "error.frame_sequence_single": "此序列只有一張影格，請至少拖入兩張帶編號的影格圖片",
+  "error.too_many_sequence_frames": "單一序列的影格數量過多（最多 100,000 張）",
+  "notice.missing_frames": "序列中缺少部分影格",
+  "preset.frames_to_video": "影格序列轉影片",
+  "presets.sequence_fps": "影格率 (fps)",
+  "presets.sequence_fps_hint": "依資料夾、名稱與副檔名將編號影格分組並依序排列，以此影格率為每個序列編碼一部影片。"
 }

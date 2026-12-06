@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Codifica il video a questo bitrate invece che a un livello di qualità. 0 = disattivato.",
   "presets.constant_bitrate": "Bitrate costante (CBR)",
   "presets.constant_bitrate_hint": "Per ora per H.264 e HEVC. Gli altri codec usano un bitrate medio.",
-  "presets.video_bitrate_split": "Le parti vengono copiate così come sono, quindi non si può impostare un bitrate."
+  "presets.video_bitrate_split": "Le parti vengono copiate così come sono, quindi non si può impostare un bitrate.",
+  "error.frame_sequence_no_number": "Il nome del file non termina con un numero di fotogramma",
+  "error.frame_sequence_single": "Un solo fotogramma in questa sequenza; trascina almeno due fotogrammi numerati",
+  "error.too_many_sequence_frames": "Troppi fotogrammi per una sequenza (al massimo 100.000)",
+  "notice.missing_frames": "Mancavano alcuni fotogrammi nella sequenza",
+  "preset.frames_to_video": "Fotogrammi in video",
+  "presets.sequence_fps": "Frequenza fotogrammi (fps)",
+  "presets.sequence_fps_hint": "Raggruppa i fotogrammi numerati per cartella, nome ed estensione, li ordina numericamente e codifica un video per sequenza a questa frequenza."
 }

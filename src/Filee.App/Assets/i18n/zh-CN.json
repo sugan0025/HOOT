@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "按此码率编码视频，而不是按质量档位。0 = 关闭。",
   "presets.constant_bitrate": "固定码率 (CBR)",
   "presets.constant_bitrate_hint": "目前仅支持 H.264 和 HEVC，其他编码使用平均码率。",
-  "presets.video_bitrate_split": "分段会原样复制，因此不能设置码率。"
+  "presets.video_bitrate_split": "分段会原样复制，因此不能设置码率。",
+  "error.frame_sequence_no_number": "文件名不是以帧编号结尾",
+  "error.frame_sequence_single": "该序列只有一帧，请至少拖入两张带编号的帧图像",
+  "error.too_many_sequence_frames": "单个序列的帧数过多（最多 100,000 帧）",
+  "notice.missing_frames": "序列中缺少部分帧",
+  "preset.frames_to_video": "帧序列转视频",
+  "presets.sequence_fps": "帧率 (fps)",
+  "presets.sequence_fps_hint": "按文件夹、名称和扩展名将带编号的帧分组并按序号排序，以该帧率为每个序列生成一个视频。"
 }

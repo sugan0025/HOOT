@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Mã hóa video ở tốc độ bit này thay cho mức chất lượng. 0 = tắt.",
   "presets.constant_bitrate": "Tốc độ bit cố định (CBR)",
   "presets.constant_bitrate_hint": "Hiện chỉ cho H.264 và HEVC. Các codec khác dùng tốc độ bit trung bình.",
-  "presets.video_bitrate_split": "Các phần được sao chép nguyên vẹn nên không thể đặt tốc độ bit."
+  "presets.video_bitrate_split": "Các phần được sao chép nguyên vẹn nên không thể đặt tốc độ bit.",
+  "error.frame_sequence_no_number": "Tên tệp không kết thúc bằng số khung hình",
+  "error.frame_sequence_single": "Chỉ có một khung hình trong chuỗi này; hãy thả ít nhất hai khung hình có đánh số",
+  "error.too_many_sequence_frames": "Quá nhiều khung hình cho một chuỗi (tối đa 100.000)",
+  "notice.missing_frames": "Một số khung hình bị thiếu trong chuỗi",
+  "preset.frames_to_video": "Khung hình thành video",
+  "presets.sequence_fps": "Tốc độ khung hình (fps)",
+  "presets.sequence_fps_hint": "Nhóm các khung hình có đánh số theo thư mục, tên và phần mở rộng, sắp xếp theo thứ tự số rồi mã hóa một video cho mỗi chuỗi ở tốc độ này."
 }

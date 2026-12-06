@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "गुणस्तरको सट्टा यो बिटरेटमा भिडियो इन्कोड गर्नुहोस्। 0 = बन्द।",
   "presets.constant_bitrate": "स्थिर बिटरेट (CBR)",
   "presets.constant_bitrate_hint": "अहिलेलाई H.264 र HEVC का लागि। अरू कोडेकले औसत बिटरेट लिन्छन्।",
-  "presets.video_bitrate_split": "भागहरू जस्ताको तस्तै कपी हुन्छन्, त्यसैले बिटरेट तोक्न मिल्दैन।"
+  "presets.video_bitrate_split": "भागहरू जस्ताको तस्तै कपी हुन्छन्, त्यसैले बिटरेट तोक्न मिल्दैन।",
+  "error.frame_sequence_no_number": "फाइलको नाम फ्रेम नम्बरमा समाप्त हुँदैन",
+  "error.frame_sequence_single": "यो क्रममा एउटा मात्र फ्रेम छ; कम्तीमा दुई नम्बर भएका फ्रेम राख्नुहोस्",
+  "error.too_many_sequence_frames": "एउटा क्रमका लागि धेरै फ्रेम भए (बढीमा 100,000)",
+  "notice.missing_frames": "क्रममा केही फ्रेमहरू छुटेका थिए",
+  "preset.frames_to_video": "फ्रेमबाट भिडियो",
+  "presets.sequence_fps": "फ्रेम दर (fps)",
+  "presets.sequence_fps_hint": "नम्बर भएका फ्रेमहरूलाई फोल्डर, नाम र एक्सटेन्सन अनुसार समूहबद्ध गरी क्रमबद्ध गर्छ र प्रत्येक क्रमका लागि यस दरमा एउटा भिडियो बनाउँछ।"
 }

@@ -237,6 +237,17 @@ public sealed class PresetAvailability
 
         // "Merge videos" / "Merge audio" / "Video from images": FFmpeg joins the files, so a route into the target (or,
         // for pictures, into PNG and from PNG into a video) says whether it is installed.
+        if (preset.EncodesFrameSequence)
+        {
+            bool CanEncodeSequence(RoutePlanner planner) => planner.CanConvert("png", preset.TargetFormat) && formats.Any(f =>
+                f.Category is FormatCategory.Image or FormatCategory.Vector
+                && (f.Id == "png" || planner.CanConvert(f.Id, "png")));
+            if (CanEncodeSequence(installedPlanner()))
+                return new(PresetUse.Usable, null);
+            return packageEnabling(CanEncodeSequence) is { } encoder
+                ? new(PresetUse.NeedsPackage, _loc.Format("engine.reason.needs_package", encoder.Name))
+                : new(PresetUse.Unusable, _loc["error.no_route"]);
+        }
         if (preset.JoinsIntoOneMedia)
         {
             var target = preset.TargetFormat;

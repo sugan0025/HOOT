@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Codifica o vídeo nessa taxa de bits em vez de um nível de qualidade. 0 = desligado.",
   "presets.constant_bitrate": "Taxa de bits constante (CBR)",
   "presets.constant_bitrate_hint": "Por enquanto para H.264 e HEVC. Outros codecs usam uma taxa média.",
-  "presets.video_bitrate_split": "As partes são copiadas como estão, então não dá para definir uma taxa de bits."
+  "presets.video_bitrate_split": "As partes são copiadas como estão, então não dá para definir uma taxa de bits.",
+  "error.frame_sequence_no_number": "O nome do arquivo não termina com um número de quadro",
+  "error.frame_sequence_single": "Apenas um quadro nesta sequência; solte pelo menos dois quadros numerados",
+  "error.too_many_sequence_frames": "Quadros demais para uma sequência (no máximo 100.000)",
+  "notice.missing_frames": "Alguns quadros estavam faltando na sequência",
+  "preset.frames_to_video": "Quadros para vídeo",
+  "presets.sequence_fps": "Taxa de quadros (fps)",
+  "presets.sequence_fps_hint": "Agrupa quadros numerados por pasta, nome e extensão, ordena numericamente e gera um vídeo por sequência nesta taxa de quadros."
 }

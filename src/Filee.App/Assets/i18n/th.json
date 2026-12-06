@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "เข้ารหัสวิดีโอที่บิตเรตนี้แทนระดับคุณภาพ 0 = ปิด",
   "presets.constant_bitrate": "บิตเรตคงที่ (CBR)",
   "presets.constant_bitrate_hint": "ตอนนี้ใช้ได้กับ H.264 และ HEVC ตัวแปลงอื่นใช้บิตเรตเฉลี่ย",
-  "presets.video_bitrate_split": "ส่วนที่แบ่งจะถูกคัดลอกตามเดิม จึงตั้งบิตเรตไม่ได้"
+  "presets.video_bitrate_split": "ส่วนที่แบ่งจะถูกคัดลอกตามเดิม จึงตั้งบิตเรตไม่ได้",
+  "error.frame_sequence_no_number": "ชื่อไฟล์ไม่ได้ลงท้ายด้วยหมายเลขเฟรม",
+  "error.frame_sequence_single": "มีเพียงหนึ่งเฟรมในลำดับนี้ กรุณาวางเฟรมที่มีหมายเลขอย่างน้อยสองไฟล์",
+  "error.too_many_sequence_frames": "จำนวนเฟรมมากเกินไปสำหรับหนึ่งลำดับ (สูงสุด 100,000 เฟรม)",
+  "notice.missing_frames": "มีบางเฟรมหายไปจากลำดับ",
+  "preset.frames_to_video": "เฟรมเป็นวิดีโอ",
+  "presets.sequence_fps": "อัตราเฟรม (fps)",
+  "presets.sequence_fps_hint": "จัดกลุ่มเฟรมที่มีหมายเลขตามโฟลเดอร์ ชื่อ และนามสกุล เรียงตามลำดับเลข แล้วสร้างวิดีโอหนึ่งไฟล์ต่อหนึ่งลำดับที่อัตราเฟรมนี้"
 }

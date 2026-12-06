@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Das Video mit dieser Bitrate statt mit einer Qualitätsstufe kodieren. 0 = aus.",
   "presets.constant_bitrate": "Konstante Bitrate (CBR)",
   "presets.constant_bitrate_hint": "Vorerst für H.264 und HEVC. Andere Codecs nutzen eine durchschnittliche Bitrate.",
-  "presets.video_bitrate_split": "Teile werden unverändert kopiert, daher lässt sich keine Bitrate festlegen."
+  "presets.video_bitrate_split": "Teile werden unverändert kopiert, daher lässt sich keine Bitrate festlegen.",
+  "error.frame_sequence_no_number": "Dateiname endet nicht mit einer Bildnummer",
+  "error.frame_sequence_single": "Nur ein Einzelbild in dieser Sequenz; mindestens zwei nummerierte Bilder ablegen",
+  "error.too_many_sequence_frames": "Zu viele Einzelbilder für eine Sequenz (höchstens 100.000)",
+  "notice.missing_frames": "In der Sequenz fehlten einige Einzelbilder",
+  "preset.frames_to_video": "Einzelbilder zu Video",
+  "presets.sequence_fps": "Bildrate (fps)",
+  "presets.sequence_fps_hint": "Gruppiert nummerierte Einzelbilder nach Ordner, Name und Erweiterung, sortiert sie numerisch und kodiert ein Video pro Sequenz mit dieser Bildrate."
 }

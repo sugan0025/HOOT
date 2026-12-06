@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Enkode video pada bitrate ini, bukan pada tingkat kualitas. 0 = mati.",
   "presets.constant_bitrate": "Bitrate konstan (CBR)",
   "presets.constant_bitrate_hint": "Untuk saat ini H.264 dan HEVC. Codec lain memakai bitrate rata-rata.",
-  "presets.video_bitrate_split": "Bagian disalin apa adanya, jadi bitrate tidak bisa diatur."
+  "presets.video_bitrate_split": "Bagian disalin apa adanya, jadi bitrate tidak bisa diatur.",
+  "error.frame_sequence_no_number": "Nama berkas tidak diakhiri dengan nomor bingkai",
+  "error.frame_sequence_single": "Hanya satu bingkai dalam urutan ini; jatuhkan setidaknya dua bingkai bernomor",
+  "error.too_many_sequence_frames": "Terlalu banyak bingkai untuk satu urutan (maksimal 100.000)",
+  "notice.missing_frames": "Beberapa bingkai hilang dari urutan",
+  "preset.frames_to_video": "Bingkai ke video",
+  "presets.sequence_fps": "Laju bingkai (fps)",
+  "presets.sequence_fps_hint": "Mengelompokkan bingkai bernomor menurut folder, nama, dan ekstensi, mengurutkannya secara numerik, lalu membuat satu video per urutan pada laju bingkai ini."
 }

@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "Encoder la vidéo à ce débit au lieu d'un niveau de qualité. 0 = désactivé.",
   "presets.constant_bitrate": "Débit constant (CBR)",
   "presets.constant_bitrate_hint": "Pour H.264 et HEVC pour l'instant. Les autres codecs utilisent un débit moyen.",
-  "presets.video_bitrate_split": "Les parties sont copiées telles quelles, donc aucun débit ne peut être fixé."
+  "presets.video_bitrate_split": "Les parties sont copiées telles quelles, donc aucun débit ne peut être fixé.",
+  "error.frame_sequence_no_number": "Le nom du fichier ne se termine pas par un numéro d'image",
+  "error.frame_sequence_single": "Une seule image dans cette séquence ; déposez au moins deux images numérotées",
+  "error.too_many_sequence_frames": "Trop d'images pour une séquence (100 000 maximum)",
+  "notice.missing_frames": "Certaines images manquaient dans la séquence",
+  "preset.frames_to_video": "Images séquentielles en vidéo",
+  "presets.sequence_fps": "Images par seconde (fps)",
+  "presets.sequence_fps_hint": "Regroupe les images numérotées par dossier, nom et extension, les trie dans l'ordre et encode une vidéo par séquence à cette cadence."
 }

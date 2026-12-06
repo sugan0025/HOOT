@@ -1617,5 +1617,12 @@
   "presets.video_bitrate_hint": "画質レベルの代わりにこのビットレートでエンコードします。0 でオフ。",
   "presets.constant_bitrate": "固定ビットレート (CBR)",
   "presets.constant_bitrate_hint": "現在は H.264 と HEVC のみ。他のコーデックは平均ビットレートを使います。",
-  "presets.video_bitrate_split": "分割した部分はそのままコピーされるため、ビットレートは設定できません。"
+  "presets.video_bitrate_split": "分割した部分はそのままコピーされるため、ビットレートは設定できません。",
+  "error.frame_sequence_no_number": "ファイル名がフレーム番号で終わっていません",
+  "error.frame_sequence_single": "この連番にはフレームが1枚しかありません。番号付きのフレームを2枚以上ドロップしてください",
+  "error.too_many_sequence_frames": "1つの連番にフレームが多すぎます（最大100,000枚）",
+  "notice.missing_frames": "連番に欠落しているフレームがあります",
+  "preset.frames_to_video": "連番フレームを動画に",
+  "presets.sequence_fps": "フレームレート (fps)",
+  "presets.sequence_fps_hint": "番号付きフレームをフォルダ・名前・拡張子でまとめ、番号順に並べて連番ごとにこのフレームレートで動画にします。"
 }
