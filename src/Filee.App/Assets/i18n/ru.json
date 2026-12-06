@@ -1594,5 +1594,14 @@
   "archive_password.hint": "Архив защищён паролем. Введите пароль, чтобы распаковать его. Filee попробует его и для других архивов этой конвертации, а потом забудет.",
   "archive_password.field": "Пароль",
   "archive_password.wrong": "Неверный пароль. Попробуйте ещё раз.",
-  "archive_password.unpack": "Распаковать"
+  "archive_password.unpack": "Распаковать",
+  "presets.resize_filter": "Ресемплинг",
+  "presets.resize_filter_hint": "Как смешиваются пиксели при изменении размера. Автоматически: Lanczos для уменьшения, Mitchell для увеличения.",
+  "presets.resize_filter.Auto": "Автоматически",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (бикубический)",
+  "presets.resize_filter.Bilinear": "Билинейный",
+  "presets.resize_filter.Box": "Box",
+  "presets.resize_filter.Nearest": "Ближайший сосед (пиксель-арт)"
 }

@@ -1594,5 +1594,14 @@
   "archive_password.hint": "Dieses Archiv ist passwortgeschützt. Gib sein Passwort ein, um es zu entpacken. Filee probiert es auch bei den anderen Archiven dieser Konvertierung und vergisst es danach.",
   "archive_password.field": "Passwort",
   "archive_password.wrong": "Das Passwort ist falsch. Versuche es erneut.",
-  "archive_password.unpack": "Entpacken"
+  "archive_password.unpack": "Entpacken",
+  "presets.resize_filter": "Neuberechnung",
+  "presets.resize_filter_hint": "Wie Pixel beim Ändern der Größe gemischt werden. Automatisch nimmt Lanczos zum Verkleinern und Mitchell zum Vergrößern.",
+  "presets.resize_filter.Auto": "Automatisch",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (bikubisch)",
+  "presets.resize_filter.Bilinear": "Bilinear",
+  "presets.resize_filter.Box": "Box",
+  "presets.resize_filter.Nearest": "Nächster Nachbar (Pixel-Art)"
 }

@@ -1594,5 +1594,14 @@
   "archive_password.hint": "비밀번호로 보호된 압축 파일이에요. 풀려면 비밀번호를 입력하세요. 이번 변환의 다른 압축 파일에도 써 보고, 끝나면 잊어요.",
   "archive_password.field": "비밀번호",
   "archive_password.wrong": "비밀번호가 틀렸어요. 다시 입력하세요.",
-  "archive_password.unpack": "압축 풀기"
+  "archive_password.unpack": "압축 풀기",
+  "presets.resize_filter": "리샘플링",
+  "presets.resize_filter_hint": "크기를 바꿀 때 픽셀을 섞는 방식이에요. 자동은 줄일 때 Lanczos, 키울 때 Mitchell을 써요.",
+  "presets.resize_filter.Auto": "자동",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (바이큐빅)",
+  "presets.resize_filter.Bilinear": "바이리니어",
+  "presets.resize_filter.Box": "박스",
+  "presets.resize_filter.Nearest": "최근접 이웃 (픽셀 아트)"
 }

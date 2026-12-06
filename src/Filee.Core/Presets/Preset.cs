@@ -407,6 +407,24 @@ public enum ResizeMode
     MinShortEdge,
 }
 
+/// <summary>
+/// The resampling filter a resize uses (issue #1601). <see cref="Auto"/> leaves it to ImageMagick: Mitchell when
+/// enlarging or for pictures with alpha or a palette, Lanczos when shrinking.
+/// </summary>
+public enum ResizeFilter
+{
+    Auto,
+    Lanczos,
+    Mitchell,
+    /// <summary>Catmull-Rom, the sharp bicubic most apps call "Bicubic".</summary>
+    CatmullRom,
+    /// <summary>Bilinear (ImageMagick's Triangle).</summary>
+    Bilinear,
+    Box,
+    /// <summary>Nearest neighbour (ImageMagick's Point): hard pixel edges, for pixel art.</summary>
+    Nearest,
+}
+
 /// <summary>How an image is turned, after its EXIF orientation is applied.</summary>
 public enum ImageRotation
 {
@@ -679,7 +697,7 @@ public sealed class BackdropOptions
 /// <summary>Raster image encoding options.</summary>
 public sealed class ImageOptions
 {
-    /// <summary>Lossy quality 1-100 (JPG, WEBP, AVIF, HEIC).</summary>
+    /// <summary>Lossy quality 1-100 (JPG, WEBP, AVIF, HEIC, JPEG XL; 100 is lossless for JPEG XL).</summary>
     public int Quality { get; set; } = 90;
 
     /// <summary>
@@ -793,6 +811,10 @@ public sealed class ImageOptions
 
     /// <summary>Target width in pixels when <see cref="Resize"/> is <see cref="ResizeMode.Width"/>.</summary>
     public int Width { get; set; } = 1200;
+
+    /// <summary>The filter every resize of the picture uses, the format size caps included (issue #1601).</summary>
+    [JsonConverter(typeof(LenientEnumJsonConverter<ResizeFilter>))]
+    public ResizeFilter ResizeFilter { get; set; } = ResizeFilter.Auto;
 
     /// <summary>
     /// Free width x height resizing (issue #576): stretched to exactly that size, or with

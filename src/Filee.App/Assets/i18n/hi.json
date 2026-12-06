@@ -1594,5 +1594,14 @@
   "archive_password.hint": "यह आर्काइव पासवर्ड से सुरक्षित है। इसे खोलने के लिए पासवर्ड लिखें। Filee इसे इस रूपांतरण के दूसरे आर्काइव पर भी आज़माता है, फिर भूल जाता है।",
   "archive_password.field": "पासवर्ड",
   "archive_password.wrong": "पासवर्ड गलत है। फिर से कोशिश करें।",
-  "archive_password.unpack": "अनपैक करें"
+  "archive_password.unpack": "अनपैक करें",
+  "presets.resize_filter": "रीसैंपलिंग",
+  "presets.resize_filter_hint": "आकार बदलते समय पिक्सेल कैसे मिलाए जाएँ। स्वचालित छोटा करने पर Lanczos और बड़ा करने पर Mitchell चुनता है।",
+  "presets.resize_filter.Auto": "स्वचालित",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (बाइक्यूबिक)",
+  "presets.resize_filter.Bilinear": "बाइलीनियर",
+  "presets.resize_filter.Box": "बॉक्स",
+  "presets.resize_filter.Nearest": "निकटतम पड़ोसी (पिक्सेल आर्ट)"
 }

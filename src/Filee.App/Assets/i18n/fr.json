@@ -1594,5 +1594,14 @@
   "archive_password.hint": "Cette archive est protégée par un mot de passe. Saisissez-le pour la décompresser. Filee l'essaie aussi sur les autres archives de cette conversion, puis l'oublie.",
   "archive_password.field": "Mot de passe",
   "archive_password.wrong": "Ce mot de passe est incorrect. Réessayez.",
-  "archive_password.unpack": "Décompresser"
+  "archive_password.unpack": "Décompresser",
+  "presets.resize_filter": "Rééchantillonnage",
+  "presets.resize_filter_hint": "La façon de mélanger les pixels quand l'image est redimensionnée. Automatique prend Lanczos pour réduire et Mitchell pour agrandir.",
+  "presets.resize_filter.Auto": "Automatique",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (bicubique)",
+  "presets.resize_filter.Bilinear": "Bilinéaire",
+  "presets.resize_filter.Box": "Boîte",
+  "presets.resize_filter.Nearest": "Plus proche voisin (pixel art)"
 }

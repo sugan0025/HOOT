@@ -1594,5 +1594,14 @@
   "archive_password.hint": "This archive is password-protected. Type its password to unpack it. Filee tries it on the other archives of this conversion too, then forgets it.",
   "archive_password.field": "Password",
   "archive_password.wrong": "That password is wrong. Try again.",
-  "archive_password.unpack": "Unpack"
+  "archive_password.unpack": "Unpack",
+  "presets.resize_filter": "Resampling",
+  "presets.resize_filter_hint": "How pixels are blended when the picture is resized. Automatic picks Lanczos for shrinking and Mitchell for enlarging.",
+  "presets.resize_filter.Auto": "Automatic",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (bicubic)",
+  "presets.resize_filter.Bilinear": "Bilinear",
+  "presets.resize_filter.Box": "Box",
+  "presets.resize_filter.Nearest": "Nearest neighbour (pixel art)"
 }

@@ -1594,5 +1594,14 @@
   "archive_password.hint": "To archiwum jest chronione hasłem. Wpisz hasło, aby je rozpakować. Filee spróbuje go też dla innych archiwów tej konwersji, a potem je zapomni.",
   "archive_password.field": "Hasło",
   "archive_password.wrong": "Hasło jest nieprawidłowe. Spróbuj ponownie.",
-  "archive_password.unpack": "Rozpakuj"
+  "archive_password.unpack": "Rozpakuj",
+  "presets.resize_filter": "Przepróbkowanie",
+  "presets.resize_filter_hint": "Jak mieszane są piksele przy zmianie rozmiaru. Automatycznie: Lanczos przy zmniejszaniu, Mitchell przy powiększaniu.",
+  "presets.resize_filter.Auto": "Automatycznie",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (dwusześcienny)",
+  "presets.resize_filter.Bilinear": "Dwuliniowy",
+  "presets.resize_filter.Box": "Box",
+  "presets.resize_filter.Nearest": "Najbliższy sąsiad (pixel art)"
 }

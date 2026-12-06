@@ -1594,5 +1594,14 @@
   "archive_password.hint": "Tệp nén này được bảo vệ bằng mật khẩu. Nhập mật khẩu để giải nén. Filee cũng thử nó với các tệp nén khác trong lần chuyển đổi này, rồi quên nó đi.",
   "archive_password.field": "Mật khẩu",
   "archive_password.wrong": "Mật khẩu sai. Hãy thử lại.",
-  "archive_password.unpack": "Giải nén"
+  "archive_password.unpack": "Giải nén",
+  "presets.resize_filter": "Lấy mẫu lại",
+  "presets.resize_filter_hint": "Cách trộn điểm ảnh khi đổi kích thước. Tự động dùng Lanczos khi thu nhỏ và Mitchell khi phóng to.",
+  "presets.resize_filter.Auto": "Tự động",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (song lập phương)",
+  "presets.resize_filter.Bilinear": "Song tuyến",
+  "presets.resize_filter.Box": "Hộp",
+  "presets.resize_filter.Nearest": "Láng giềng gần nhất (pixel art)"
 }

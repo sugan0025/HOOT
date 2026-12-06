@@ -1594,5 +1594,14 @@
   "archive_password.hint": "Este archivo comprimido está protegido con contraseña. Escríbela para descomprimirlo. Filee la prueba también en los demás archivos de esta conversión y luego la olvida.",
   "archive_password.field": "Contraseña",
   "archive_password.wrong": "La contraseña es incorrecta. Inténtalo de nuevo.",
-  "archive_password.unpack": "Descomprimir"
+  "archive_password.unpack": "Descomprimir",
+  "presets.resize_filter": "Remuestreo",
+  "presets.resize_filter_hint": "Cómo se mezclan los píxeles al cambiar el tamaño. Automático usa Lanczos para reducir y Mitchell para ampliar.",
+  "presets.resize_filter.Auto": "Automático",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (bicúbico)",
+  "presets.resize_filter.Bilinear": "Bilineal",
+  "presets.resize_filter.Box": "Caja",
+  "presets.resize_filter.Nearest": "Vecino más cercano (pixel art)"
 }

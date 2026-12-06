@@ -1594,5 +1594,14 @@
   "archive_password.hint": "Este arquivo está protegido por palavra-passe. Introduza-a para o extrair. O Filee também a experimenta nos outros arquivos desta conversão e depois esquece-a.",
   "archive_password.field": "Palavra-passe",
   "archive_password.wrong": "A palavra-passe está errada. Tente novamente.",
-  "archive_password.unpack": "Extrair"
+  "archive_password.unpack": "Extrair",
+  "presets.resize_filter": "Reamostragem",
+  "presets.resize_filter_hint": "Como os píxeis são misturados ao redimensionar. Automático usa Lanczos para reduzir e Mitchell para ampliar.",
+  "presets.resize_filter.Auto": "Automático",
+  "presets.resize_filter.Lanczos": "Lanczos",
+  "presets.resize_filter.Mitchell": "Mitchell",
+  "presets.resize_filter.CatmullRom": "Catmull-Rom (bicúbico)",
+  "presets.resize_filter.Bilinear": "Bilinear",
+  "presets.resize_filter.Box": "Caixa",
+  "presets.resize_filter.Nearest": "Vizinho mais próximo (pixel art)"
 }
