@@ -6,6 +6,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using Filee.Core.Conversion;
 using Filee.Core.Presets;
 using Filee.Engines.Infrastructure;
 
@@ -70,14 +71,19 @@ public static partial class ClipPreview
         }
 
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var pictures = Start(ffmpeg, MediaEncoding.ClipPreviewVideo(input, clip, video, height, Fps, out var width, out var frameHeight), stdin: false);
+        // A clip of many parts has a filter graph too long for a command line: it goes into a file here, deleted when
+        // the preview stops.
+        var scratch = Path.Combine(JobQueue.DefaultWorkRoot, "preview-" + Guid.NewGuid().ToString("N")[..8]);
+        var pictures = Start(ffmpeg, MediaEncoding.ClipPreviewVideo(input, clip, video, height, Fps, out var width, out var frameHeight, scratch),
+            stdin: false);
         Process? decoder = null, player = null;
         Task pump = Task.CompletedTask;
         try
         {
             if ((info.Audio is not null || clip.Music is not null) && Player() is { } ffplay)
             {
-                decoder = Start(ffmpeg, await PreviewSoundArgumentsAsync(ffprobe, input, clip, video, info.Audio, stop.Token).ConfigureAwait(false), stdin: false);
+                decoder = Start(ffmpeg, await PreviewSoundArgumentsAsync(ffprobe, input, clip, video, info.Audio, stop.Token, scratch)
+                    .ConfigureAwait(false), stdin: false);
                 player = Start(ffplay, ["-hide_banner", "-loglevel", "error", "-nodisp", "-autoexit",
                     .. PlayerVolume is { } volume ? new[] { "-volume", volume.ToString(CultureInfo.InvariantCulture) } : [], "-i", "-"], stdin: true);
                 pump = Pump(decoder, player, stop.Token);
@@ -127,18 +133,28 @@ public static partial class ClipPreview
             {
                 // The player went away first.
             }
+            try
+            {
+                if (Directory.Exists(scratch))
+                    Directory.Delete(scratch, recursive: true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Left for the stale work folder sweep at the next start.
+            }
         }
     }
 
     /// <summary>
     /// The arguments of the preview's sound: the music's track probed like the video's.
     /// </summary>
+    /// <param name="workDirectory">Where a long filter graph is written (<see cref="MediaEncoding.MaxInlineGraph"/>).</param>
     internal static async Task<List<string>> PreviewSoundArgumentsAsync(string ffprobe, string input, ClipEdit clip,
-        VideoStreamInfo video, AudioStreamInfo? audio, CancellationToken cancellationToken)
+        VideoStreamInfo video, AudioStreamInfo? audio, CancellationToken cancellationToken, string workDirectory = "")
     {
         var musicTrack = clip.Music is { } song
             ? await MediaInfo.AudioTrackAsync(ffprobe, Path.GetFullPath(song.Path), cancellationToken).ConfigureAwait(false) : 0;
-        return MediaEncoding.ClipPreviewAudio(input, clip, video, audio is not null, audio?.Ordinal ?? 0, musicTrack);
+        return MediaEncoding.ClipPreviewAudio(input, clip, video, audio is not null, audio?.Ordinal ?? 0, musicTrack, workDirectory);
     }
 
     /// <summary>
@@ -304,7 +320,7 @@ public static partial class ClipPreview
             RedirectStandardError = true,
             WorkingDirectory = Path.GetDirectoryName(executable) ?? "",
         };
-        foreach (var argument in arguments)
+        foreach (var argument in FfmpegRunner.ForVersion(executable, arguments))
             psi.ArgumentList.Add(argument);
         var process = new Process { StartInfo = psi };
         if (!process.Start())

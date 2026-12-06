@@ -152,7 +152,7 @@ public sealed partial class FfmpegConverter(ILogger? logger = null) : IConverter
 
         // Album art for targets FFmpeg can't put a picture stream into (Ogg, Matroska): prepared on the side.
         var cover = !still && info.CoverStreamIndex is { } coverStream && MediaEncoding.AudioTargets.ContainsKey(step.To)
-            ? await CoverArt.PrepareAsync(ffmpeg, input, coverStream, step.To, step.WorkDirectory, cancellationToken)
+            ? await CoverArt.PrepareAsync(ffmpeg, input, coverStream, step.To, step.WorkDirectory, cancellationToken, info.CoverCodec)
             : null;
 
         var media = step.Preset.Media;
@@ -455,7 +455,7 @@ public sealed partial class FfmpegConverter(ILogger? logger = null) : IConverter
                 var musicTrack = edit.Music is { } song && !media.RemoveAudio
                     ? await MediaInfo.AudioTrackAsync(ffprobe, Path.GetFullPath(song.Path), cancellationToken) : 0;
                 var pass = new FfmpegPass(MediaEncoding.ClipEditArguments(input, output, step.To, edit, media, info,
-                    await EncodersOfAsync(ffmpeg), musicTrack), 1);
+                    await EncodersOfAsync(ffmpeg), musicTrack, step.WorkDirectory), 1);
                 await RunPassesAsync(ffmpeg, [pass], output, duration, progress, cancellationToken);
             }
             catch

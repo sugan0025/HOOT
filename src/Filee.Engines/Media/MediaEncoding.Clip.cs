@@ -12,7 +12,7 @@ namespace Filee.Engines.Media;
 /// <param name="Inputs">
 /// The input options: the video from the first part's start to the last one's end, and the music's file when there is one.
 /// </param>
-/// <param name="Filter">The <c>-filter_complex</c> graph.</param>
+/// <param name="Filter">The <c>-filter_complex</c> graph (<see cref="MediaEncoding.GraphArguments"/>).</param>
 /// <param name="HasAudio">True when the graph has <c>[a]</c> (the video's sound, the music, or both).</param>
 /// <param name="HasVideo">True when the graph has <c>[v]</c> (false for the preview's sound alone).</param>
 /// <param name="Length">How long the clip plays, in seconds.</param>
@@ -100,7 +100,12 @@ internal static partial class MediaEncoding
                     graph.Append($",atempo={Seconds(tempo)}");
                 if (part.PlayVolume != 1)
                     graph.Append($",volume={Seconds(part.PlayVolume)}");
-                graph.Append($",{ClipAudioFormat}[a{i}];");
+                // Silence to the part's end where the video's sound ends first (#2029): concat pads a part's sound
+                // only when another part follows, so the clip's sound stopped early, and FFmpeg wrote nothing at all
+                // when no part had any. The silence is cut at the part's end by time: counted in samples, it ran a part
+                // whose sound starts late past its end. It has no times when the part has no sound at all: it is timed
+                // from the part's start, or concat refuses or misplaces it.
+                graph.Append($",{ClipAudioFormat},apad,asetpts='if(isnan(PTS),N/SR/TB,PTS)',atrim=end={length}[a{i}];");
             }
             source++;
         }
@@ -144,10 +149,11 @@ internal static partial class MediaEncoding
     /// The arguments that write <paramref name="edit"/> of <paramref name="input"/> as <paramref name="target"/>,
     /// encoded with the preset's quality, largest height and codec, at the video's size and frame rate.
     /// </summary>
+    /// <param name="workDirectory">Where a long filter graph is written (<see cref="MaxInlineGraph"/>).</param>
     /// <exception cref="InvalidOperationException">The file has no video stream.</exception>
     /// <exception cref="NotSupportedException">FFmpeg cannot write <paramref name="target"/>.</exception>
     internal static List<string> ClipEditArguments(string input, string output, string target, ClipEdit edit, MediaOptions options,
-        MediaInfo info, IReadOnlySet<string>? encoders = null, int musicTrack = 0)
+        MediaInfo info, IReadOnlySet<string>? encoders = null, int musicTrack = 0, string workDirectory = "")
     {
         var video = info.Video ?? throw new InvalidOperationException("The file has no video stream.");
         if (!VideoTargets.TryGetValue(target, out var spec))
@@ -165,7 +171,7 @@ internal static partial class MediaEncoding
             ? graph.Filter.Replace("[v]", "[vd]", StringComparison.Ordinal) + $";[vd]{DvdOrDvFilter(video, pal)}[v]"
             : graph.Filter;
 
-        List<string> args = [.. Common, .. graph.Inputs, "-filter_complex", filter, "-map", "[v]"];
+        List<string> args = [.. Common, .. graph.Inputs, .. GraphArguments(filter, workDirectory), "-map", "[v]"];
         args.AddRange(VideoCodecArguments(target, encoder, options.Quality, video, pal));
         if (audio)
         {
@@ -184,24 +190,26 @@ internal static partial class MediaEncoding
     /// The arguments that play <paramref name="edit"/> in the clip window: its pictures <paramref name="height"/>
     /// pixels high as raw BGRA frames at <paramref name="fps"/> on stdout.
     /// </summary>
+    /// <param name="workDirectory">Where a long filter graph is written (<see cref="MaxInlineGraph"/>).</param>
     internal static List<string> ClipPreviewVideo(string input, ClipEdit edit, VideoStreamInfo video, int height, int fps,
-        out int width, out int frameHeight)
+        out int width, out int frameHeight, string workDirectory = "")
     {
         (width, frameHeight) = ClipSize(video, height);
         var graph = ClipGraphOf(input, edit, false, width, frameHeight, fps.ToString(CultureInfo.InvariantCulture), "bgra");
-        return [.. Common, .. graph.Inputs, "-filter_complex", graph.Filter, "-map", "[v]", "-f", "rawvideo", "-pix_fmt", "bgra", "pipe:1"];
+        return [.. Common, .. graph.Inputs, .. GraphArguments(graph.Filter, workDirectory), "-map", "[v]", "-f", "rawvideo", "-pix_fmt", "bgra", "pipe:1"];
     }
 
     /// <summary>The arguments that play the sound of <paramref name="edit"/>: a WAV stream on stdout (for ffplay).</summary>
     /// <param name="hasAudio">The video has sound of its own (else only the music plays).</param>
     /// <param name="audioTrack">The selected audio track's ordinal in the input file.</param>
     /// <param name="musicTrack">The music file's audio track ordinal.</param>
+    /// <param name="workDirectory">Where a long filter graph is written (<see cref="MaxInlineGraph"/>).</param>
     internal static List<string> ClipPreviewAudio(string input, ClipEdit edit, VideoStreamInfo video, bool hasAudio = true, int audioTrack = 0,
-        int musicTrack = 0)
+        int musicTrack = 0, string workDirectory = "")
     {
         var (width, height) = ClipSize(video, 90);
         var graph = ClipGraphOf(input, edit, hasAudio, width, height, "10", video: false, audioTrack: audioTrack, musicTrack: musicTrack);
-        return [.. Common, .. graph.Inputs, "-filter_complex", graph.Filter, "-map", "[a]", "-c:a", "pcm_s16le", "-f", "wav", "pipe:1"];
+        return [.. Common, .. graph.Inputs, .. GraphArguments(graph.Filter, workDirectory), "-map", "[a]", "-c:a", "pcm_s16le", "-f", "wav", "pipe:1"];
     }
 
     /// <summary>
