@@ -14,6 +14,20 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 3.0.6
+
+<!-- update
+level: recommended
+en: Clean Scan, faster paper background removal, smart spreadsheet merged cells, encrypted archive passwords, JPEG XL/resampling controls, video bitrate/Frames-to-Video, and core conversion fixes.
+-->
+
+- **Clean Scan**: Straightens and evens out lighting on photos of paper documents into clean, scan-like PDFs and images, running before background removal so alpha transparency is preserved.
+- **Background removal optimization**: Zero-allocation histogram median and 3×3 smoothing passes with safe pixel-cache release.
+- **Image & video upgrades**: Added selectable resampling filter (`ResizeFilter`), JPEG XL 1–100 quality slider, target video bitrate / CBR encoding, and **Frames to Video** for stitching numbered image sequences.
+- **Encrypted archives**: Prompts for a password when unpacking encrypted archives and adds `--password` in the CLI.
+- **Smart merged cells**: Keeps helpful table header/total merges while unmerging and filling repeated row labels in PDF, DOCX, and HTML → XLSX/ODS/CSV exports, with `--merged-cells` in the CLI.
+- **Core engine & reliability fixes**: Preserves trailing filename dots alongside Windows reserved-name guards, fixes runtime font refresh locking, copies Camera RAW EXIF via ExifTool with memory/output limits, adds Ghostscript grayscale PDF, embeds HEIC in PDF as JPEG, repairs PDF `/Info` and non-Gregorian dates, preserves HWP/HWPX captions and nested tables, routes HTML → PDF through the built-in reader, guards CSV numbers and EUC-KR encoding, scripts long FFmpeg clip/join filter graphs to file, pads silent clip tails, and prioritizes front/largest FLAC album art.
+
 ## 3.0.5
 
 <!-- update
