@@ -46,8 +46,8 @@ public partial class UserDataStoreTests
         var store = new UserDataStore(dir.Path);
         store.Load();
 
-        Assert.Equal(83, AppSettings.CurrentSchemaVersion);
-        Assert.Equal(83, store.Settings.SchemaVersion);
+        Assert.Equal(85, AppSettings.CurrentSchemaVersion);
+        Assert.Equal(AppSettings.CurrentSchemaVersion, store.Settings.SchemaVersion);
         Assert.Equal("ja", store.Settings.Language);
         Assert.False(store.Settings.StartWithSystem);
         Assert.True(store.Settings.Paused);
@@ -59,7 +59,7 @@ public partial class UserDataStoreTests
         Assert.True(store.Settings.BlobCompanion.AppAwareness.Enabled);
 
         var saved = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(dir.Path, "settings.json")))!;
-        Assert.Equal(83, (int)saved["schemaVersion"]!);
+        Assert.Equal(AppSettings.CurrentSchemaVersion, (int)saved["schemaVersion"]!);
         Assert.Equal("ja", (string)saved["language"]!);
         Assert.True((bool)saved["paused"]!);
         Assert.True((bool)saved["blobCompanion"]!["isVisible"]!);
@@ -109,7 +109,7 @@ public partial class UserDataStoreTests
         var store = new UserDataStore(dir.Path);
         store.Load();
 
-        Assert.Equal(83, store.Settings.SchemaVersion);
+        Assert.Equal(AppSettings.CurrentSchemaVersion, store.Settings.SchemaVersion);
         Assert.Contains("claude", store.Settings.BlobCompanion.AppAwareness.EnabledApps);
         Assert.Contains("chatgpt", store.Settings.BlobCompanion.AppAwareness.EnabledApps);
         Assert.Contains("hoot", store.Settings.BlobCompanion.AppAwareness.EnabledApps);
