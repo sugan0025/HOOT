@@ -11,6 +11,8 @@ public static class BuiltInData
     /// <summary>Special target format meaning "same format as the source file" (e.g. resize only).</summary>
     public const string SameAsSource = "*";
 
+    /// <summary>The "Flatten PDF" preset (#2140): annotations and form fields drawn into the pages.</summary>
+    public const string FlattenPdfId = "flatten-pdf";
     /// <summary>The "Frames to video" preset (#2033): numbered image sequences into one video per sequence.</summary>
     public const string FramesToVideoId = "frames-to-video";
     /// <summary>Creates the default preset list.</summary>
@@ -124,6 +126,7 @@ public static class BuiltInData
         .. PdfCompressionPresets(),
         .. OcrPresets(),
         .. CleanScanPresets(),
+        .. FlattenPdfPresets(),
         .. PdfSlidesPresets(),
         .. FramePresets(),
         .. MotionPhotoPresets(),
@@ -449,6 +452,19 @@ public static class BuiltInData
             Id = "clean-scan", NameKey = "preset.clean_scan", TargetFormat = "pdf",
             Image = { CleanScan = CleanScanMode.Grey, Resize = ResizeMode.LongEdge, LongEdge = 2339, Quality = 80, Dpi = 200 },
             Pdf = { MergeIntoSingle = true, PageSize = PdfPageSize.A4 }, Output = { FileNamePattern = "{name}_scan" },
+        },
+    ];
+
+    /// <summary>
+    /// "Flatten PDF" (#2140, added in settings schema 86): the annotations and form fields a PDF shows drawn into its
+    /// pages. On no donut, after "Clean scan".
+    /// </summary>
+    public static List<Preset> FlattenPdfPresets() =>
+    [
+        new()
+        {
+            Id = FlattenPdfId, NameKey = "preset.flatten_pdf", TargetFormat = "pdf",
+            Pdf = { Flatten = true }, Output = { FileNamePattern = "{name}_flat" },
         },
     ];
 

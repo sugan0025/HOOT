@@ -1139,6 +1139,14 @@ internal static class SettingsMigrations
             presets.Insert(afterMeta < 0 ? presets.Count : afterMeta + 1, seq);
             changed = true;
         }
+        // v86: "Flatten PDF" (#2140), after "Clean scan" as in a new library, on no donut.
+        if (from < 86 && presets.All(p => p.Id != BuiltInData.FlattenPdfId))
+        {
+            var flat = BuiltInData.CreatePresets().Single(p => p.Id == BuiltInData.FlattenPdfId);
+            var afterScan = presets.FindIndex(p => p.Id == "clean-scan");
+            presets.Insert(afterScan < 0 ? presets.Count : afterScan + 1, flat);
+            changed = true;
+        }
         return changed;
     }
 
