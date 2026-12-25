@@ -470,7 +470,7 @@
   "preset.compress_image": "บีบอัดรูปภาพ",
   "preset.compress_video": "บีบอัดวิดีโอ",
   "preset.for_email": "วิดีโอสำหรับอีเมล (ไม่เกิน 18 MB)",
-  "preset.for_discord": "วิดีโอสำหรับ Discord (ไม่เกิน 10 MB)",
+  "preset.for_discord": "วิดีโอสำหรับ Discord (ไม่เกิน 20 MB)",
   "preset.for_whatsapp": "วิดีโอสำหรับ WhatsApp (720p ไม่เกิน 16 MB)",
   "preset.for_instagram": "รูปสำหรับ Instagram (JPG กว้าง 1080 px)",
   "preset.video_from_images": "วิดีโอจากรูปภาพ",

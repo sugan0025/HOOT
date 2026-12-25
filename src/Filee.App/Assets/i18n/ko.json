@@ -470,7 +470,7 @@
   "preset.compress_image": "이미지 압축",
   "preset.compress_video": "동영상 압축",
   "preset.for_email": "이메일용 동영상 (18MB 미만)",
-  "preset.for_discord": "Discord용 동영상 (10MB 미만)",
+  "preset.for_discord": "Discord용 동영상 (20MB 미만)",
   "preset.for_whatsapp": "WhatsApp용 동영상 (720p, 16MB 미만)",
   "preset.for_instagram": "Instagram용 사진 (JPG, 너비 1080px)",
   "preset.video_from_images": "사진으로 동영상",

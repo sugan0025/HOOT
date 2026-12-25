@@ -937,21 +937,11 @@ public sealed class RadialController(
 
 
         window.PropertyChanged += (_, change) =>
-
-
-
         {
-
-
-
-            if (change.Property == RadialWindow.IsVisibleProperty && !change.GetNewValue<bool>())
-
-
-
-                RestoreNativeWindow();
-
-
-
+            if (change.Property != RadialWindow.IsVisibleProperty || change.GetNewValue<bool>())
+                return;
+            RestoreNativeWindow();
+            donut.StopAnimations();
         };
 
 

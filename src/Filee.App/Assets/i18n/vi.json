@@ -470,7 +470,7 @@
   "preset.compress_image": "Nén ảnh",
   "preset.compress_video": "Nén video",
   "preset.for_email": "Video cho email (dưới 18 MB)",
-  "preset.for_discord": "Video cho Discord (dưới 10 MB)",
+  "preset.for_discord": "Video cho Discord (dưới 20 MB)",
   "preset.for_whatsapp": "Video cho WhatsApp (720p, dưới 16 MB)",
   "preset.for_instagram": "Ảnh cho Instagram (JPG, rộng 1080 px)",
   "preset.video_from_images": "Video từ ảnh",

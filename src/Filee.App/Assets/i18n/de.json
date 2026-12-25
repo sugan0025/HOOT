@@ -470,7 +470,7 @@
   "preset.compress_image": "Bild komprimieren",
   "preset.compress_video": "Video komprimieren",
   "preset.for_email": "Video für E-Mail (unter 18 MB)",
-  "preset.for_discord": "Video für Discord (unter 10 MB)",
+  "preset.for_discord": "Video für Discord (unter 20 MB)",
   "preset.for_whatsapp": "Video für WhatsApp (720p, unter 16 MB)",
   "preset.for_instagram": "Foto für Instagram (JPG, 1080 px breit)",
   "preset.video_from_images": "Video aus Bildern",

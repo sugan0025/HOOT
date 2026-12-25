@@ -470,7 +470,7 @@
   "preset.compress_image": "छवि कम्प्रेस गर्नुहोस्",
   "preset.compress_video": "भिडियो कम्प्रेस गर्नुहोस्",
   "preset.for_email": "इमेलका लागि भिडियो (18 MB भन्दा कम)",
-  "preset.for_discord": "Discord का लागि भिडियो (10 MB भन्दा कम)",
+  "preset.for_discord": "Discord का लागि भिडियो (20 MB भन्दा कम)",
   "preset.for_whatsapp": "WhatsApp का लागि भिडियो (720p, 16 MB भन्दा कम)",
   "preset.for_instagram": "Instagram का लागि फोटो (JPG, 1080 px चौडा)",
   "preset.video_from_images": "छविहरूबाट भिडियो",

@@ -470,7 +470,7 @@
   "preset.compress_image": "Görseli sıkıştır",
   "preset.compress_video": "Videoyu sıkıştır",
   "preset.for_email": "E-posta için video (18 MB altı)",
-  "preset.for_discord": "Discord için video (10 MB altı)",
+  "preset.for_discord": "Discord için video (20 MB altı)",
   "preset.for_whatsapp": "WhatsApp için video (720p, 16 MB altı)",
   "preset.for_instagram": "Instagram için fotoğraf (JPG, 1080 px genişlik)",
   "preset.video_from_images": "Görsellerden video",

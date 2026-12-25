@@ -470,7 +470,7 @@
   "preset.compress_image": "画像を圧縮",
   "preset.compress_video": "動画を圧縮",
   "preset.for_email": "メール用の動画 (18 MB 未満)",
-  "preset.for_discord": "Discord 用の動画 (10 MB 未満)",
+  "preset.for_discord": "Discord 用の動画 (20 MB 未満)",
   "preset.for_whatsapp": "WhatsApp 用の動画 (720p、16 MB 未満)",
   "preset.for_instagram": "Instagram 用の写真 (JPG、幅 1080 px)",
   "preset.video_from_images": "写真から動画",

@@ -470,7 +470,7 @@
   "preset.compress_image": "ضغط الصورة",
   "preset.compress_video": "ضغط الفيديو",
   "preset.for_email": "فيديو للبريد الإلكتروني (أقل من 18 ميغابايت)",
-  "preset.for_discord": "فيديو لـ Discord (أقل من 10 ميغابايت)",
+  "preset.for_discord": "فيديو لـ Discord (أقل من 20 ميغابايت)",
   "preset.for_whatsapp": "فيديو لـ WhatsApp (720p، أقل من 16 ميغابايت)",
   "preset.for_instagram": "صورة لـ Instagram (JPG، بعرض 1080 بكسل)",
   "preset.video_from_images": "فيديو من الصور",

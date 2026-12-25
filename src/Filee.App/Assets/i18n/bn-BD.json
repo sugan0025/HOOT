@@ -470,7 +470,7 @@
   "preset.compress_image": "ছবি সংকুচিত করুন",
   "preset.compress_video": "ভিডিও সংকুচিত করুন",
   "preset.for_email": "ই-মেইলের জন্য ভিডিও (১৮ এমবি-র কম)",
-  "preset.for_discord": "Discord-এর জন্য ভিডিও (১০ এমবি-র কম)",
+  "preset.for_discord": "Discord-এর জন্য ভিডিও (২০ এমবি-র কম)",
   "preset.for_whatsapp": "WhatsApp-এর জন্য ভিডিও (720p, ১৬ এমবি-র কম)",
   "preset.for_instagram": "Instagram-এর জন্য ছবি (JPG, ১০৮০ পিক্সেল চওড়া)",
   "preset.video_from_images": "ছবি থেকে ভিডিও",

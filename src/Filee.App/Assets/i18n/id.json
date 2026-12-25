@@ -470,7 +470,7 @@
   "preset.compress_image": "Kompres gambar",
   "preset.compress_video": "Kompres video",
   "preset.for_email": "Video untuk email (di bawah 18 MB)",
-  "preset.for_discord": "Video untuk Discord (di bawah 10 MB)",
+  "preset.for_discord": "Video untuk Discord (di bawah 20 MB)",
   "preset.for_whatsapp": "Video untuk WhatsApp (720p, di bawah 16 MB)",
   "preset.for_instagram": "Foto untuk Instagram (JPG, lebar 1080 px)",
   "preset.video_from_images": "Video dari gambar",
