@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Certaines images manquaient dans la séquence",
   "preset.frames_to_video": "Images séquentielles en vidéo",
   "presets.sequence_fps": "Images par seconde (fps)",
-  "presets.sequence_fps_hint": "Regroupe les images numérotées par dossier, nom et extension, les trie dans l'ordre et encode une vidéo par séquence à cette cadence."
+  "presets.sequence_fps_hint": "Regroupe les images numérotées par dossier, nom et extension, les trie dans l'ordre et encode une vidéo par séquence à cette cadence.",
+  "crop.circle": "Cercle",
+  "crop.circle_png_notice": "Cette image sera enregistrée en PNG pour conserver la transparence.",
+  "toast.running": "{0} en cours",
+  "toast.failed_count": "{0} en échec",
+  "toast.fold": "Replier les cartes de progression",
+  "toast.unfold": "Afficher les cartes de progression",
+  "triggers.clipboard_note_windows": "D'abord les fichiers copiés, sinon une image copiée (une capture faite avec Impr. écran ou Win+Maj+S). Le résultat la remplace dans le presse-papiers, prêt à coller ; celui d'une image est enregistré là où vont les fichiers du navigateur. Sans l'un ni l'autre, rien ne se passe."
 }

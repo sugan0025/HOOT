@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "In der Sequenz fehlten einige Einzelbilder",
   "preset.frames_to_video": "Einzelbilder zu Video",
   "presets.sequence_fps": "Bildrate (fps)",
-  "presets.sequence_fps_hint": "Gruppiert nummerierte Einzelbilder nach Ordner, Name und Erweiterung, sortiert sie numerisch und kodiert ein Video pro Sequenz mit dieser Bildrate."
+  "presets.sequence_fps_hint": "Gruppiert nummerierte Einzelbilder nach Ordner, Name und Erweiterung, sortiert sie numerisch und kodiert ein Video pro Sequenz mit dieser Bildrate.",
+  "crop.circle": "Kreis",
+  "crop.circle_png_notice": "Dieses Bild wird als PNG gespeichert, damit die Transparenz erhalten bleibt.",
+  "toast.running": "{0} in Arbeit",
+  "toast.failed_count": "{0} fehlgeschlagen",
+  "toast.fold": "Fortschrittskarten einklappen",
+  "toast.unfold": "Fortschrittskarten anzeigen",
+  "triggers.clipboard_note_windows": "Zuerst kopierte Dateien, sonst ein kopiertes Bild (ein mit Druck oder Win+Umschalt+S aufgenommenes Bildschirmfoto). Das Ergebnis ersetzt es in der Zwischenablage und lässt sich sofort einfügen; das Ergebnis eines Bildes wird dort gespeichert, wo Dateien aus dem Browser landen. Ist keins von beiden da, passiert nichts."
 }

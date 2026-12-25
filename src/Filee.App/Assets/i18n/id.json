@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Beberapa bingkai hilang dari urutan",
   "preset.frames_to_video": "Bingkai ke video",
   "presets.sequence_fps": "Laju bingkai (fps)",
-  "presets.sequence_fps_hint": "Mengelompokkan bingkai bernomor menurut folder, nama, dan ekstensi, mengurutkannya secara numerik, lalu membuat satu video per urutan pada laju bingkai ini."
+  "presets.sequence_fps_hint": "Mengelompokkan bingkai bernomor menurut folder, nama, dan ekstensi, mengurutkannya secara numerik, lalu membuat satu video per urutan pada laju bingkai ini.",
+  "crop.circle": "Lingkaran",
+  "crop.circle_png_notice": "Gambar ini akan disimpan sebagai PNG agar transparansinya tetap terjaga.",
+  "toast.running": "{0} berjalan",
+  "toast.failed_count": "{0} gagal",
+  "toast.fold": "Ciutkan kartu progres",
+  "toast.unfold": "Tampilkan kartu progres",
+  "triggers.clipboard_note_windows": "File yang disalin lebih dulu; jika tidak ada, gambar yang disalin (tangkapan layar yang diambil dengan PrintScreen atau Win+Shift+S). Hasilnya menggantikannya di papan klip, siap ditempel; hasil dari gambar disimpan di tempat file dari browser disimpan. Jika keduanya tidak ada, tidak terjadi apa-apa."
 }

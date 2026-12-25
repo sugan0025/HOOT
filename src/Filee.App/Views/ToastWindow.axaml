@@ -72,13 +72,14 @@
     </Style>
   </Window.Styles>
 
-  <ItemsControl x:Name="Jobs" ItemsSource="{Binding ToastJobs}" Margin="24">
-    <ItemsControl.ItemsPanel>
-      <ItemsPanelTemplate>
-        <StackPanel Spacing="8" />
-      </ItemsPanelTemplate>
-    </ItemsControl.ItemsPanel>
-    <ItemsControl.ItemTemplate>
+  <StackPanel Margin="24" Spacing="8">
+    <ItemsControl x:Name="Jobs" ItemsSource="{Binding ToastJobs}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Spacing="8" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
       <DataTemplate x:DataType="vm:JobViewModel">
         <Border Classes="card" Padding="14,12">
           <StackPanel Spacing="8">
@@ -133,5 +134,20 @@
         </Border>
       </DataTemplate>
     </ItemsControl.ItemTemplate>
-  </ItemsControl>
+    </ItemsControl>
+
+    <!-- Fold/unfold bar shown when 2+ progress cards are present (#1522). -->
+    <Border x:Name="FoldBar" Classes="card" Padding="10,6" IsVisible="False">
+      <DockPanel>
+        <Button x:Name="FoldButton" DockPanel.Dock="Right" Classes="icon" Padding="4" Click="OnToggleFold"
+                AutomationProperties.Name="{DynamicResource toast.fold}">
+          <PathIcon x:Name="FoldIcon" Width="12" Height="12" Data="{StaticResource Icon.ChevronDown}" />
+        </Button>
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock x:Name="FoldSummaryText" Classes="caption" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="FoldFailedText" Classes="caption danger" FontWeight="SemiBold" IsVisible="False" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </StackPanel>
 </Window>

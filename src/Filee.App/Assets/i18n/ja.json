@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "連番に欠落しているフレームがあります",
   "preset.frames_to_video": "連番フレームを動画に",
   "presets.sequence_fps": "フレームレート (fps)",
-  "presets.sequence_fps_hint": "番号付きフレームをフォルダ・名前・拡張子でまとめ、番号順に並べて連番ごとにこのフレームレートで動画にします。"
+  "presets.sequence_fps_hint": "番号付きフレームをフォルダ・名前・拡張子でまとめ、番号順に並べて連番ごとにこのフレームレートで動画にします。",
+  "crop.circle": "円",
+  "crop.circle_png_notice": "透明部分を保持するため、この画像はPNGで保存されます。",
+  "toast.running": "{0}件実行中",
+  "toast.failed_count": "{0}件失敗",
+  "toast.fold": "進行状況カードを折りたたむ",
+  "toast.unfold": "進行状況カードを表示",
+  "triggers.clipboard_note_windows": "コピーしたファイルを優先し、なければコピーした画像（PrintScreen または Win+Shift+S で撮ったスクリーンショット）を使います。結果はクリップボードの内容と置き換わり、そのまま貼り付けられます。画像の結果はブラウザーのファイルの保存先に保存されます。どちらもなければ何も起こりません。"
 }

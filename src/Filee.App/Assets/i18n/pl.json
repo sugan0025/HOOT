@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "W sekwencji brakowało części klatek",
   "preset.frames_to_video": "Klatki na wideo",
   "presets.sequence_fps": "Liczba klatek na sekundę (fps)",
-  "presets.sequence_fps_hint": "Grupuje ponumerowane klatki według folderu, nazwy i rozszerzenia, sortuje je liczbowo i koduje po jednym wideo na sekwencję w tym klatkażu."
+  "presets.sequence_fps_hint": "Grupuje ponumerowane klatki według folderu, nazwy i rozszerzenia, sortuje je liczbowo i koduje po jednym wideo na sekwencję w tym klatkażu.",
+  "crop.circle": "Okrąg",
+  "crop.circle_png_notice": "Ten obraz zostanie zapisany jako PNG, aby zachować przezroczystość.",
+  "toast.running": "W toku: {0}",
+  "toast.failed_count": "Nieudane: {0}",
+  "toast.fold": "Zwiń karty postępu",
+  "toast.unfold": "Pokaż karty postępu",
+  "triggers.clipboard_note_windows": "Najpierw skopiowane pliki, a jeśli ich nie ma, skopiowany obraz (zrzut ekranu zrobiony klawiszem PrintScreen lub skrótem Win+Shift+S). Wynik zastępuje go w schowku i jest gotowy do wklejenia; wynik obrazu jest zapisywany tam, gdzie pliki z przeglądarki. Gdy nie ma żadnego z nich, nic się nie dzieje."
 }

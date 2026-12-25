@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Some frames were missing from the sequence",
   "preset.frames_to_video": "Frames to video",
   "presets.sequence_fps": "Frame rate (fps)",
-  "presets.sequence_fps_hint": "Groups numbered frames by folder, name and extension, sorts them in order, and encodes one video per sequence at this frame rate."
+  "presets.sequence_fps_hint": "Groups numbered frames by folder, name and extension, sorts them in order, and encodes one video per sequence at this frame rate.",
+  "crop.circle": "Circle",
+  "crop.circle_png_notice": "This image will be saved as PNG to preserve transparency.",
+  "toast.running": "{0} running",
+  "toast.failed_count": "{0} failed",
+  "toast.fold": "Fold progress cards",
+  "toast.unfold": "Show progress cards",
+  "triggers.clipboard_note_windows": "Copied files first, else a copied picture (a screenshot taken with PrintScreen or Win+Shift+S). The result replaces it on the clipboard, ready to paste; a picture's result is saved where files from a browser go. With neither, nothing happens."
 }

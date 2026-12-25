@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Một số khung hình bị thiếu trong chuỗi",
   "preset.frames_to_video": "Khung hình thành video",
   "presets.sequence_fps": "Tốc độ khung hình (fps)",
-  "presets.sequence_fps_hint": "Nhóm các khung hình có đánh số theo thư mục, tên và phần mở rộng, sắp xếp theo thứ tự số rồi mã hóa một video cho mỗi chuỗi ở tốc độ này."
+  "presets.sequence_fps_hint": "Nhóm các khung hình có đánh số theo thư mục, tên và phần mở rộng, sắp xếp theo thứ tự số rồi mã hóa một video cho mỗi chuỗi ở tốc độ này.",
+  "crop.circle": "Hình tròn",
+  "crop.circle_png_notice": "Ảnh này sẽ được lưu dưới dạng PNG để giữ độ trong suốt.",
+  "toast.running": "{0} đang chạy",
+  "toast.failed_count": "{0} lỗi",
+  "toast.fold": "Thu gọn thẻ tiến trình",
+  "toast.unfold": "Hiện thẻ tiến trình",
+  "triggers.clipboard_note_windows": "Ưu tiên tệp đã sao chép, nếu không có thì một ảnh đã sao chép (ảnh chụp màn hình bằng PrintScreen hoặc Win+Shift+S). Kết quả sẽ thay thế nội dung đó trong bảng nhớ tạm, sẵn sàng để dán; kết quả của ảnh được lưu vào nơi lưu tệp từ trình duyệt. Nếu không có cả hai, sẽ không có gì xảy ra."
 }

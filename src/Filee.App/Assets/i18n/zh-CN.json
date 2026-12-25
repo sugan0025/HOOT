@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "序列中缺少部分帧",
   "preset.frames_to_video": "帧序列转视频",
   "presets.sequence_fps": "帧率 (fps)",
-  "presets.sequence_fps_hint": "按文件夹、名称和扩展名将带编号的帧分组并按序号排序，以该帧率为每个序列生成一个视频。"
+  "presets.sequence_fps_hint": "按文件夹、名称和扩展名将带编号的帧分组并按序号排序，以该帧率为每个序列生成一个视频。",
+  "crop.circle": "圆形",
+  "crop.circle_png_notice": "此图像将保存为 PNG，以保留透明度。",
+  "toast.running": "{0} 个进行中",
+  "toast.failed_count": "{0} 个失败",
+  "toast.fold": "收起进度卡片",
+  "toast.unfold": "展开进度卡片",
+  "triggers.clipboard_note_windows": "先用复制的文件，否则用复制的图片（用 PrintScreen 或 Win+Shift+S 截的屏）。结果会替换剪贴板上的内容，可直接粘贴；图片的结果保存到浏览器文件所在的文件夹。两者都没有时，什么也不会发生。"
 }

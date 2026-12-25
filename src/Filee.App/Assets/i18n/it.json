@@ -1624,5 +1624,9 @@
   "notice.missing_frames": "Mancavano alcuni fotogrammi nella sequenza",
   "preset.frames_to_video": "Fotogrammi in video",
   "presets.sequence_fps": "Frequenza fotogrammi (fps)",
-  "presets.sequence_fps_hint": "Raggruppa i fotogrammi numerati per cartella, nome ed estensione, li ordina numericamente e codifica un video per sequenza a questa frequenza."
+  "presets.sequence_fps_hint": "Raggruppa i fotogrammi numerati per cartella, nome ed estensione, li ordina numericamente e codifica un video per sequenza a questa frequenza.",
+  "toast.running": "{0} in corso",
+  "toast.failed_count": "{0} in errore",
+  "toast.fold": "Comprimi le schede di avanzamento",
+  "toast.unfold": "Mostra le schede di avanzamento"
 }

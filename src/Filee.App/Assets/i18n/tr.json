@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Dizide eksik kareler vardı",
   "preset.frames_to_video": "Karelerden video",
   "presets.sequence_fps": "Kare hızı (fps)",
-  "presets.sequence_fps_hint": "Numaralı kareleri klasör, ad ve uzantıya göre gruplar, sayısal olarak sıralar ve her dizi için bu kare hızında bir video oluşturur."
+  "presets.sequence_fps_hint": "Numaralı kareleri klasör, ad ve uzantıya göre gruplar, sayısal olarak sıralar ve her dizi için bu kare hızında bir video oluşturur.",
+  "crop.circle": "Daire",
+  "crop.circle_png_notice": "Saydamlığı korumak için bu görüntü PNG olarak kaydedilecek.",
+  "toast.running": "{0} tane sürüyor",
+  "toast.failed_count": "{0} tane başarısız",
+  "toast.fold": "İlerleme kartlarını daralt",
+  "toast.unfold": "İlerleme kartlarını göster",
+  "triggers.clipboard_note_windows": "Önce kopyalanan dosyalar, yoksa kopyalanan bir resim (PrintScreen ya da Win+Shift+S ile alınan ekran görüntüsü). Sonuç panoda onun yerini alır ve yapıştırmaya hazırdır; bir resmin sonucu tarayıcıdan gelen dosyaların kaydedildiği yere kaydedilir. İkisi de yoksa hiçbir şey olmaz."
 }

@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Alguns quadros estavam faltando na sequência",
   "preset.frames_to_video": "Quadros para vídeo",
   "presets.sequence_fps": "Taxa de quadros (fps)",
-  "presets.sequence_fps_hint": "Agrupa quadros numerados por pasta, nome e extensão, ordena numericamente e gera um vídeo por sequência nesta taxa de quadros."
+  "presets.sequence_fps_hint": "Agrupa quadros numerados por pasta, nome e extensão, ordena numericamente e gera um vídeo por sequência nesta taxa de quadros.",
+  "crop.circle": "Círculo",
+  "crop.circle_png_notice": "Esta imagem será salva como PNG para preservar a transparência.",
+  "toast.running": "{0} em andamento",
+  "toast.failed_count": "{0} com falha",
+  "toast.fold": "Recolher os cartões de progresso",
+  "toast.unfold": "Mostrar os cartões de progresso",
+  "triggers.clipboard_note_windows": "Primeiro os arquivos copiados; senão, uma imagem copiada (uma captura feita com PrintScreen ou Win+Shift+S). O resultado a substitui na área de transferência, pronto para colar; o de uma imagem é salvo onde ficam os arquivos do navegador. Sem nenhum dos dois, nada acontece."
 }

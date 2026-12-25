@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "序列中缺少部分影格",
   "preset.frames_to_video": "影格序列轉影片",
   "presets.sequence_fps": "影格率 (fps)",
-  "presets.sequence_fps_hint": "依資料夾、名稱與副檔名將編號影格分組並依序排列，以此影格率為每個序列編碼一部影片。"
+  "presets.sequence_fps_hint": "依資料夾、名稱與副檔名將編號影格分組並依序排列，以此影格率為每個序列編碼一部影片。",
+  "crop.circle": "圓形",
+  "crop.circle_png_notice": "此圖片將儲存為 PNG，以保留透明度。",
+  "toast.running": "{0} 個進行中",
+  "toast.failed_count": "{0} 個失敗",
+  "toast.fold": "收合進度卡片",
+  "toast.unfold": "展開進度卡片",
+  "triggers.clipboard_note_windows": "先用複製的檔案，否則用複製的圖片（用 PrintScreen 或 Win+Shift+S 拍的截圖）。結果會取代剪貼簿上的內容，可直接貼上；圖片的結果存到瀏覽器檔案的資料夾。兩者都沒有時，什麼也不會發生。"
 }

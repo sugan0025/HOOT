@@ -1624,5 +1624,12 @@
   "notice.missing_frames": "Faltavam alguns fotogramas na sequência",
   "preset.frames_to_video": "Fotogramas para vídeo",
   "presets.sequence_fps": "Taxa de fotogramas (fps)",
-  "presets.sequence_fps_hint": "Agrupa fotogramas numerados por pasta, nome e extensão, ordena-os numericamente e codifica um vídeo por sequência a esta taxa."
+  "presets.sequence_fps_hint": "Agrupa fotogramas numerados por pasta, nome e extensão, ordena-os numericamente e codifica um vídeo por sequência a esta taxa.",
+  "crop.circle": "Círculo",
+  "crop.circle_png_notice": "Esta imagem será guardada como PNG para preservar a transparência.",
+  "toast.running": "Em curso: {0}",
+  "toast.failed_count": "Falhas: {0}",
+  "toast.fold": "Recolher os cartões de progresso",
+  "toast.unfold": "Mostrar os cartões de progresso",
+  "triggers.clipboard_note_windows": "Primeiro os ficheiros copiados; caso contrário, uma imagem copiada (uma captura feita com PrintScreen ou Win+Shift+S). O resultado substitui-a na área de transferência, pronto a colar; o de uma imagem é guardado onde ficam os ficheiros do browser. Sem nenhum dos dois, nada acontece."
 }
