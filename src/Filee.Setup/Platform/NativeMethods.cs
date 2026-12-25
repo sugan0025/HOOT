@@ -1,5 +1,6 @@
 // Win32 functions Setup calls (source-generated P/Invoke, trim- and AOT-safe).
 
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
@@ -212,5 +213,141 @@ internal static partial class NativeMethods
             return new string(buffer, 0, length - 1);
         length = GetUserDefaultLocaleName(buffer, 85);
         return length > 1 ? new string(buffer, 0, length - 1) : "en-US";
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct SecurityAttributes
+    {
+        public int Length;
+        public nint SecurityDescriptor;
+        public int InheritHandle;
+    }
+
+    [LibraryImport("advapi32.dll", EntryPoint = "ConvertStringSecurityDescriptorToSecurityDescriptorW", SetLastError = true,
+        StringMarshalling = StringMarshalling.Utf16)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool ConvertStringSecurityDescriptorToSecurityDescriptor(string sddl, uint revision, out nint descriptor, nint size);
+
+    [LibraryImport("kernel32.dll", EntryPoint = "CreateDirectoryW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool CreateDirectory(string path, SecurityAttributes* attributes);
+
+    [LibraryImport("kernel32.dll")]
+    private static partial nint LocalFree(nint memory);
+
+    /// <summary>
+    /// Creates a new folder, with the security of <paramref name="sddl"/> from the start when given (else the inherited
+    /// one). Unlike Directory.CreateDirectory it fails when something is there already, so the folder is always this
+    /// process's own and never one somebody else made first.
+    /// </summary>
+    /// <exception cref="Win32Exception">The folder exists or can't be created.</exception>
+    public static unsafe void CreateNewFolder(string path, string? sddl)
+    {
+        nint descriptor = 0;
+        if (sddl is not null && !ConvertStringSecurityDescriptorToSecurityDescriptor(sddl, 1, out descriptor, 0))
+            throw new Win32Exception(Marshal.GetLastPInvokeError());
+        try
+        {
+            var attributes = new SecurityAttributes { Length = sizeof(SecurityAttributes), SecurityDescriptor = descriptor };
+            if (!CreateDirectory(path, sddl is null ? null : &attributes))
+            {
+                var error = Marshal.GetLastPInvokeError();
+                throw new Win32Exception(error, $"Could not create {path}: {new Win32Exception(error).Message}");
+            }
+        }
+        finally
+        {
+            if (descriptor != 0)
+                LocalFree(descriptor);
+        }
+    }
+
+    // ───────────────────────── Folders only administrators can change (ElevatedCopy) ─────────────────────────
+
+    public const uint FILE_WRITE_DATA = 0x0002;
+    public const uint FILE_ADD_FILE = 0x0002;
+    public const uint FILE_APPEND_DATA = 0x0004;
+    public const uint FILE_ADD_SUBDIRECTORY = 0x0004;
+    public const uint FILE_DELETE_CHILD = 0x0040;
+    public const uint DELETE = 0x00010000;
+    public const uint WRITE_DAC = 0x00040000;
+    public const uint WRITE_OWNER = 0x00080000;
+    private const uint READ_CONTROL = 0x00020000;
+    private const uint SYNCHRONIZE = 0x00100000;
+    private const uint FILE_LIST_DIRECTORY = 0x0001;
+    private const uint GENERIC_WRITE = 0x40000000;
+    private const uint FILE_SHARE_READ = 0x1;
+    private const uint FILE_SHARE_WRITE = 0x2;
+    private const uint FILE_SHARE_DELETE = 0x4;
+    private const uint CREATE_NEW = 1;
+    private const uint OPEN_EXISTING = 3;
+    private const uint FILE_ATTRIBUTE_NORMAL = 0x80;
+    private const uint FILE_FLAG_BACKUP_SEMANTICS = 0x02000000;
+    private const uint FILE_FLAG_OPEN_REPARSE_POINT = 0x00200000;
+    private const uint DACL_SECURITY_INFORMATION = 0x4;
+    private const uint PROTECTED_DACL_SECURITY_INFORMATION = 0x80000000;
+    private const int ERROR_ACCESS_DENIED = 5;
+
+    [LibraryImport("kernel32.dll", EntryPoint = "CreateFileW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    private static unsafe partial nint CreateFile(string path, uint access, uint share, SecurityAttributes* attributes, uint disposition, uint flags, nint template);
+
+    [LibraryImport("advapi32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetKernelObjectSecurity(nint handle, uint information, nint descriptor);
+
+    private static T WithDescriptor<T>(string sddl, Func<nint, T> use)
+    {
+        if (!ConvertStringSecurityDescriptorToSecurityDescriptor(sddl, 1, out var descriptor, 0))
+            throw new Win32Exception(Marshal.GetLastPInvokeError());
+        try
+        {
+            return use(descriptor);
+        }
+        finally
+        {
+            LocalFree(descriptor);
+        }
+    }
+
+    public static unsafe Microsoft.Win32.SafeHandles.SafeFileHandle OpenFolderToSecure(string path)
+    {
+        var handle = CreateFile(path, WRITE_DAC | READ_CONTROL | FILE_LIST_DIRECTORY | SYNCHRONIZE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+            (SecurityAttributes*)null, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT, 0);
+        if (handle == -1)
+        {
+            var error = Marshal.GetLastPInvokeError();
+            throw new Win32Exception(error, $"Could not open {path}: {new Win32Exception(error).Message}");
+        }
+        return new Microsoft.Win32.SafeHandles.SafeFileHandle(handle, ownsHandle: true);
+    }
+
+    public static unsafe Microsoft.Win32.SafeHandles.SafeFileHandle CreateNewFile(string path, string sddl) => WithDescriptor(sddl, descriptor =>
+    {
+        var attributes = new SecurityAttributes { Length = sizeof(SecurityAttributes), SecurityDescriptor = descriptor };
+        var handle = CreateFile(path, GENERIC_WRITE, FILE_SHARE_READ, &attributes, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, 0);
+        if (handle == -1)
+        {
+            var error = Marshal.GetLastPInvokeError();
+            throw new Win32Exception(error, $"Could not create {path}: {new Win32Exception(error).Message}");
+        }
+        return new Microsoft.Win32.SafeHandles.SafeFileHandle(handle, ownsHandle: true);
+    });
+
+    public static void SetRights(Microsoft.Win32.SafeHandles.SafeFileHandle handle, string sddl) => WithDescriptor(sddl, descriptor =>
+    {
+        if (!SetKernelObjectSecurity(handle.DangerousGetHandle(), DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION, descriptor))
+            throw new Win32Exception(Marshal.GetLastPInvokeError());
+        GC.KeepAlive(handle);
+        return true;
+    });
+
+    public static unsafe bool CanOpen(string path, uint access)
+    {
+        var handle = CreateFile(path, access, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, (SecurityAttributes*)null, OPEN_EXISTING,
+            FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT, 0);
+        if (handle == -1)
+            return Marshal.GetLastPInvokeError() != ERROR_ACCESS_DENIED;
+        CloseHandle(handle);
+        return true;
     }
 }

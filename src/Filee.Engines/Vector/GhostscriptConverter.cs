@@ -221,6 +221,7 @@ public sealed class GhostscriptConverter : IConverter, IImageTransformer
             return null;
         try
         {
+            Pdf.PdfPreflight.Check(step.InputPath);
             using var document = PdfReader.Open(step.InputPath, PdfDocumentOpenMode.Import);
             return PageRange.Parse(step.Preset.Pdf.PageRange, document.PageCount);
         }

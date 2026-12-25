@@ -116,6 +116,11 @@ public sealed class LibreOfficeConverter : IConverter
         {
             progress?.Report(0.1);
             var input = step.From == "pdf" && step.To == "svg" ? FirstPage(step) : step.InputPath;
+            if (LinkedContent.Strip(input, step.From, step.WorkDirectory, step.OriginalSourcePath) is { } unlinked)
+            {
+                _logger.LogInformation("{File}: links to content outside the document were taken out of the copy for LibreOffice", step.InputPath);
+                input = unlinked;
+            }
             var filter = FilterFor(step.From, step.To, step.Preset.Document.PdfA, FormatRegistry.ExtensionOf(step.InputPath));
             var (produced, result) = await ConvertOnceAsync(soffice, slot, filter, step.WorkDirectory, input, progress, cancellationToken);
             if (produced is null && Repack(step.InputPath, step.WorkDirectory) is { } repacked)
@@ -240,6 +245,7 @@ public sealed class LibreOfficeConverter : IConverter
     /// </summary>
     internal static string FirstPage(ConversionStep step)
     {
+        PdfPreflight.Check(step.InputPath);
         using var source = PdfReader.Open(step.InputPath, PdfDocumentOpenMode.Import);
         var pages = PageRange.Parse(step.Preset.Pdf.PageRange, source.PageCount);
         if (pages.Count == 0)

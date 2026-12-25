@@ -91,6 +91,8 @@ internal static class Program
         finally
         {
             payload?.Dispose();
+            if (sandbox is null && NativeMethods.IsElevated() && ElevatedCopy.IsCopy(exe, ElevatedCopy.Parents(paths)))
+                ElevatedCopy.RemoveAfterExit(exe, log);
         }
     }
 
@@ -106,7 +108,7 @@ internal static class Program
         if (!options.Portable && sandbox is null && scope == InstallScope.Machine && !NativeMethods.IsElevated())
         {
             payload.Dispose();
-            return RunElevated(exe, args, log, launchFile: Path.Combine(Path.GetTempPath(), $"Filee-Setup-{Guid.NewGuid():N}.launch"));
+            return RunElevated(exe, args, paths, log, launchFile: Path.Combine(Path.GetTempPath(), $"Filee-Setup-{Guid.NewGuid():N}.launch"));
         }
 
         var context = CreateContext(sandbox, paths, log);
@@ -219,8 +221,11 @@ internal static class Program
         var exeFolder = Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(exe)!);
         if (exeFolder.Equals(folder, StringComparison.OrdinalIgnoreCase))
         {
+            // Ask for admin rights before copying so the elevated copy creates its folder with admin-only ACLs.
+            if (needsAdmin)
+                return RunElevated(exe, [.. args.Where(a => !HasName(a, "/FIRSTPHASE")), $"/FIRSTPHASE={Environment.ProcessId}"], paths, log, launchFile: null);
             var temp = Path.Combine(paths.Temp, $"Filee-Uninstall-{Guid.NewGuid():N}");
-            Directory.CreateDirectory(temp);
+            NativeMethods.CreateNewFolder(temp, NativeMethods.IsElevated() ? AdminOnlyFolder : null);
             var copy = Path.Combine(temp, SetupNames.UninstallerExe);
             File.Copy(exe, copy);
             var childArgs = args.Where(a => !HasName(a, "/DIR") && !HasName(a, "/LOG") && !HasName(a, "/UNINSTALL") && !HasName(a, "/FIRSTPHASE"))
@@ -228,13 +233,13 @@ internal static class Program
             log.Info($"Continuing from {copy}");
             // Waits for the copy, or for its word that only this uninstall.exe is left (it then deletes it).
             var released = Path.Combine(temp, ReleasedFile);
-            var code = RunAndWait(copy, childArgs, elevated: needsAdmin, log, until: () => File.Exists(released));
+            var code = RunAndWait(copy, childArgs, elevated: false, log, until: () => File.Exists(released));
             if (code == ExitCancelled)
                 TryDeleteFolder(temp);
             return code;
         }
         if (needsAdmin)
-            return RunElevated(exe, args, log, launchFile: null);
+            return RunElevated(exe, args, paths, log, launchFile: null);
 
         // Phase 2: from a copy in %TEMP%.
         var fromTemp = Path.GetFileName(exeFolder).StartsWith("Filee-Uninstall-", StringComparison.OrdinalIgnoreCase);
@@ -321,17 +326,24 @@ internal static class Program
             .UsePlatformDetect()
             .LogToTrace();
 
+    internal const string AdminOnlyFolder = "D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;OW)";
+
     /// <summary>
     /// Starts this program again with administrator rights and waits. With <paramref name="launchFile"/>, starts what
-    /// the elevated copy wrote into it afterwards, as the signed-in user.
+    /// the elevated copy wrote into it afterwards, as the signed-in user. From a folder the signed-in user can change
+    /// (Downloads, %TEMP%) it is a copy in a folder only administrators can change that starts (see ElevatedCopy).
     /// </summary>
-    private static int RunElevated(string exe, string[] args, SetupLog log, string? launchFile)
+    private static int RunElevated(string exe, string[] args, SetupPaths paths, SetupLog log, string? launchFile)
     {
         var childArgs = args.Where(a => !HasName(a, "/LAUNCHFILE") && !HasName(a, "/LOG"))
             .Concat(launchFile is null ? [] : [$"/LAUNCHFILE={launchFile}"])
             .Append($"/LOG={log.File}");
-        log.Info("Asking for administrator rights");
-        var code = RunAndWait(exe, childArgs, elevated: true, log);
+        int code;
+        using (var copy = ElevatedCopy.InChangeableFolder(exe) ? ElevatedCopy.Make(exe, ElevatedCopy.Parents(paths), log) : null)
+        {
+            log.Info("Asking for administrator rights");
+            code = RunAndWait(copy?.Exe ?? exe, childArgs, elevated: true, log);
+        }
         if (launchFile is not null && File.Exists(launchFile))
         {
             try
