@@ -18,7 +18,8 @@
 //
 // Tables drawn with lines become tables (PdfDocumentReader.Tables). Not converted: tables without rules (their cells
 // come out as paragraphs in reading order), other vector drawings on text pages, annotations other than links, form
-// fields.
+// fields. Text light enough to be invisible without such a drawing behind it (white on a dark band) is written in the
+// automatic colour, so it stays readable on the white paper.
 
 using System.Text;
 using System.Text.RegularExpressions;
@@ -216,18 +217,8 @@ internal sealed partial class PdfDocumentReader
 
     private HDocument ReadDocument()
     {
-        PdfDocument pdf;
         PdfPreflight.Check(_path, forPdfPig: true);
-        try
-        {
-            pdf = PdfDocument.Open(_path, new ParsingOptions { UseLenientParsing = true, SkipMissingFonts = true });
-        }
-        catch (PdfDocumentEncryptedException)
-        {
-            throw PasswordProtected();
-        }
-
-        using (pdf)
+        using (var pdf = Open(_path))
         {
             var pages = new List<PageContent>();
             try
@@ -248,6 +239,49 @@ internal sealed partial class PdfDocumentReader
         }
     }
 
+    /// <summary>
+    /// Opens <paramref name="path"/> with PdfPig. A file PdfPig can't parse but PDFsharp opens without a password is
+    /// read from a copy of its pages that PDFsharp writes without encryption (#2470: RC4 files that keep the objects
+    /// PdfPig needs first in encrypted object streams, as Aspose.Pdf writes them). The file on disk is never changed.
+    /// </summary>
+    internal static PdfDocument Open(string path)
+    {
+        var options = new ParsingOptions { UseLenientParsing = true, SkipMissingFonts = true };
+        try
+        {
+            return PdfDocument.Open(path, options);
+        }
+        catch (PdfDocumentEncryptedException)
+        {
+            throw PasswordProtected();
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            if (PlainCopy(path) is not { } copy)
+                throw;
+            return PdfDocument.Open(copy, options);
+        }
+    }
+
+    /// <summary>The pages of <paramref name="path"/> in a new PDF without encryption, or null when PDFsharp can't open it.</summary>
+    private static byte[]? PlainCopy(string path)
+    {
+        try
+        {
+            using var source = PdfSharpConverter.Open(path, PdfSharp.Pdf.IO.PdfDocumentOpenMode.Import);
+            using var copy = new PdfSharp.Pdf.PdfDocument();
+            foreach (var page in source.Pages)
+                copy.AddPage(page);
+            using var stream = new MemoryStream();
+            copy.Save(stream);
+            return stream.ToArray();
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return null;
+        }
+    }
+
     internal static InvalidOperationException PasswordProtected() =>
         new("The PDF is password-protected. Open it with its password and save a copy without one, then convert that copy.");
 
@@ -262,7 +296,7 @@ internal sealed partial class PdfDocumentReader
         var reader = new PdfDocumentReader(path, "", textOnly: true);
         try
         {
-            using var pdf = PdfDocument.Open(path, new ParsingOptions { UseLenientParsing = true, SkipMissingFonts = true });
+            using var pdf = Open(path);
             var texts = new List<string>(pages.Count);
             foreach (var index in pages)
             {
@@ -341,6 +375,8 @@ internal sealed partial class PdfDocumentReader
 
         // Plain text (TXT, page texts for slides) keeps table cells as paragraphs in reading order.
         var tables = _textOnly ? [] : RuledTables(page.Paths, words);
+        if (!_textOnly)
+            DarkenLightText(words);
         content.Items = words.Count > 0 ? TextItems(words) : [];
         content.Items.AddRange(tables.Select(t => new Item { Table = t }));
         if (!_textOnly)
@@ -409,6 +445,40 @@ internal sealed partial class PdfDocumentReader
         var level = new PdfRectangle(corners.Min(c => c.X), corners.Min(c => c.Y), corners.Max(c => c.X), corners.Max(c => c.Y));
         return new Letter(letter.Value, level, level, Turn(letter.StartBaseLine), Turn(letter.EndBaseLine), letter.Width, letter.FontSize,
             letter.FontDetails, letter.RenderingMode, letter.StrokeColor, letter.FillColor, letter.PointSize, letter.TextSequence);
+    }
+
+    /// <summary>
+    /// Text too light for the white paper (white, yellow, "#D9D9D9" and lighter: luminance ≥ 0.85) has a dark
+    /// background in the PDF — a colour band drawn as vectors, a picture — that a text page never writes, so it would
+    /// come out invisible. It is written in the automatic colour instead: readable and editable, though the band is
+    /// lost as it is for every page. Runs after <see cref="RuledTables"/>, so words in a shaded cell keep their
+    /// colour (the fill is written with them).
+    /// </summary>
+    private static void DarkenLightText(List<TextWord> words)
+    {
+        for (var i = 0; i < words.Count; i++)
+        {
+            var word = words[i];
+            if (word.Format.Color is { } color && Luminance(color) >= 0.85)
+                words[i] = word with { Format = word.Format with { Color = null } };
+        }
+    }
+
+    /// <summary>The perceived brightness of a "#RRGGBB" colour, 0 (black) to 1 (white); 0 for colours without RGB.</summary>
+    private static double Luminance(string color)
+    {
+        if (color.Length != 7 || color[0] != '#')
+            return 0;
+        try
+        {
+            return (0.299 * Convert.ToInt32(color[1..3], 16)
+                  + 0.587 * Convert.ToInt32(color[3..5], 16)
+                  + 0.114 * Convert.ToInt32(color[5..7], 16)) / 255;
+        }
+        catch (FormatException)
+        {
+            return 0;
+        }
     }
 
     // ───────────────────────── Text formatting ─────────────────────────

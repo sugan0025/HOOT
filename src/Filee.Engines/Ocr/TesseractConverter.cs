@@ -12,6 +12,7 @@
 using Filee.Core.Conversion;
 using Filee.Core.Presets;
 using Filee.Engines.Infrastructure;
+using Filee.Engines.Magick;
 using Filee.Engines.Pdf;
 using ImageMagick;
 using PdfSharp.Drawing;
@@ -353,7 +354,7 @@ public sealed class TesseractConverter : IConverter
         var path = Path.Combine(scratch, picture);
         try
         {
-            if (format == "tiff" && MagickImageInfo.ReadCollection(path).Skip(1).Any())
+            if (format == "tiff" && MagickImageInfo.ReadCollection(path, ImageReader.WithoutTiffLayers()).Skip(1).Any())
                 return null;
             using var image = new MagickImage();
             image.Ping(path);
