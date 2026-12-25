@@ -771,6 +771,8 @@ internal static partial class MediaEncoding
         "vob" => ["-muxrate", "10080000", "-packetsize", "2048"],
         // ID3v2.3 is what Windows Explorer and most car stereos read (FFmpeg writes 2.4 by default).
         "mp3" => ["-id3v2_version", "3"],
+        // FFmpeg writes no tags into raw AAC unless asked; AacTags keeps them short enough for Windows.
+        "aac" => ["-write_id3v2", "1"],
         // WAV is limited to 4 GB; long recordings switch to RF64 automatically.
         "wav" => ["-rf64", "auto"],
         _ => [],
@@ -785,6 +787,38 @@ internal static partial class MediaEncoding
         {
             yield return "-metadata";
             yield return tag + "=";
+        }
+    }
+
+    /// <summary>
+    /// Lyrics under another name (<c>UNSYNCEDLYRICS</c>, <c>lyrics-eng</c> read from an MP3) are written as <c>lyrics</c>
+    /// (#2077), the name FFmpeg's MP3, M4A (<c>©lyr</c>) and Vorbis comment writers know; the old name goes, so the text
+    /// isn't there twice.
+    /// </summary>
+    internal static IEnumerable<string> LyricsArguments((string Key, string Text)? lyrics)
+    {
+        // shortcut: the text goes on the command line (32,767 characters on Windows), so longer lyrics keep their own
+        // name; an ffmetadata file input would lift that if it ever matters.
+        if (lyrics is not { } tag || tag.Key.Equals("lyrics", StringComparison.OrdinalIgnoreCase) || tag.Text.Length > 16_000)
+            return [];
+        return ["-metadata", "lyrics=" + tag.Text, "-metadata", tag.Key + "="];
+    }
+
+    /// <summary>
+    /// The music tags of an Ogg source (input 0), which live on its audio stream, as the output's global tags: that is
+    /// where the other formats keep them. Goes after <see cref="MetadataArguments"/>; nothing for other sources.
+    /// </summary>
+    private static IEnumerable<string> OggTagArguments(MediaInfo info, string target, AudioStreamInfo audio)
+    {
+        if (!info.IsOgg)
+            yield break;
+        yield return "-map_metadata";
+        yield return $"0:s:a:{audio.Ordinal}";
+        // Mapping stream tags explicitly disables FFmpeg's automatic stream-tag copying, including the cover type.
+        if (info.CoverStreamIndex is { } cover && CoverTargets.Contains(target))
+        {
+            yield return "-map_metadata:s:v:0";
+            yield return $"0:s:{cover}";
         }
     }
 
@@ -814,6 +848,10 @@ internal static partial class MediaEncoding
             args.AddRange(ChannelAndRateArguments(target, codec, options, audio.SampleRate));
         }
         args.AddRange(MetadataArguments(extras?.MetadataFile is null ? 0 : 1));
+        args.AddRange(LyricsArguments(info.Lyrics));
+        // Ogg, Opus and Matroska audio take the sound's tags over by themselves.
+        if (target is not ("ogg" or "opus" or "mka"))
+            args.AddRange(OggTagArguments(info, target, audio));
         args.AddRange(ContainerArguments(target));
         args.AddRange(["-f", spec.Muxer, "-progress", "pipe:1", output]);
         return args;
@@ -880,7 +918,9 @@ internal static partial class MediaEncoding
         // its own file name and type tags. Only when there are any: FFmpeg refuses a specifier that matches nothing.
         if (info.HasAttachments)
             args.AddRange(["-map", "0:t", "-map_metadata:s:t", "0:s:t"]);
-        args.AddRange(ContainerArguments(target));
+        // Not the empty tag an AAC file would get.
+        if (target != "aac")
+            args.AddRange(ContainerArguments(target));
         args.AddRange(["-max_muxing_queue_size", "4096", "-f", spec.Muxer, "-progress", "pipe:1", output]);
         return args;
     }

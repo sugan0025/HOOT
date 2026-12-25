@@ -2169,6 +2169,131 @@ public class MediaTests(EngineFixture fx) : IClassFixture<EngineFixture>
         }
     }
 
+    [Theory]
+    [InlineData("mp3", false)]
+    [InlineData("flac", false)]
+    [InlineData("m4a", false)]
+    public async Task Aac_keeps_tags_and_sound_and_opens_on_Windows(string source, bool clip)
+    {
+        SkipUnlessInstalled();
+        var folder = fx.NewFolder();
+        var cover = Path.Combine(folder, "cover.png");
+        await RunAsync(Tools!.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=200x200", "-frames:v", "1", cover]);
+        var song = Path.Combine(folder, "song." + source);
+        await RunAsync(Tools.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "sine=duration=2", "-i", cover,
+            "-map", "0:a", "-map", "1:v", "-c:v", "copy", "-disposition:v:0", "attached_pic", "-metadata", "title=노래 제목",
+            "-metadata", "artist=Test Artist", "-metadata", "album=Test Album", "-metadata", "track=2/8",
+            "-metadata", "lyrics=" + string.Concat(Enumerable.Repeat("La la la. ", 400)), song]);
+
+        var output = await ConvertAsync(song, "aac", clip ? new MediaOptions { Clip = ClipEdit.Of(new ClipRange(0, 1)) } : null);
+
+        // The sound starts within the first 2 KB, where Windows looks for it: no cover, no long lyrics.
+        var head = (await File.ReadAllBytesAsync(output, TestContext.Current.CancellationToken)).AsSpan(0, 10).ToArray();
+        Assert.Equal("ID3"u8.ToArray(), head[..3]);
+        Assert.InRange(10 + (head[6] << 21 | head[7] << 14 | head[8] << 7 | head[9]), 11, AacTags.MaxSize);
+        var tags = await ProcessRunner.RunAsync(Tools.Value.Ffprobe, ["-v", "error", "-show_entries", "format_tags", "-of", "json", output],
+            TimeSpan.FromMinutes(1), CancellationToken.None);
+        foreach (var tag in new[] { "노래 제목", "Test Artist", "Test Album", "2/8" })
+            Assert.Contains(tag, tags.StandardOutput);
+
+        // The sound behind the tag is whole: decoded to 16-bit samples it is as long as the source or the clip.
+        var samples = Path.Combine(folder, "samples.raw");
+        await RunAsync(Tools.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-xerror", "-i", output, "-map", "0:a", "-ac", "1", "-ar", "8000",
+            "-f", "s16le", samples]);
+        Assert.Equal(clip ? 1 : 2, new FileInfo(samples).Length / 16000.0, 0.15);
+    }
+
+    [Fact]
+    public async Task Aac_without_tags_or_cover_still_plays()
+    {
+        SkipUnlessInstalled();
+        var song = Path.Combine(fx.NewFolder(), "song.wav");
+        await RunAsync(Tools!.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "sine=duration=1", song]);
+
+        var probed = await ProbeAsync(await ConvertAsync(song, "aac"));
+
+        Assert.Equal("aac", Assert.Single(probed.Streams).Codec);
+    }
+
+    [Theory]
+    [InlineData("opus", "mp3", false)]
+    [InlineData("opus", "m4a", false)]
+    [InlineData("opus", "flac", false)]
+    [InlineData("ogg", "mp3", false)]
+    [InlineData("ogg", "flac", false)]
+    [InlineData("ogg", "opus", false)]
+    [InlineData("opus", "mp3", true)] // cut a clip
+    [InlineData("ogg", "ogg", true)]
+    public async Task Ogg_stream_tags_and_cover_survive_conversion(string source, string target, bool clip)
+    {
+        SkipUnlessInstalled();
+        var folder = fx.NewFolder();
+        var cover = Path.Combine(folder, "cover.png");
+        await RunAsync(Tools!.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=64x64",
+            "-frames:v", "1", cover]);
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var picture = CoverArt.PictureBlock(await File.ReadAllBytesAsync(cover, cancellationToken), "image/png", 64, 64);
+        var metadata = Path.Combine(folder, "tags.txt");
+        await File.WriteAllTextAsync(metadata,
+            $";FFMETADATA1\nartist=Test Artist\ntitle=노래 제목\nalbum=Test Album\ntrack=2/8\nMETADATA_BLOCK_PICTURE={CoverArt.Escape(picture)}\n",
+            cancellationToken);
+        var song = Path.Combine(folder, "song." + source);
+        await RunAsync(Tools.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "sine=duration=2",
+            "-i", metadata, "-map", "0:a", "-c:a", source == "opus" ? "libopus" : "libvorbis", "-map_metadata", "1", song]);
+
+        var output = await ConvertAsync(song, target, clip ? new MediaOptions { Clip = ClipEdit.Of(new ClipRange(0, 1)) } : null);
+        var probed = await ProbeAsync(output);
+        Assert.NotNull(probed.Audio);
+        var attached = Assert.Single(probed.Streams, s => s.Cover);
+        Assert.Equal(("png", 64, 64), (attached.Codec, attached.Width, attached.Height));
+        if (target != "m4a") // an M4A says nothing about the kind of picture
+            Assert.Equal("Cover (front)", attached.Comment);
+
+        var result = await ProcessRunner.RunAsync(Tools.Value.Ffprobe,
+            ["-v", "error", "-show_entries", "format_tags=artist,title,album,track:stream_tags=artist,title,album,track", "-of", "json", output],
+            TimeSpan.FromMinutes(1), cancellationToken);
+        Assert.True(result.ExitCode == 0, result.StandardError);
+        using var document = JsonDocument.Parse(result.StandardOutput);
+        // Ogg keeps them on the sound, the other formats in the file's global tags.
+        var holder = target is "ogg" or "opus"
+            ? document.RootElement.GetProperty("streams").EnumerateArray().First()
+            : document.RootElement.GetProperty("format");
+        Assert.True(holder.TryGetProperty("tags", out var tagsElement), $"The {target} has no music tags.");
+        var tags = tagsElement.Deserialize<Dictionary<string, string>>()!;
+        Assert.Equal("Test Artist", tags.GetValueOrDefault("artist"));
+        Assert.Equal("노래 제목", tags.GetValueOrDefault("title"));
+        Assert.Equal("Test Album", tags.GetValueOrDefault("album"));
+        Assert.Equal("2/8", tags.GetValueOrDefault("track"));
+    }
+
+    [Fact]
+    public async Task Lyrics_are_kept_where_players_read_them()
+    {
+        // #2077: MP3 gets a real USLT frame (FFmpeg reads it back as lyrics-XXX), and foobar2000's UNSYNCEDLYRICS
+        // becomes M4A's ©lyr.
+        SkipUnlessInstalled();
+        var folder = fx.NewFolder();
+        var flac = Path.Combine(folder, "song.flac");
+        await RunAsync(Tools!.Value.Ffmpeg, ["-hide_banner", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=duration=2",
+            "-metadata", "title=Song", "-metadata", "UNSYNCEDLYRICS=첫 줄\nsecond line", flac]);
+
+        async Task<string> Tags(string file) => (await ProcessRunner.RunAsync(Tools.Value.Ffprobe,
+            ["-v", "error", "-show_entries", "format_tags", "-of", "json", file], TimeSpan.FromMinutes(1), CancellationToken.None)).StandardOutput;
+
+        var mp3 = await ConvertAsync(flac, "mp3");
+        var mp3Tags = await Tags(mp3);
+        Assert.Contains("\"lyrics-XXX\": \"첫 줄", mp3Tags);
+        Assert.DoesNotContain("UNSYNCEDLYRICS", mp3Tags);
+        Assert.Contains("\"title\": \"Song\"", mp3Tags);
+
+        Assert.Contains("\"lyrics\": \"첫 줄", await Tags(await ConvertAsync(flac, "m4a")));
+
+        // And back: an MP3's USLT lyrics are a LYRICS comment in FLAC.
+        var back = Path.Combine(fx.NewFolder(), "song.mp3");
+        File.Copy(mp3, back);
+        Assert.Contains("\"lyrics\": \"첫 줄", await Tags(await ConvertAsync(back, "flac")), StringComparison.OrdinalIgnoreCase);
+    }
+
     [Fact]
     public async Task Flac_1200x1200_jpeg_covers_survive_conversion_to_mp3()
     {
