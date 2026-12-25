@@ -16,6 +16,9 @@ public static class BuiltInData
 
     /// <summary>The "Clean up PDF" preset (#2091): a PDF without what isn't drawn on its pages, checked before it is written.</summary>
     public const string CleanUpPdfId = "clean-up-pdf";
+
+    /// <summary>The "Rasterize PDF" preset (#2417): every page rendered into a picture, an image-only PDF.</summary>
+    public const string RasterizePdfId = "rasterize-pdf";
     /// <summary>The "Frames to video" preset (#2033): numbered image sequences into one video per sequence.</summary>
     public const string FramesToVideoId = "frames-to-video";
     /// <summary>Creates the default preset list.</summary>
@@ -131,6 +134,7 @@ public static class BuiltInData
         .. CleanScanPresets(),
         .. FlattenPdfPresets(),
         .. CleanUpPdfPresets(),
+        .. RasterizePdfPresets(),
         .. PdfSlidesPresets(),
         .. FramePresets(),
         .. MotionPhotoPresets(),
@@ -469,6 +473,20 @@ public static class BuiltInData
         {
             Id = FlattenPdfId, NameKey = "preset.flatten_pdf", TargetFormat = "pdf",
             Pdf = { Flatten = true }, Output = { FileNamePattern = "{name}_flat" },
+        },
+    ];
+
+    /// <summary>
+    /// "Rasterize PDF" (#2417, added in settings schema 88): every page drawn into one picture and the pictures
+    /// written into a new PDF, so the text layer, the annotations and the form fields aren't there any more. On no
+    /// donut, like "Flatten PDF".
+    /// </summary>
+    public static List<Preset> RasterizePdfPresets() =>
+    [
+        new()
+        {
+            Id = RasterizePdfId, NameKey = "preset.rasterize_pdf", TargetFormat = "pdf",
+            Pdf = { Rasterize = true }, Output = { FileNamePattern = "{name}_raster" },
         },
     ];
 

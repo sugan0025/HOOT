@@ -46,7 +46,7 @@ public partial class UserDataStoreTests
         var store = new UserDataStore(dir.Path);
         store.Load();
 
-        Assert.Equal(85, AppSettings.CurrentSchemaVersion);
+        Assert.Equal(88, AppSettings.CurrentSchemaVersion);
         Assert.Equal(AppSettings.CurrentSchemaVersion, store.Settings.SchemaVersion);
         Assert.Equal("ja", store.Settings.Language);
         Assert.False(store.Settings.StartWithSystem);

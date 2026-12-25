@@ -1155,6 +1155,14 @@ internal static class SettingsMigrations
             presets.Insert(afterFlat < 0 ? presets.Count : afterFlat + 1, clean);
             changed = true;
         }
+        // v88: "Rasterize PDF" (#2417), after "Clean up PDF" as in a new library, on no donut.
+        if (from < 88 && presets.All(p => p.Id != BuiltInData.RasterizePdfId))
+        {
+            var raster = BuiltInData.CreatePresets().Single(p => p.Id == BuiltInData.RasterizePdfId);
+            var afterClean = presets.FindIndex(p => p.Id == BuiltInData.CleanUpPdfId);
+            presets.Insert(afterClean < 0 ? presets.Count : afterClean + 1, raster);
+            changed = true;
+        }
         return changed;
     }
 
