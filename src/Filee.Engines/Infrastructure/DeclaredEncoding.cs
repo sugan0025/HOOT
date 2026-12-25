@@ -1,4 +1,4 @@
-﻿// The encoding a file names in its own charset= or encoding="…" declaration, read the way browsers read it.
+// The encoding a file names in its own charset= or encoding="…" declaration, read the way browsers read it.
 
 using System.Text;
 using System.Text.RegularExpressions;
