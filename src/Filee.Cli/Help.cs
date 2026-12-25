@@ -98,7 +98,8 @@ internal static class Help
                                  PDF, DOCX or HTML tables to XLSX, ODS or CSV: smart keeps the header's merges and
                                  numbers, fills text spanning the body's rows; keep merges as drawn; fill repeats
                                  each value
-              --pages <range>    The pages of PDFs, e.g. 13-55 or 1-3,8,12-15 (default: the preset's)
+              --pages <range>    The pages of PDFs, e.g. 13-55 or 1-3,8,12-15 (default: the preset's).
+                                 Also odd, even (1-10 odd) and reverse (last page first, PDF to PDF)
               --split-every <n>  PDF to PDF: a file for every n pages, named _p1-50, _p51-100, … (1: one per page)
               --split-parts <n>  PDF to PDF: n files of the same length, e.g. 2 for halves, 3 for thirds
               --overwrite        Replace existing output files (default: add a number)

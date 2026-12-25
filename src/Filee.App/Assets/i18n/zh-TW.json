@@ -875,7 +875,7 @@
   "pages.file_of": "第 {0} 個檔案，共 {1} 個",
   "pages.count": "此 PDF 的頁數：{0}",
   "pages.count_unknown": "HOOT 無法計算此 PDF 的頁數。",
-  "pages.range_hint": "全部，或如 13-55 或 1-3, 8, 12-15",
+  "pages.range_hint": "全部，或如 13-55 或 1-3, 8, 12-15（逗號只用於選頁）",
   "pages.selected": "已選頁面：{0} / {1}",
   "pages.invalid": "請輸入從 1 開始的頁碼，例如 13-55 或 1-3, 8, 12-15。",
   "pages.past_the_end": "此 PDF 只到第 {0} 頁。",
@@ -1631,5 +1631,18 @@
   "toast.failed_count": "{0} 個失敗",
   "toast.fold": "收合進度卡片",
   "toast.unfold": "展開進度卡片",
-  "triggers.clipboard_note_windows": "先用複製的檔案，否則用複製的圖片（用 PrintScreen 或 Win+Shift+S 拍的截圖）。結果會取代剪貼簿上的內容，可直接貼上；圖片的結果存到瀏覽器檔案的資料夾。兩者都沒有時，什麼也不會發生。"
+  "triggers.clipboard_note_windows": "先用複製的檔案，否則用複製的圖片（用 PrintScreen 或 Win+Shift+S 拍的截圖）。結果會取代剪貼簿上的內容，可直接貼上；圖片的結果存到瀏覽器檔案的資料夾。兩者都沒有時，什麼也不會發生。",
+  "pages.words_hint": "odd：奇數頁，even：偶數頁，reverse：從最後一頁開始。例如：odd、1-10 even、20-1 reverse",
+  "pages.range_hint_per_range": "每個範圍一個檔案，如 1-3, 4-10",
+  "pages.per_range": "每個範圍一個檔案",
+  "pages.per_range_hint": "以逗號分隔的每個範圍依輸入順序各成一個 PDF：1-3, 4-10, 11-21 會產生三個檔案。",
+  "preset.flatten_pdf": "平面化 PDF",
+  "presets.pdf_flatten": "平面化註解與表單欄位",
+  "presets.pdf_flatten_hint": "印章、簽名、註解與已填寫的欄位會成為頁面的一部分，之後無法再移動或編輯。連結與隱藏的註解會被移除。",
+  "error.pdf_clean_signed": "此 PDF 含有數位簽章，清理會移除簽章，因此未寫入任何檔案。將它拖到「清理 PDF」上，會先詢問你。",
+  "error.pdf_clean_leftover": "清理後的副本中仍發現隱藏資料，因此未寫入任何檔案",
+  "notice.pdf_clean_unlocked": "原始檔案已鎖定禁止修改，清理後的副本未鎖定",
+  "clean_up_pdf.signed_warning": "{0}：含有數位簽章。清理會移除簽章，副本將不再有簽章（原始檔案維持不變）。仍要清理嗎？",
+  "preset.clean_up_pdf": "清理 PDF",
+  "preset.rasterize_pdf": "Rasterize PDF"
 }

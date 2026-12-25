@@ -875,7 +875,7 @@
   "pages.file_of": "ファイル {0}/{1}",
   "pages.count": "このPDFのページ数: {0}",
   "pages.count_unknown": "このPDFのページ数を数えられませんでした。",
-  "pages.range_hint": "全ページ、または13-55、1-3, 8, 12-15など",
+  "pages.range_hint": "全ページ、または13-55、1-3, 8, 12-15など（カンマはページ選択のみ）",
   "pages.selected": "選んだページ: {0} / {1}",
   "pages.invalid": "13-55や1-3, 8, 12-15のように、1から始まるページ番号を入力してください。",
   "pages.past_the_end": "このPDFは{0}ページまでです。",
@@ -1631,5 +1631,18 @@
   "toast.failed_count": "{0}件失敗",
   "toast.fold": "進行状況カードを折りたたむ",
   "toast.unfold": "進行状況カードを表示",
-  "triggers.clipboard_note_windows": "コピーしたファイルを優先し、なければコピーした画像（PrintScreen または Win+Shift+S で撮ったスクリーンショット）を使います。結果はクリップボードの内容と置き換わり、そのまま貼り付けられます。画像の結果はブラウザーのファイルの保存先に保存されます。どちらもなければ何も起こりません。"
+  "triggers.clipboard_note_windows": "コピーしたファイルを優先し、なければコピーした画像（PrintScreen または Win+Shift+S で撮ったスクリーンショット）を使います。結果はクリップボードの内容と置き換わり、そのまま貼り付けられます。画像の結果はブラウザーのファイルの保存先に保存されます。どちらもなければ何も起こりません。",
+  "pages.words_hint": "odd：奇数ページ、even：偶数ページ、reverse：最後のページから。例：odd、1-10 even、20-1 reverse",
+  "pages.range_hint_per_range": "範囲ごとに1ファイル、1-3, 4-10など",
+  "pages.per_range": "範囲ごとに1ファイル",
+  "pages.per_range_hint": "カンマで区切った範囲ごとに、入力した順で別々のPDFになります。1-3, 4-10, 11-21なら3つのファイルです。",
+  "preset.flatten_pdf": "PDF をフラット化",
+  "presets.pdf_flatten": "注釈とフォームフィールドをフラット化",
+  "presets.pdf_flatten_hint": "スタンプ、署名、メモ、入力済みのフィールドがページの一部になり、移動や編集ができなくなります。リンクと非表示のメモは削除されます。",
+  "error.pdf_clean_signed": "この PDF にはデジタル署名があり、クリーンアップすると署名が削除されるため、何も書き出していません。「PDF をクリーンアップ」にドロップすると、先に確認します。",
+  "error.pdf_clean_leftover": "クリーンアップしたコピーに隠しデータが残っていたため、何も書き出していません",
+  "notice.pdf_clean_unlocked": "元のファイルは変更がロックされていましたが、クリーンアップしたコピーはロックされていません",
+  "clean_up_pdf.signed_warning": "{0}: デジタル署名があります。クリーンアップすると署名が削除され、コピーは署名なしになります（元のファイルはそのままです）。それでもクリーンアップしますか？",
+  "preset.clean_up_pdf": "PDF をクリーンアップ",
+  "preset.rasterize_pdf": "Rasterize PDF"
 }

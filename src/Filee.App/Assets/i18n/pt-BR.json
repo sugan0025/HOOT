@@ -875,7 +875,7 @@
   "pages.file_of": "Arquivo {0} de {1}",
   "pages.count": "Páginas deste PDF: {0}",
   "pages.count_unknown": "O HOOT não conseguiu contar as páginas deste PDF.",
-  "pages.range_hint": "Todas as páginas, ou por exemplo 13-55 ou 1-3, 8, 12-15",
+  "pages.range_hint": "Todas as páginas, ou p. ex. 13-55 ou 1-3, 8, 12-15 (a vírgula não divide)",
   "pages.selected": "Páginas escolhidas: {0} de {1}",
   "pages.invalid": "Digite números de página a partir de 1, como 13-55 ou 1-3, 8, 12-15.",
   "pages.past_the_end": "Este PDF termina na página {0}.",
@@ -1631,5 +1631,18 @@
   "toast.failed_count": "{0} com falha",
   "toast.fold": "Recolher os cartões de progresso",
   "toast.unfold": "Mostrar os cartões de progresso",
-  "triggers.clipboard_note_windows": "Primeiro os arquivos copiados; senão, uma imagem copiada (uma captura feita com PrintScreen ou Win+Shift+S). O resultado a substitui na área de transferência, pronto para colar; o de uma imagem é salvo onde ficam os arquivos do navegador. Sem nenhum dos dois, nada acontece."
+  "triggers.clipboard_note_windows": "Primeiro os arquivos copiados; senão, uma imagem copiada (uma captura feita com PrintScreen ou Win+Shift+S). O resultado a substitui na área de transferência, pronto para colar; o de uma imagem é salvo onde ficam os arquivos do navegador. Sem nenhum dos dois, nada acontece.",
+  "pages.words_hint": "odd: páginas ímpares, even: páginas pares, reverse: da última para a primeira. Por exemplo: odd, 1-10 even, 20-1 reverse",
+  "pages.range_hint_per_range": "Arquivo por intervalo: 1-3, 4-10",
+  "pages.per_range": "um arquivo por intervalo",
+  "pages.per_range_hint": "Cada intervalo entre vírgulas vira um PDF separado, na ordem digitada: 1-3, 4-10, 11-21 gera três arquivos.",
+  "preset.flatten_pdf": "Achatar PDF",
+  "presets.pdf_flatten": "Achatar anotações e campos de formulário",
+  "presets.pdf_flatten_hint": "Carimbos, assinaturas, notas e campos preenchidos passam a fazer parte da página e não podem mais ser movidos nem editados. Links e notas ocultas são removidos.",
+  "error.pdf_clean_signed": "Este PDF tem uma assinatura digital, que a limpeza removeria, então nada foi gravado. Solte-o em Limpar PDF para ser perguntado antes.",
+  "error.pdf_clean_leftover": "Ainda foram encontrados dados ocultos na cópia limpa, então nada foi gravado",
+  "notice.pdf_clean_unlocked": "O original estava bloqueado contra alterações; a cópia limpa não está",
+  "clean_up_pdf.signed_warning": "{0}: tem uma assinatura digital. A limpeza a remove, então a cópia não ficará assinada (o arquivo original continua como está). Limpar mesmo assim?",
+  "preset.clean_up_pdf": "Limpar PDF",
+  "preset.rasterize_pdf": "Rasterize PDF"
 }

@@ -875,7 +875,7 @@
   "pages.file_of": "Tệp {0}/{1}",
   "pages.count": "Số trang của PDF này: {0}",
   "pages.count_unknown": "HOOT không đếm được số trang của PDF này.",
-  "pages.range_hint": "Tất cả các trang, hoặc ví dụ 13-55 hay 1-3, 8, 12-15",
+  "pages.range_hint": "Tất cả các trang, hoặc ví dụ 13-55 hay 1-3, 8, 12-15 (dấu phẩy chỉ để chọn)",
   "pages.selected": "Trang đã chọn: {0}/{1}",
   "pages.invalid": "Hãy nhập số trang từ 1, ví dụ 13-55 hoặc 1-3, 8, 12-15.",
   "pages.past_the_end": "PDF này chỉ có đến trang {0}.",
@@ -1631,5 +1631,18 @@
   "toast.failed_count": "{0} lỗi",
   "toast.fold": "Thu gọn thẻ tiến trình",
   "toast.unfold": "Hiện thẻ tiến trình",
-  "triggers.clipboard_note_windows": "Ưu tiên tệp đã sao chép, nếu không có thì một ảnh đã sao chép (ảnh chụp màn hình bằng PrintScreen hoặc Win+Shift+S). Kết quả sẽ thay thế nội dung đó trong bảng nhớ tạm, sẵn sàng để dán; kết quả của ảnh được lưu vào nơi lưu tệp từ trình duyệt. Nếu không có cả hai, sẽ không có gì xảy ra."
+  "triggers.clipboard_note_windows": "Ưu tiên tệp đã sao chép, nếu không có thì một ảnh đã sao chép (ảnh chụp màn hình bằng PrintScreen hoặc Win+Shift+S). Kết quả sẽ thay thế nội dung đó trong bảng nhớ tạm, sẵn sàng để dán; kết quả của ảnh được lưu vào nơi lưu tệp từ trình duyệt. Nếu không có cả hai, sẽ không có gì xảy ra.",
+  "pages.words_hint": "odd: các trang lẻ, even: các trang chẵn, reverse: từ trang cuối lên. Ví dụ: odd, 1-10 even, 20-1 reverse",
+  "pages.range_hint_per_range": "Mỗi phạm vi một tệp: 1-3, 4-10",
+  "pages.per_range": "mỗi phạm vi một tệp",
+  "pages.per_range_hint": "Mỗi phạm vi giữa các dấu phẩy thành một PDF riêng, theo thứ tự đã nhập: 1-3, 4-10, 11-21 tạo ra ba tệp.",
+  "preset.flatten_pdf": "Làm phẳng PDF",
+  "presets.pdf_flatten": "Làm phẳng chú thích và trường biểu mẫu",
+  "presets.pdf_flatten_hint": "Con dấu, chữ ký, ghi chú và các trường đã điền trở thành một phần của trang, không thể di chuyển hay chỉnh sửa nữa. Liên kết và ghi chú ẩn sẽ bị xóa.",
+  "error.pdf_clean_signed": "PDF này có chữ ký số, dọn dẹp sẽ xóa chữ ký nên không có gì được ghi. Thả nó vào Dọn dẹp PDF để được hỏi trước.",
+  "error.pdf_clean_leftover": "Vẫn tìm thấy dữ liệu ẩn trong bản đã dọn dẹp nên không có gì được ghi",
+  "notice.pdf_clean_unlocked": "Tệp gốc bị khóa chống sửa đổi; bản đã dọn dẹp thì không",
+  "clean_up_pdf.signed_warning": "{0}: có chữ ký số. Dọn dẹp sẽ xóa chữ ký, nên bản sao sẽ không còn được ký (tệp gốc vẫn giữ nguyên). Vẫn dọn dẹp?",
+  "preset.clean_up_pdf": "Dọn dẹp PDF",
+  "preset.rasterize_pdf": "Rasterize PDF"
 }
