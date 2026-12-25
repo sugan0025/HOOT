@@ -19,15 +19,15 @@ public class PdfRasterizePresetTests
     }
 
     [Fact]
-    public void Version_146_libraries_learn_rasterize_pdf_like_a_new_library()
+    public void Version_87_libraries_learn_rasterize_pdf_like_a_new_library()
     {
         var presets = BuiltInData.CreatePresets();
         var profiles = BuiltInData.CreateProfiles();
         presets.RemoveAll(p => p.Id == BuiltInData.RasterizePdfId);
 
-        Assert.True(SettingsMigrations.ApplyToLibrary(146, presets, profiles));
+        Assert.True(SettingsMigrations.ApplyToLibrary(87, presets, profiles));
         Assert.Contains(presets, p => p.Id == BuiltInData.RasterizePdfId);
-        Assert.False(SettingsMigrations.ApplyToLibrary(146, presets, profiles));
+        Assert.False(SettingsMigrations.ApplyToLibrary(87, presets, profiles));
 
     }
 }
