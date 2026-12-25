@@ -1636,7 +1636,6 @@
   "pages.range_hint_per_range": "A file per range, e.g. 1-3, 4-10",
   "pages.per_range": "one file per range",
   "pages.per_range_hint": "Each range between commas becomes a PDF of its own, in the order typed: 1-3, 4-10, 11-21 makes three files.",
-  "merge.blank_page_between_files": "Add a blank page between files",
   "preset.flatten_pdf": "Flatten PDF",
   "presets.pdf_flatten": "Flatten annotations and form fields",
   "presets.pdf_flatten_hint": "Stamps, signatures, notes and filled-in fields become part of the page and can't be moved or edited any more. Links and hidden notes are removed.",

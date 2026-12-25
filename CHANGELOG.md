@@ -14,6 +14,19 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 3.0.7
+
+<!-- update
+level: required
+en: Security fixes for RTF, PDF, and Setup; Explorer Ctrl+Alt+Space and queue reliability fixes; Flatten/Clean up/Rasterize PDF, odd/even/reverse page ranges, Crop to Circle, Windows Clipboard shortcut, and foldable progress cards.
+-->
+
+- **Security fixes**: Hardened RTF/DOCX/ODF/HTML external link stripping before LibreOffice (`GHSA-q3g2-h838-2fgj`), added `PdfPreflight` structure/depth/decompression guards (`GHSA-56ww-5426-m46r`), ran elevated Setup/uninstaller copies from an admin-only folder (`GHSA-7h9x-pc2w-r3ww`), and bumped `ExifTool` (`13.68`), `H2Orestart` (`0.8.1`), `Pandoc` (`3.14`), `7-Zip` (`26.06`), and `calibre` (`9.20.0`).
+- **Windows & reliability fixes**: Held back the donut's `Space` key from Explorer so `Ctrl + Alt + Space` keeps every selected file (`#2509`) with selection read logging (`#2432`), prevented throwing finish handlers from halting later conversions, locked history snapshots (`#2473`), stopped idle donut animations when hidden (`#2374`), guarded watch-folder `Move to originals` races (`#2274`), fixed duplicate overwrite name reservations (`#2289`), widened imitated bold outlines in rhwp PDFs (`#2346`), and updated Discord's limit to `20 MB`.
+- **Engine fixes**: Flattened layered Photoshop TIFFs into one picture (`#2508`), rounded vector path decimals when compressing PDFs (`#2405`), handled dangling PDF object references (`#2406`), read RC4 PDFs with encrypted object streams (`#2470`), darkened white-on-dark PDF→Word text (`#2347`), carried XLSX pictures into PDF/DOCX (`#2461`), dropped hidden Word numbered paragraphs (`#2481`), preserved Word ruby base text, repaired broken GIF palettes (`#2411`), and preserved MP3 `USLT` lyrics (`#2077`), Ogg/Opus tags (`#2273`), and Windows-compatible AAC tags (`#2404`).
+- **PDF upgrades (`schemaVersion` 86–88)**: Added **Flatten PDF** (`#2140`), **Clean up PDF** (`#2091`, with read-back check and `PdfScrub`), **Rasterize PDF** (`#2417`), and `odd` / `even` / `reverse` PDF page ranges (`#2298`) while keeping HOOT's unified PDF Editor intact.
+- **UI & workflow upgrades**: Added **Crop to a Circle** (`#2262`), **Windows Clipboard convert shortcut** (`#2504`), and **Foldable progress cards** (`#1522`).
+
 ## 3.0.6
 
 <!-- update
